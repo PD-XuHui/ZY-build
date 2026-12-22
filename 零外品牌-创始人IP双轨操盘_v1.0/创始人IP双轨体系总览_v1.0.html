@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零外 LINGWAI · 创始人 IP 双轨操盘体系总览 v1.0</title>
+<style>
+  :root{
+    --cream:#FAF7F0; --ink:#25331A; --green:#3B6D11; --deep:#2F5A0C;
+    --sage:#C0DD97; --pale:#EAF3DE; --paper:#FFFDF7; --red:#A32D2D; --redbg:#FCEBEB;
+    --line:#D8D0C0; --muted:#65725A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#E8E3D8;}
+  body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);
+       -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .page{
+    width:297mm;min-height:210mm;margin:8mm auto;background:var(--cream);padding:9mm 10mm 7mm;
+    box-shadow:0 3mm 10mm rgba(61,52,34,.14);position:relative;overflow:hidden;
+  }
+  .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.2mm solid var(--green);padding-bottom:3mm;}
+  .brandline{font-size:8.5pt;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:1mm;}
+  h1{font-family:"STZhongsong","Songti SC","SimSun",serif;font-size:27pt;line-height:1.08;margin:0;font-weight:900;letter-spacing:.01em;}
+  h1 em{font-style:normal;color:var(--green)}
+  .sub{margin-top:1.6mm;color:var(--muted);font-size:8.6pt;letter-spacing:.03em;}
+  .stamp{text-align:right;font-size:8pt;color:var(--green);border:0.4mm solid var(--green);padding:1.5mm 2.3mm;min-width:34mm;}
+  .stamp b{display:block;font-size:11pt;margin-bottom:.6mm;}
+  .flow{display:flex;align-items:stretch;gap:0;margin:4mm 0 3.6mm;height:16mm;}
+  .node{background:var(--pale);border:0.3mm solid var(--sage);flex:1;padding:1.8mm 1.6mm;display:flex;flex-direction:column;justify-content:center;position:relative;}
+  .node b{font-size:9.4pt;color:var(--deep);line-height:1.25;}
+  .node span{font-size:6.7pt;color:var(--muted);margin-top:.6mm;line-height:1.2;}
+  .node.hot{background:var(--green);border-color:var(--green);}
+  .node.hot b,.node.hot span{color:#fff}
+  .arrow{width:6mm;display:flex;align-items:center;justify-content:center;color:var(--green);font-size:13pt;font-weight:900;flex:0 0 6mm;}
+  .formula{display:flex;align-items:center;justify-content:space-between;gap:3mm;background:var(--deep);color:#fff;padding:1.6mm 3mm;margin-bottom:3.5mm;font-size:9pt;}
+  .formula strong{font-size:11pt;white-space:nowrap;}
+  .formula .eq{letter-spacing:.02em;font-size:8.3pt;line-height:1.3;}
+
+  .main{display:grid;grid-template-columns:1.62fr 1fr;gap:4mm;align-items:stretch;}
+  .tracks{display:grid;grid-template-columns:1fr 1fr;gap:3mm;}
+  .card{background:var(--paper);border:0.35mm solid var(--line);padding:3mm 3.2mm;min-height:0;}
+  .track{padding:0;overflow:hidden;}
+  .trackhead{padding:2.2mm 3mm 2mm;background:var(--pale);border-bottom:0.35mm solid var(--sage);}
+  .trackhead .tag{font-size:7pt;color:var(--muted);letter-spacing:.12em;font-weight:700;margin-bottom:.6mm;}
+  .trackhead h2{margin:0;font-size:15.5pt;color:var(--deep);line-height:1.2;font-family:"STZhongsong","Songti SC",serif;}
+  .trackhead p{margin:1.2mm 0 0;font-size:7.7pt;color:var(--muted);line-height:1.45;}
+  .trackbody{padding:2.5mm 3mm 2.4mm;}
+  .item{display:flex;gap:2mm;margin:0 0 1.5mm;font-size:8pt;line-height:1.45;}
+  .item:last-child{margin-bottom:0}
+  .dot{flex:0 0 3.2mm;height:3.2mm;border-radius:50%;background:var(--green);margin-top:.7mm;}
+  .dot.light{background:var(--sage)}
+  .metrics{margin-top:2.2mm;background:var(--pale);padding:1.6mm 2mm;font-size:7.2pt;color:var(--deep);line-height:1.45;border-left:1mm solid var(--green);}
+  .metrics b{font-size:7.3pt;}
+  .rule{font-size:7pt;color:var(--red);margin-top:1.6mm;padding-top:1.3mm;border-top:.25mm dashed var(--line);line-height:1.35;}
+
+  .rhythm{padding:0;display:flex;flex-direction:column;}
+  .rhythm .head{background:var(--green);color:#fff;padding:2.2mm 3mm;}
+  .rhythm .head .tag{font-size:6.9pt;letter-spacing:.12em;color:#DCEBCB;margin-bottom:.5mm;font-weight:700}
+  .rhythm .head h2{margin:0;font-size:13.8pt;line-height:1.25;font-family:"STZhongsong","Songti SC",serif;}
+  .rhythm .body{padding:2.4mm 3mm 2mm;display:flex;flex-direction:column;gap:1.25mm;flex:1;}
+  .step{display:grid;grid-template-columns:11mm 1fr;gap:1.5mm;align-items:start;font-size:7.6pt;line-height:1.4;}
+  .step .day{font-weight:800;color:var(--green);font-size:7pt;letter-spacing:.02em;white-space:nowrap;padding-top:.25mm;}
+  .step .what strong{color:var(--deep)}
+  .rhythm .foot{margin:0 3mm 2.4mm;background:var(--pale);padding:1.4mm 2mm;font-size:6.9pt;color:var(--deep);line-height:1.42;}
+  .rhythm .foot b{font-size:7.1pt;}
+
+  .bottom{display:grid;grid-template-columns:1.13fr 1.13fr 1.13fr 1.35fr;gap:3mm;margin-top:3.5mm;}
+  .ledger{background:var(--paper);border:0.35mm solid var(--line);padding:2.2mm 2.5mm 2.3mm;}
+  .ledger h3{margin:0 0 1.2mm;font-size:10.6pt;color:var(--deep);display:flex;align-items:center;gap:1.2mm;}
+  .ledger h3 i{display:inline-block;width:2mm;height:2mm;background:var(--green);border-radius:50%;}
+  .ledger ul{margin:0;padding:0;list-style:none;font-size:7.1pt;line-height:1.48;color:#38452B}
+  .ledger li{position:relative;padding-left:2mm;}
+  .ledger li::before{content:"·";position:absolute;left:0;color:var(--green);font-weight:900}
+  .ledger p{margin:1.2mm 0 0;padding-top:1.1mm;border-top:.25mm dashed var(--line);font-size:6.7pt;color:var(--muted);line-height:1.4}
+  .guard{background:var(--redbg);border:0.35mm solid #E7B6B6;padding:2.2mm 2.6mm;color:var(--red);}
+  .guard h3{font-size:10.4pt;margin:0 0 1.2mm;color:var(--red);}
+  .guard ul{margin:0;padding:0;list-style:none;font-size:7.1pt;line-height:1.45}
+  .guard li{padding-left:2.2mm;position:relative;margin-bottom:.65mm}
+  .guard li::before{content:"×";position:absolute;left:0;font-weight:900}
+  .guard p{margin:1.1mm 0 0;padding-top:1mm;border-top:.25mm dashed #E7B6B6;font-size:6.7pt;line-height:1.4;color:#7D2222}
+  .footer{display:flex;justify-content:space-between;gap:5mm;margin-top:3mm;padding-top:2mm;border-top:.4mm solid var(--green);font-size:6.8pt;color:var(--muted);line-height:1.45;}
+  .footer strong{color:var(--deep)}
+  .pill{display:inline-block;background:var(--green);color:white;font-size:6.8pt;padding:.7mm 1.6mm;margin-right:1mm;font-weight:700;}
+  @page{size:A4 landscape;margin:0;}
+  @media print{
+    html,body{background:var(--cream);}
+    .page{margin:0;width:297mm;height:210mm;min-height:210mm;box-shadow:none;page-break-after:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <div>
+      <div class="brandline">零外 LINGWAI · 品牌化操盘体系 v1.0</div>
+      <h1>创始人 IP <em>双轨</em>操盘体系</h1>
+      <div class="sub">A 轨立信 · B 轨给证 · 直播验真 · 数据记账 · 资产复用</div>
+    </div>
+    <div class="stamp">
+      <b>一页总览</b>
+      v1.0 · 2026.12.23<br>内部对齐版
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="node"><b>事实卡</b><span>具体事实 · 冲突 · 代价 · 证据</span></div>
+    <div class="arrow">›</div>
+    <div class="node"><b>母题卡</b><span>用户问题 × 品牌判断 × 产品证据</span></div>
+    <div class="arrow">›</div>
+    <div class="node"><b>A 轨｜立信</b><span>经历 / 取舍 / 价值观</span></div>
+    <div class="arrow">＋</div>
+    <div class="node"><b>B 轨｜给证</b><span>标签 / 规格 / 演示 / 价格算术</span></div>
+    <div class="arrow">›</div>
+    <div class="node hot"><b>直播｜验真</b><span>心智承接 → 产品转化 → 联动升维</span></div>
+    <div class="arrow">›</div>
+    <div class="node"><b>数据回流</b><span>三本账 · 同轨比较 · 每周一轮</span></div>
+    <div class="arrow">›</div>
+    <div class="node"><b>资产复用</b><span>切片 · 图文 · 话术 · FAQ · 母题</span></div>
+  </div>
+
+  <div class="formula">
+    <strong>一个母题 = 一整套联动</strong>
+    <div class="eq">1 个用户真问题 × 1 条创始人真实经历 × 1 句品牌判断 × 1 个产品证据 × 1 场 90 分钟直播</div>
+  </div>
+
+  <div class="main">
+    <div class="tracks">
+      <div class="card track">
+        <div class="trackhead">
+          <div class="tag">TRACK A · 品牌心智内容池</div>
+          <h2>A 轨｜立信</h2>
+          <p>让人相信“这个人为什么有资格讲、她信什么”。</p>
+        </div>
+        <div class="trackbody">
+          <div class="item"><span class="dot"></span><span><b>内容：</b>创业经历、行业踩坑、产品研发背后的真实取舍、理念、用户反馈。</span></div>
+          <div class="item"><span class="dot"></span><span><b>拍法：</b>具体时间、旧物件、真实冲突、代价，最后收成一句可重复的品牌判断。</span></div>
+          <div class="item"><span class="dot light"></span><span><b>收口：</b>评论 / 关注 / 预约直播；<b>不挂商品、不报价格</b>。</span></div>
+          <div class="metrics"><b>看心智账：</b>互动率 · 品牌搜索增幅 · 关注转化 · 正向评论度 · 长尾周期</div>
+          <div class="rule">不是“流量内容”：播放高但没人回搜、无人记住判断 → 只是消耗。</div>
+        </div>
+      </div>
+
+      <div class="card track">
+        <div class="trackhead">
+          <div class="tag">TRACK B · 转化锚定内容池</div>
+          <h2>B 轨｜给证</h2>
+          <p>让人相信“这个产品凭什么值得试、为什么现在试”。</p>
+        </div>
+        <div class="trackbody">
+          <div class="item"><span class="dot"></span><span><b>内容：</b>紧扣 A 轨的痛点：成分表/备案原文、28ml×10 规格、膜布与质地演示、使用步骤、价格算术、FAQ。</span></div>
+          <div class="item"><span class="dot"></span><span><b>拍法：</b>先复述 A 的问题 → 给一个可核对的事实 → 主动说“不能证明什么” → 承接直播/商品。</span></div>
+          <div class="item"><span class="dot light"></span><span><b>硬规则：</b>每条 B 必须回指一条 A；<b>没有证据不拍</b>。</span></div>
+          <div class="metrics"><b>看转化账：</b>短视频引流进房率 · 直播平均停留 · 引流成交占比 · 单客成交成本 · 复购潜力</div>
+          <div class="rule">“说事实，不说因果”：功效只说备案原文；不承诺“敷完不干”。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card rhythm">
+      <div class="head">
+        <div class="tag">WEEKLY RHYTHM · 轻闭环</div>
+        <h2>一周一母题<br>2A + 2B + 1 场直播</h2>
+      </div>
+      <div class="body">
+        <div class="step"><div class="day">周一</div><div class="what"><strong>母题会</strong> 选 1 题、核事实与合规、定 A/B 切入点</div></div>
+        <div class="step"><div class="day">周二</div><div class="what"><strong>集中拍摄</strong> 90–120′，人物 + 证据一次拍完</div></div>
+        <div class="step"><div class="day">周三</div><div class="what"><strong>A 主片</strong> 故事 / 判断；评论与关注收口</div></div>
+        <div class="step"><div class="day">周四</div><div class="what"><strong>A 切片</strong> 从评论里长出来的第二轮</div></div>
+        <div class="step"><div class="day">周五</div><div class="what"><strong>B 主片</strong> 证据 / 产品；打开直播预约</div></div>
+        <div class="step"><div class="day">周六</div><div class="what"><strong>B 问答 + 90′ 主题直播</strong><br>心智承接 → 产品转化 → 联动升维</div></div>
+        <div class="step"><div class="day">周日</div><div class="what"><strong>资产化 + 周复盘</strong> 切片、FAQ、三本账、下周唯一变量</div></div>
+      </div>
+      <div class="foot"><b>先跑 4 周。</b>资源不足就 1 母题 / 2 周；不扩号、不先加预算、不硬撑日更。未过闸门前，只做访谈、事实卡与试拍。</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="ledger">
+      <h3><i></i>三本账｜心智</h3>
+      <ul>
+        <li>品牌搜索量增幅（7 日均值 → 母题级）</li>
+        <li>互动率 · 主页→关注率 · 正向评论度</li>
+        <li>长尾传播周期（D1–D30）</li>
+      </ul>
+      <p>不跟 B 轨比 ROI；不把高播放直接当品牌资产。</p>
+    </div>
+    <div class="ledger">
+      <h3><i style="background:#5F8C35"></i>三本账｜转化</h3>
+      <ul>
+        <li>短视频引流进房率 · 直播平均停留</li>
+        <li>引流成交占比 · 单客成交成本 · ROI</li>
+        <li>复购潜力（早期代理）→ 90 日复购率</li>
+      </ul>
+      <p>先有单笔贡献毛利与 CAC_max，再谈放大；订单&lt;10 只写方向。</p>
+    </div>
+    <div class="ledger">
+      <h3><i style="background:#8DB35F"></i>三本账｜资产</h3>
+      <ul>
+        <li>可复用率（五项齐全才入库）</li>
+        <li>平均可切片数 · 实际复用率</li>
+        <li>长期长尾贡献 · 人设锚点提及率</li>
+      </ul>
+      <p>没有事实、素材、合规、切片、数据的，不算资产。</p>
+    </div>
+    <div class="guard">
+      <h3>四条不能越过</h3>
+      <ul>
+        <li><b>不编履历</b>：十年美妆渠道，不是十年研发。</li>
+        <li><b>不越备案</b>：舒缓只作产品名；不说修护、急救、敏感肌适用、高浓度。</li>
+        <li><b>不先烧钱</b>：未过合规 / 经济线，不放大投流。</li>
+        <li><b>不编数据</b>：空白写“无数据”，待核不得写“已核”。</li>
+      </ul>
+      <p>价格口径未统一、35.9/15 片倒挂未解决前：不拍价格母题，不直播即兴报价。</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div><span class="pill">先看</span><strong>当前事实以 2026-12-02 用户口述 / 12-03 决策为准；</strong>旧「不做抖音、不投流、不直播」是旧阶段判断，不能直接指导现在。发布前先查《06-零外落地事实与红线》。</div>
+    <div style="text-align:right;white-space:nowrap;"><strong>零外 LINGWAI</strong><br>向外归零，向内新生</div>
+  </div>
+
+</div>
+</body>
+</html>
