@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零外 LINGWAI · 直播原稿审读 v0.1</title>
+<style>
+  :root{--paper:#FAF7F0;--card:#FFFDF7;--ink:#243117;--muted:#6B765E;--green:#3B6D11;--deep:#2F5A0C;--sage:#C0DD97;--pale:#EAF3DE;--line:#D9D2C1;--amber:#8C5B08;--amberbg:#FFF4D8;--red:#A32D2D;--redbg:#FCEBEB;--grey:#F3F0E7;}
+  *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--paper);color:var(--ink)}
+  body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-size:13.5px;line-height:1.69;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:1360px;margin:0 auto;padding:22px 40px 36px}
+  .top{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:21px;font-size:11px;color:var(--muted)}
+  .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+  .mk{width:33px;height:33px;background:var(--deep);color:#fff;display:grid;place-items:center;font-family:"STZhongsong","Songti SC","SimSun",serif;font-size:21px;font-weight:900;line-height:1}
+  .brand b{display:block;font-size:14px;letter-spacing:.05em;line-height:1.1}
+  .brand small{display:block;font-size:8.5px;letter-spacing:.12em;color:var(--muted);margin-top:2px}
+  .top .r{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+  .top a{color:var(--green);text-decoration:none}
+  h1,h2,h3{font-family:"STZhongsong","Songti SC","SimSun",serif;font-weight:900;margin:0}
+  h1{font-size:45px;line-height:1.18}
+  h2{font-size:26px;line-height:1.3}
+  h3{font-size:18px;line-height:1.35}
+  p{margin:0 0 8px}p:last-child{margin-bottom:0}
+  .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:30px;align-items:start;position:relative;background:var(--pale);border:1px solid var(--sage);padding:25px 28px 22px 32px;margin-bottom:16px}
+  .hero:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--green)}
+  .eyebrow{font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--green);text-transform:uppercase}
+  .hero h1{margin:8px 0 10px}
+  .hero p{font-size:13px;line-height:1.78;color:#4D5D3F;max-width:780px}
+  .side{border-left:1px solid rgba(59,109,17,.24);padding-left:20px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:7px}
+  .side .k{font-size:10px;color:var(--muted);letter-spacing:.06em}
+  .side b{color:var(--deep);font-size:16px}
+  .side small{font-size:10.5px;line-height:1.6;color:var(--muted)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 16px}
+  .kpi{background:var(--card);border:1px solid var(--line);padding:13px 16px 12px;border-top:3px solid var(--dim)}
+  .kpi.green{border-top-color:var(--green)}.kpi.amber{border-top-color:#C18B1A}
+  .kpi .l{font-size:10.5px;color:var(--muted)}.kpi .v{font-family:Georgia,serif;font-size:29px;color:var(--deep);line-height:1.25}
+  .kpi.amber .v{color:var(--amber)}.kpi .s{font-size:10.5px;color:var(--muted)}
+  .callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);padding:12px 15px;font-size:12px;line-height:1.68;margin:12px 0}
+  .callout.red{border-left-color:var(--red);background:var(--redbg);color:#6D2222}
+  .callout.amber{border-left-color:#C18B1A;background:var(--amberbg);color:#5E4C23}
+  .section{margin-top:27px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+  .sec-head .title{display:flex;align-items:baseline;gap:9px}
+  .sec-head .no{font-family:Georgia,serif;font-size:11px;color:var(--muted)}
+  .sec-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
+  .tag{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 7px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+  .tag.green{background:var(--pale);border-color:var(--sage);color:var(--deep)}
+  .tag.amber{background:var(--amberbg);border-color:#E5C783;color:var(--amber)}
+  .tag.red{background:var(--redbg);border-color:#E6C1C1;color:var(--red)}
+  .tag.grey{background:var(--grey);color:var(--muted)}
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:11.5px}
+  th{background:var(--deep);color:#fff;text-align:left;padding:8px 10px;font-weight:700;vertical-align:top}
+  td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.62}
+  tr:nth-child(even) td{background:#FBF8F1}
+  .green{color:var(--deep);font-weight:800}.redtxt{color:var(--red);font-weight:800}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+  .card h3{margin-bottom:5px}.card p,.card li{font-size:11.5px;line-height:1.67;color:#4A5B3D}
+  .card ul{padding-left:18px;margin:5px 0 0}.card li{margin-bottom:3px}
+  .quote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sage);padding:13px 17px;margin-bottom:10px}
+  .quote .src{display:block;font-family:Georgia,serif;font-size:10px;color:var(--muted);letter-spacing:.03em;margin-bottom:5px}
+  .quote p{font-size:12.5px;line-height:1.82;color:#33442A;margin:0}
+  .quote .use{display:block;margin-top:7px;font-size:10.5px;color:var(--green);font-weight:800}
+  .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .topic-group{background:var(--card);border:1px solid var(--line);padding:13px 16px}
+  .topic-group h3{font-size:17px;margin-bottom:3px}
+  .topic-group p{font-size:11px;line-height:1.8;color:#4A5B3D;margin:0}
+  .topic-group .num{font-family:Georgia,serif;font-size:10px;color:var(--muted)}
+  .topic-group .c{font-size:10px;color:var(--muted);margin-left:4px}
+  .filemeta{background:var(--card);border:1px solid var(--line);padding:13px 16px;font-size:11.5px;line-height:1.75}
+  .filemeta code{font-family:Consolas,monospace;background:var(--grey);padding:1px 4px;font-size:10.5px;word-break:break-all}
+  .note{font-size:10.5px;color:var(--muted);line-height:1.6}
+  .footer{border-top:1px solid var(--line);margin-top:26px;padding-top:10px;display:flex;justify-content:space-between;gap:20px;font-size:10px;color:var(--muted);line-height:1.55}
+  .footer a{text-decoration:none;color:var(--green)}
+  @media(max-width:1000px){.wrap{padding:18px 20px}.hero{grid-template-columns:1fr}.hero .side{border-left:0;border-top:1px solid rgba(59,109,17,.24);padding-left:0;padding-top:12px}.grid2,.grid3,.topics{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}}
+  @media(max-width:650px){.wrap{padding:14px 13px}.top{flex-direction:column;align-items:flex-start}.top .r{justify-content:flex-start}.kpis{grid-template-columns:1fr}.footer{flex-direction:column;gap:4px}}
+  @media print{@page{size:A4;margin:12mm}body{background:#fff;font-size:9.5pt}.wrap{max-width:none;padding:0}.top{display:none}.quote,.card,.callout,.topic-group,table{break-inside:avoid}.footer{margin-top:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="#"><span class="mk">零</span><span><b>零外 LINGWAI</b><small>SOURCE REVIEW · ORIGINAL LIVE SCRIPT</small></span></a>
+    <div class="r"><a href="零外品牌-来源核验表_v0.1.html">← 来源核验表</a><a href="零外品牌-人货场工作SOP_v0.1/人货场工作清单_v0.1.html">工作清单</a><a href="零外品牌-创始人IP成长驾驶舱_v1.0/index.html">成长驾驶舱</a></div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">LIVE SCRIPT REVIEW · v0.1 · 2026-12-23</div>
+      <h1>这是 A 轨的原话，<br>不是产品证据稿。</h1>
+      <p>读完你提供的原直播稿：30 个编号话题、约 5,438 字，几乎全是创业、当爸、关系和自我管理。它有真实的创始人语气和判断；但没有品牌名、价格、购买引导，也不能替代 B 轨证据。下面只做<b>原文核对与拆解</b>，不改写你的口吻。</p>
+    </div>
+    <div class="side"><div class="k">原稿来源</div><b>用户 2026-12-23 提供</b><small>文件：Code_20261222(1).txt<br>已原样归档到项目数据附件；未改动原文。</small></div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">文本长度</div><div class="v">5,438</div><div class="s">250 行；按原文件统计（含换行）</div></div>
+    <div class="kpi green"><div class="l">编号话题</div><div class="v">30</div><div class="s">另有 3 条“没人接话时”的过渡句</div></div>
+    <div class="kpi amber"><div class="l">提到“面膜”</div><div class="v">1</div><div class="s">“洁面” 1 次；“洗面奶” 5 次</div></div>
+    <div class="kpi"><div class="l">提到“零外”</div><div class="v">0</div><div class="s">无品牌名 / 价格 / 链接 / 成交引导</div></div>
+  </div>
+
+  <div class="callout amber"><b>它在这套系统里的位置：</b>A轨「立信」的原始素材库，用来提取你的真实观点、体验和说话节奏；不是B轨「给证」的证据，也不能替代 90 分钟创始人访谈里的时间线与可核实事实。</div>
+
+  <section class="section">
+    <div class="sec-head"><div><div class="title"><span class="no">01</span><h2>30 个话题在讲什么</h2></div><p>按内容归类，不改变标题原文。</p></div><span class="tag green">原文索引</span></div>
+    <div class="topics">
+      <div class="topic-group"><h3>创业与生意 <span class="c">9 个</span></h3><p><span class="num">1.</span> 月薪 3 万，为什么还会想创业　<span class="num">2.</span> 创业和赚钱，真不是一回事　<span class="num">3.</span> 创业以后，时间到底自不自由　<span class="num">4.</span> 创业的好处、坏处和隐性成本　<span class="num">5.</span> 上班的累和创业的累，不是一种累　<span class="num">6.</span> 做老板以后，为什么很难跟人说心里话　<span class="num">7.</span> 创业到最后，拼的其实是心力　<span class="num">8.</span> 什么是韧性　<span class="num">30.</span> 做生意以后，我越来越不敢说大话</p></div>
+      <div class="topic-group"><h3>自我、勇气与情绪 <span class="c">8 个</span></h3><p><span class="num">9.</span> 人为什么会突然想证明自己　<span class="num">10.</span> 勇气不是不害怕　<span class="num">11.</span> 怎么大方地站在台面上　<span class="num">12.</span> 站在台上，谁都会尴尬　<span class="num">13.</span> 越长大，越不想急着解释自己　<span class="num">14.</span> 为什么有时候明明没事，也想一个人待一会儿　<span class="num">15.</span> 人真正成熟，是从承认自己有限开始　<span class="num">18.</span> 现在的我，不想再跟别人比快慢</p></div>
+      <div class="topic-group"><h3>家庭与关系 <span class="c">5 个</span></h3><p><span class="num">16.</span> 当爸以后，我开始理解以前父母说的很多话　<span class="num">17.</span> 有了孩子以后，朋友之间为什么慢慢变了　<span class="num">24.</span> 为什么女生会喜欢干净的男生　<span class="num">28.</span> 别把所有情绪都带回家　<span class="num">29.</span> 很多关系不是吵散的，是慢慢没话了</p></div>
+      <div class="topic-group"><h3>生活与自我管理 <span class="c">4 个</span></h3><p><span class="num">19.</span> 我为什么还在坚持早上健身　<span class="num">20.</span> 低成本变帅，先改生活习惯　<span class="num">26.</span> 你不用一下子把生活全部改掉　<span class="num">27.</span> 少刷一会儿手机，人真的会安静下来</p></div>
+      <div class="topic-group"><h3>洗脸与护肤 <span class="c">4 个</span></h3><p><span class="num">21.</span> 男生怎么才算把脸洗干净　<span class="num">22.</span> 洗面奶应该怎么选　<span class="num">23.</span> 洗面奶不是泡沫越多越好　<span class="num">25.</span> 男生洗完脸以后，为什么要简单保湿</p></div>
+    </div>
+    <p class="note" style="margin-top:8px">原文结构：30 个编号话题 + 文末 3 条“没人接话时，中间怎么顺”的过渡句（第 245–250 行）。</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><div><div class="title"><span class="no">02</span><h2>原文里最有“A轨立信”潜力的句子</h2></div><p>以下为直接摘录，未润色、未改写、未补事实。我标了原文行号。</p></div><span class="tag green">原文直引</span></div>
+    <div class="grid2">
+      <div class="quote"><span class="src">第 12–19 行 · 话题 2“创业和赚钱，真不是一回事”</span><p>“上班的时候，你把本职工作做好，公司到时间给你发工资。创业不是这样，创业是你先把事情做出来，再看市场愿不愿意为它付钱。”</p><p style="margin-top:6px">“所以赚钱是结果，创业是过程。创业不一定马上赚到钱，但它有可能让你做出一份真正属于自己的事业。”</p><span class="use">可做：创业成本、生意节奏、创始人判断</span></div>
+      <div class="quote"><span class="src">第 66–69 行 · 话题 8“什么是韧性”</span><p>“真正的韧性，是今天这件事把你打疼了，你晚上难受一会儿，第二天还能回来；这次做砸了，你不否认自己难受，但也不会因为一次失败，就把所有事情全停掉。”</p><span class="use">可做：做品牌的低谷、试错、长期主义</span></div>
+      <div class="quote"><span class="src">第 119–124 行 · 话题 15“人真正成熟，是从承认自己有限开始”</span><p>“年轻的时候，总觉得只要够努力，什么都能做好。后来才知道，人的时间、精力、能力都是有限的。有些事你就是做不好，有些人你就是留不住，有些机会错过了，也不一定还会再来。”</p><p style="margin-top:6px">“承认有限，不是认输。是知道什么该认真做，什么该放下，不再跟所有事情硬顶。”</p><span class="use">可做：取舍、经营优先级、创始人的边界</span></div>
+      <div class="quote"><span class="src">第 140–145 行 · 话题 18“现在的我，不想再跟别人比快慢”</span><p>“以前会一直看别人：谁起了一个号，谁的品牌卖得好，谁又拿到结果了。看完心里就急。现在觉得，每个人手里的牌不一样，阶段也不一样。有人跑得快，有人走得稳。”</p><span class="use">可做：新品牌不急着比规模、长期节奏</span></div>
+      <div class="quote"><span class="src">第 232–239 行 · 话题 30“做生意以后，我越来越不敢说大话”</span><p>“产品、供应链、售后、团队，每一块都有问题。所以现在别人问我一个东西到底怎么样，我会尽量把能说的说清楚，不能保证的不乱保证。”</p><p style="margin-top:6px">“做产品，我也不怕把缺点讲出来。洁面里有日用香精，面膜里有植物精油，这些我都会讲。不是说它不好，而是有人就是不耐受。”</p><p style="margin-top:6px">“人越做事情，越知道自己不知道什么。做生意到最后，信任比一次成交重要。”</p><span class="use">可做：品牌透明度、“信任比成交重要”、产品缺点披露</span></div>
+      <div class="quote"><span class="src">第 126–131 行 · 话题 16“当爸以后，我开始理解以前父母说的很多话”</span><p>“等自己到了这个位置才发现，他们当年担心的事情，很多不是随便说说。一个人要把另一个人照顾大，背后有多少没睡好的夜、没说出来的压力，不到那个时候，确实很难懂。”</p><span class="use">可做：家庭、责任、成长；属个人原话，需你决定公开范围</span></div>
+    </div>
+    <div class="callout"><b>我的建议（仅候选，不是已定）：</b>如果先选一个母题，话题 30“做生意以后，我越来越不敢说大话”最适合打开品牌信任：它来自你的原话，也直接接到面膜的备案原文与“有哪些植物精油”的事实；但这需要先核清“面膜里有植物精油”的表述和洁面当前状态，不能直接照稿复用。</div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><div><div class="title"><span class="no">03</span><h2>原稿里涉及产品的句子：先核，不直接播</h2></div><p>这些是原稿原文；但产品事实、当前在售状态和备案原文需要对应核实。</p></div><span class="tag red">需核实</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:54px">行号</th><th>原稿原文</th><th>为什么要先核 / 现在怎么处理</th></tr>
+      <tr><td>173–175</td><td>“我们自己这支，就是椰油酰甘氨酸钠、月桂酰谷氨酸钠，再加甜菜碱复配，里面还有泛醇 B5、神经酰胺这些东西，主要就是不想洗完太干。”<br>“但我也实话实说，这支里面有日用香精。如果你对香精敏感，用了容易泛红、刺痒，那就别硬用。任何洗面奶，第一次都可以先在下颌或者耳后试一下。”</td><td><b>洁面相关，当前状态冲突：</b>旧记录里“两个 SKU 已上线”与“洁面暂缓/镜头冻结”并存；备案功效原文未回填。且“甜菜碱复配、泛醇 B5、神经酰胺、日用香精”等配方事实，我这次没有从备案原文核对到。确认前，不把这段当现成直播话术。</td></tr>
+      <tr><td>237</td><td>“做产品，我也不怕把缺点讲出来。洁面里有日用香精，面膜里有植物精油，这些我都会讲。”</td><td>“面膜里有植物精油”在备案成分表可见（白花春黄菊花油、雪松木油）；但“洁面里有日用香精”仍需核对。“把缺点讲出来”可作为品牌原则候选，暂不写成定稿。</td></tr>
+      <tr><td>164–168</td><td>“洗得太狠，皮肤表面该留的东西也被带走了，短期觉得爽，时间长了，脸可能会越来越干，或者反过来出更多油。”</td><td>这是泛护肤观点，不是该产品的备案功效；作为科普也要确认表达是否客观。不要用来暗示洁面/面膜的功效。</td></tr>
+      <tr><td>197–202</td><td>“洗完脸以后，皮肤表面的水分会蒸发……有时候你越是什么都不涂，皮肤越会觉得缺东西，后面反而出更多油。”</td><td>同上：属于一般护肤常识断言，非产品备案功效。产品若提及，只按备案原文，不延伸出“修护/控油”等。</td></tr>
+      <tr><td>4</td><td>“昨天公屏上有个兄弟说，他现在月薪 3 万……”</td><td>涉及第三方观众的故事；公开复用前需取得同意/去标识化，或改写为匿名场景（不提供身份线索）。</td></tr>
+      <tr><td>126–138, 219–223</td><td>“当爸以后……”“有了孩子以后……”</td><td>涉及你本人和家人的信息；由你决定哪些可以公开、公开到什么程度，不默认全部可用。</td></tr>
+    </table></div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><div><div class="title"><span class="no">04</span><h2>它不能替你完成什么</h2></div><p>这份原稿解决的是“你原本怎么说”，不解决其他缺口。</p></div></div>
+    <div class="grid3">
+      <div class="card"><h3>不是事实卡</h3><ul><li>原稿没有时间线、具体年份、证据载体</li><li>“十年渠道经验”全文 0 次出现</li><li>它不是 90 分钟访谈，不能替代 07 访谈提纲</li></ul></div>
+      <div class="card"><h3>不是 B 轨给证</h3><ul><li>没有“零外”品牌名、价格、购买入口</li><li>没有逐条备案原文、证据卡或演示</li><li>“洗面奶”段落不能替代产品备案</li></ul></div>
+      <div class="card"><h3>不是已验证结论</h3><ul><li>哪个母题能卖，还没测过</li><li>用户原话、复购、成本仍缺</li><li>不能从这篇稿子推出 ROI 或收入</li></ul></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><div><div class="title"><span class="no">05</span><h2>这份原稿现在让我能做什么</h2></div><p>只做依赖这份原文的事，不扩写、不编造。</p></div></div>
+    <div class="filemeta">
+      <b>① 可直接做：</b>把你的 30 个话题做成 A 轨素材索引（已有）。<br>
+      <b>② 可直接做：</b>引用你的原话，作为母题候选的 A 轨材料；例如话题 30 的“信任比一次成交重要”。<br>
+      <b>③ 等你确认再做：</b>从这 30 个话题里选 1 个，整理成一份“A 轨原句 + B 轨要拿什么证据 + 直播要证明什么”的母题卡；不新增故事，不编台词。<br>
+      <b>④ 先不做：</b>把洁面/成分/护肤段落当作现成话术；等当前备案、在售状态和用法确认。<br>
+      <b>⑤ 仍缺：</b>你的 90 分钟访谈、产品备案确认、财务、订单、用户回访和逐场直播数据。
+    </div>
+  </section>
+
+  <div class="callout amber"><b>要你确认的一个点：</b>是否先做话题 30“做生意以后，我越来越不敢说大话”？它最适合接“信任”与“产品透明”；但我会只从你的原句和已核备案里取材，不重写你的口吻。你也可以选原稿里的其他话题（例如话题 2、8、15、18）。</div>
+
+  <div class="footer"><div>零外 LINGWAI · 直播原稿审读 v0.1 · 来源：用户提供的 Code_20261222(1).txt · 原文未改动</div><div><a href="零外品牌-创始人IP双轨操盘_v1.0/数据附件/直播原稿_20261222/原始直播稿_Code_20261222.txt">打开原始直播稿</a> · <a href="零外品牌-来源核验表_v0.1.html">来源核验表</a></div></div>
+</div>
+</body></html>
