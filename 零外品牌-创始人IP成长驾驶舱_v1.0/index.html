@@ -402,16 +402,16 @@
             <div class="legend"><span><i style="background:#B6A88E"></i>消耗</span><span><i style="background:#3B6D11"></i>成交金额</span></div>
           </div>
           <div class="chart-wrap" id="chartWrap"><div class="chart-tip" id="chartTip"></div></div>
-          <div class="chart-foot">11 天有消耗；19 天为 0。峰值 ROI 来自 ¥6.19 的小额测试日，不能当放量依据。</div>
+          <div class="chart-foot">11 天有消耗；19 天为 0。全期 7 日结算 ROI 1.32；峰值 ROI 来自 ¥6.19 的小额测试日，不能当放量依据。</div>
         </div>
         <div class="chart-side">
           <div>
             <div class="eyebrow">READ THE CURVE</div>
             <h2>别被 1.54 骗了</h2>
-            <p class="aside-intro">表面 ROI 被低消耗日拉高。真正花到钱的日子，回报只有 1.2–1.35。</p>
+            <p class="aside-intro">整体 1.54 被低消耗日拉高；7 日结算后只有 1.32。日耗 ≥¥50 的 8 天，7日结算 ROI 只有 1.20。</p>
           </div>
           <div id="chartNotes"></div>
-          <div class="verdict">先修承接与素材，不按 1.54 放量。</div>
+          <div class="verdict">7 日结算只有 1.32：先修承接、素材和经济线，不按 1.54 放量。</div>
         </div>
       </div>
       <div class="tab-jump">
@@ -656,7 +656,8 @@
       <div class="tipline"><span>消耗</span><span>${money(d.spend)}</span></div>
       <div class="tipline"><span>成交金额</span><span>${money(d.gmv)}</span></div>
       <div class="tipline"><span>订单 / ROI</span><span>${d.orders} · ${d.roi.toFixed(2)}</span></div>
-      <div class="tipline"><span>1h净ROI / 退款率</span><span>${d.netRoi.toFixed(2)} · ${d.refundRate.toFixed(2)}%</span></div>`;
+      <div class="tipline"><span>1h净ROI / 1h退款率</span><span>${d.netRoi.toFixed(2)} · ${d.refundRate.toFixed(2)}%</span></div>
+      <div class="tipline"><span>7日结算</span><span>${d.settledGmv ? '¥'+d.settledGmv.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})+' / '+d.settledOrders+'单' : '—'}</span></div>`;
     const wr=wrap.getBoundingClientRect();
     let x=e.clientX-wr.left+14, y=e.clientY-wr.top+10;
     tip.style.display='block';

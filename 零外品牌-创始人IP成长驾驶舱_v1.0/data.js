@@ -14,7 +14,7 @@ window.GROWTH_DATA = {
     "current": 1,
     "kicker": "PHASE 01 · 单点成交",
     "headline": "已经能卖，还没长出复利",
-    "summary": "付费直播画面在赚钱；视频内容、品牌搜索、复购和资产还没被验证。下一步不是加预算，而是让一个母题跑通 A→B→直播→数据。",
+    "summary": "付费直播画面带来 74.97% 成交；但 7 日结算后计划 ROI 只有 1.32。视频内容、品牌搜索、复购和资产还没被验证。下一步不是加预算，而是让一个母题跑通 A→B→直播→数据。",
     "stages": [
       {
         "n": "00",
@@ -25,7 +25,7 @@ window.GROWTH_DATA = {
       {
         "n": "01",
         "title": "单点成交",
-        "desc": "直播画面赚钱，其他素材未验证",
+        "desc": "直播画面有成交，7日结算后承压",
         "state": "current"
       },
       {
@@ -65,13 +65,13 @@ window.GROWTH_DATA = {
     {
       "label": "整体支付 ROI",
       "value": "1.54",
-      "sub": "日耗≥¥50 的 8 天 ≈ 1.35",
+      "sub": "7 日结算后只有 1.32",
       "tone": "amber"
     },
     {
-      "label": "1小时净成交 ROI",
-      "value": "1.45",
-      "sub": "1h净成交 ¥1,052.70 · 28 单",
+      "label": "7日结算 ROI",
+      "value": "1.32",
+      "sub": "结算 ¥952.90 · 26 单 · 85.65%",
       "tone": "amber"
     }
   ],
@@ -98,7 +98,7 @@ window.GROWTH_DATA = {
       "status": "已发生",
       "tone": "good",
       "value": "30 单 · ¥1,112.50",
-      "detail": "整体 ROI 1.54；1h 净 ROI 1.45；1h 退款 5.38%。"
+      "detail": "整体 ROI 1.54；7日结算 ROI 1.32；7日结算 ¥952.90 / 26 单。"
     },
     {
       "n": "04",
@@ -106,7 +106,7 @@ window.GROWTH_DATA = {
       "status": "未测",
       "tone": "none",
       "value": "复购未知 · 资产卡 0",
-      "detail": "1h 退款不等于全周期退款；没有复购队列，也没有内容资产入库。"
+      "detail": "7日结算后仍未测复购；没有复购队列，也没有内容资产入库。"
     }
   ],
   "daily": [
@@ -120,7 +120,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-11-25",
@@ -132,7 +135,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-11-26",
@@ -144,7 +150,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-11-27",
@@ -156,7 +165,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-11-28",
@@ -168,7 +180,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-11-29",
@@ -180,7 +195,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-11-30",
@@ -192,7 +210,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-01",
@@ -204,7 +225,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-02",
@@ -216,7 +240,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-03",
@@ -228,7 +255,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-04",
@@ -240,7 +270,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-05",
@@ -252,7 +285,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-06",
@@ -264,7 +300,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-07",
@@ -276,7 +315,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-08",
@@ -288,7 +330,10 @@ window.GROWTH_DATA = {
       "netGmv": 187.7,
       "netOrders": 5,
       "refundRate": 13.74,
-      "refund1h": 29.9
+      "refund1h": 29.9,
+      "settledGmv": 187.7,
+      "settledOrders": 5,
+      "settledRoi": 1.65
     },
     {
       "date": "2026-12-09",
@@ -300,7 +345,10 @@ window.GROWTH_DATA = {
       "netGmv": 59.8,
       "netOrders": 2,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 59.8,
+      "settledOrders": 2,
+      "settledRoi": 0.77
     },
     {
       "date": "2026-12-10",
@@ -312,7 +360,10 @@ window.GROWTH_DATA = {
       "netGmv": 29.9,
       "netOrders": 1,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 29.9,
+      "settledOrders": 1,
+      "settledRoi": 1.32
     },
     {
       "date": "2026-12-11",
@@ -324,7 +375,10 @@ window.GROWTH_DATA = {
       "netGmv": 29.9,
       "netOrders": 1,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 29.9,
+      "settledOrders": 1,
+      "settledRoi": 15.99
     },
     {
       "date": "2026-12-12",
@@ -336,7 +390,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-13",
@@ -348,7 +405,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-14",
@@ -360,7 +420,10 @@ window.GROWTH_DATA = {
       "netGmv": 206.8,
       "netOrders": 5,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 206.8,
+      "settledOrders": 5,
+      "settledRoi": 2.9
     },
     {
       "date": "2026-12-15",
@@ -372,7 +435,10 @@ window.GROWTH_DATA = {
       "netGmv": 99.8,
       "netOrders": 2,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 99.8,
+      "settledOrders": 2,
+      "settledRoi": 1.35
     },
     {
       "date": "2026-12-16",
@@ -384,7 +450,10 @@ window.GROWTH_DATA = {
       "netGmv": 129.7,
       "netOrders": 3,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 59.8,
+      "settledOrders": 2,
+      "settledRoi": 0.41
     },
     {
       "date": "2026-12-17",
@@ -396,7 +465,10 @@ window.GROWTH_DATA = {
       "netGmv": 129.7,
       "netOrders": 3,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 129.7,
+      "settledOrders": 3,
+      "settledRoi": 2.59
     },
     {
       "date": "2026-12-18",
@@ -408,7 +480,10 @@ window.GROWTH_DATA = {
       "netGmv": 89.7,
       "netOrders": 3,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 89.7,
+      "settledOrders": 3,
+      "settledRoi": 0.87
     },
     {
       "date": "2026-12-19",
@@ -420,7 +495,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-20",
@@ -432,7 +510,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     },
     {
       "date": "2026-12-21",
@@ -444,7 +525,10 @@ window.GROWTH_DATA = {
       "netGmv": 89.7,
       "netOrders": 3,
       "refundRate": 25.0,
-      "refund1h": 29.9
+      "refund1h": 29.9,
+      "settledGmv": 59.8,
+      "settledOrders": 2,
+      "settledRoi": 9.66
     },
     {
       "date": "2026-12-22",
@@ -456,7 +540,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0.0
     },
     {
       "date": "2026-12-23",
@@ -468,7 +555,10 @@ window.GROWTH_DATA = {
       "netGmv": 0.0,
       "netOrders": 0,
       "refundRate": 0.0,
-      "refund1h": 0.0
+      "refund1h": 0.0,
+      "settledGmv": 0.0,
+      "settledOrders": 0,
+      "settledRoi": 0
     }
   ],
   "chartNotes": [
@@ -478,14 +568,14 @@ window.GROWTH_DATA = {
       "note": "11/24–12/7 完全没花；12/8 才开始。"
     },
     {
-      "label": "日耗 ≥ ¥50 的 ROI",
-      "value": "1.35",
-      "note": "8 天合计；日耗 ≥¥100 的 3 天为 1.21。"
+      "label": "7日结算 ROI",
+      "value": "1.32",
+      "note": "整体 1.54、1h 净 1.45；再等结算，掉到 1.32。"
     },
     {
-      "label": "ROI 峰值来自",
-      "value": "¥6.19",
-      "note": "12-21：花 ¥6.19、ROI 19.32；不可当放量基准。"
+      "label": "日耗 ≥ ¥50 的 7日ROI",
+      "value": "1.20",
+      "note": "8 天合计；日耗 ≥¥100 的 3 天仅 0.93。"
     }
   ],
   "materials": {
@@ -779,7 +869,7 @@ window.GROWTH_DATA = {
   },
   "notes": [
     "数据窗口：2026-11-24 至 2026-12-23；读取时间 2026-12-23 00:47。",
-    "数字为平台页面归因值；1 小时退款 ≠ 全周期退货率。",
+    "数字为平台页面归因值；7日结算字段见原始日数据。7日/14日/30日/90日结算字段在本快照同值，不等于完整财务净利。",
     "所有素材/投放数据仅来自创始人账号零外DD，不含官方号。"
   ]
 };

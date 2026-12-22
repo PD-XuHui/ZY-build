@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零外 LINGWAI · 来源核验表 v0.1</title>
+<style>
+  :root{--paper:#FAF7F0;--card:#FFFDF7;--ink:#243117;--muted:#6B765E;--green:#3B6D11;--deep:#2F5A0C;--sage:#C0DD97;--pale:#EAF3DE;--line:#D9D2C1;--amber:#8C5B08;--amberbg:#FFF4D8;--red:#A32D2D;--redbg:#FCEBEB;--grey:#F3F0E7;}
+  *{box-sizing:border-box} html,body{margin:0;padding:0;background:var(--paper);color:var(--ink)}
+  body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-size:13.5px;line-height:1.68;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:1360px;margin:0 auto;padding:22px 40px 36px}
+  .top{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:21px;font-size:11px;color:var(--muted)}
+  .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+  .mk{width:33px;height:33px;background:var(--deep);color:#fff;display:grid;place-items:center;font-family:"STZhongsong","Songti SC","SimSun",serif;font-size:21px;font-weight:900;line-height:1}
+  .brand b{display:block;font-size:14px;letter-spacing:.05em;line-height:1.1}
+  .brand small{display:block;font-size:8.5px;letter-spacing:.12em;color:var(--muted);margin-top:2px}
+  .top a{color:var(--green);text-decoration:none}
+  .top .r{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+  h1,h2,h3{font-family:"STZhongsong","Songti SC","SimSun",serif;font-weight:900;margin:0}
+  h1{font-size:45px;line-height:1.18;letter-spacing:.005em}
+  h2{font-size:26px;line-height:1.3}
+  h3{font-size:18px;line-height:1.35}
+  p{margin:0 0 8px} p:last-child{margin-bottom:0}
+  .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:30px;align-items:start;position:relative;background:var(--pale);border:1px solid var(--sage);padding:25px 28px 22px 32px;margin-bottom:16px}
+  .hero:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--green)}
+  .eyebrow{font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--green);text-transform:uppercase}
+  .hero h1{margin:8px 0 10px}
+  .hero p{font-size:13px;line-height:1.78;color:#4D5D3F;max-width:780px}
+  .side{border-left:1px solid rgba(59,109,17,.24);padding-left:20px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:7px}
+  .side .k{font-size:10px;color:var(--muted);letter-spacing:.06em}
+  .side b{color:var(--deep);font-size:16px}
+  .side small{font-size:10.5px;line-height:1.6;color:var(--muted)}
+  .callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);padding:12px 15px;font-size:12px;line-height:1.68;margin:12px 0}
+  .callout.red{border-left-color:var(--red);background:var(--redbg);color:#6D2222}
+  .callout.amber{border-left-color:#C18B1A;background:var(--amberbg);color:#5E4C23}
+  .callout b{color:inherit}
+  .section{margin-top:27px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+  .sec-head .title{display:flex;align-items:baseline;gap:9px}
+  .sec-head .no{font-family:Georgia,serif;font-size:11px;color:var(--muted)}
+  .sec-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
+  .tag{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 7px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+  .tag.green{background:var(--pale);border-color:var(--sage);color:var(--deep)}
+  .tag.amber{background:var(--amberbg);border-color:#E5C783;color:var(--amber)}
+  .tag.red{background:var(--redbg);border-color:#E6C1C1;color:var(--red)}
+  .tag.grey{background:var(--grey);color:var(--muted)}
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:11.5px}
+  th{background:var(--deep);color:#fff;text-align:left;padding:8px 10px;font-weight:700;vertical-align:top}
+  td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.62}
+  tr:nth-child(even) td{background:#FBF8F1}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .green{color:var(--deep);font-weight:800}
+  .redtxt{color:var(--red);font-weight:800}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .card{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+  .card h3{margin-bottom:6px}
+  .card p,.card li{font-size:11.5px;line-height:1.68;color:#4A5B3D}
+  .card ul{padding-left:18px;margin:5px 0 0}
+  .quote{background:var(--card);border:1px solid var(--line);padding:16px 19px;line-height:1.86;font-size:12.5px;white-space:normal}
+  .quote .label{display:block;font-size:10px;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
+  .quote b{color:var(--deep)}
+  .source-link{font-size:10.5px;color:var(--muted);margin-top:7px}
+  .source-link a{color:var(--green)}
+  .step{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);padding:14px 16px;margin-bottom:9px}
+  .step .n{font-family:Georgia,serif;font-size:22px;line-height:1;color:var(--green);width:25px;flex:0 0 auto}
+  .step h3{font-size:18px;margin-bottom:3px}
+  .step p{font-size:11.5px;color:#4A5B3D;line-height:1.66}
+  .footer{border-top:1px solid var(--line);margin-top:26px;padding-top:10px;display:flex;justify-content:space-between;gap:20px;font-size:10px;color:var(--muted);line-height:1.55}
+  .footer a{text-decoration:none;color:var(--green)}
+  @media(max-width:1000px){.wrap{padding:18px 20px}.hero{grid-template-columns:1fr}.hero .side{border-left:0;border-top:1px solid rgba(59,109,17,.24);padding-left:0;padding-top:12px}.cards{grid-template-columns:1fr}h1{font-size:34px}}
+  @media(max-width:700px){.wrap{padding:14px 13px}.top{align-items:flex-start;flex-direction:column}.top .r{justify-content:flex-start}.footer{flex-direction:column;gap:4px}}
+  @media print{@page{size:A4;margin:12mm}body{background:#fff;font-size:9.5pt}.wrap{max-width:none;padding:0}.top{display:none}.hero,.card,.quote,.step,.callout,table{break-inside:avoid}.footer{margin-top:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="#"><span class="mk">零</span><span><b>零外 LINGWAI</b><small>SOURCE LEDGER · AFTER WITHDRAWAL</small></span></a>
+    <div class="r"><a href="零外品牌-人货场工作SOP_v0.1/人货场工作清单_v0.1.html">工作清单</a><a href="零外品牌-创始人IP成长驾驶舱_v1.0/index.html">成长驾驶舱</a><a href="零外品牌-创始人IP双轨操盘_v1.0/README.md">双轨底稿</a></div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">SOURCE CHECK · v0.1 · 2026-12-23</div>
+      <h1>先分清：原文、<br>原始字段、派生值</h1>
+      <p>我撤回了本轮由我假设推算或自行起草的内容。这里只列<b>能从原始文件直接核对</b>的东西：原始数据列、原始备案原文、以及用它们做的最简单加减。没有直播文案，没有价格判断，没有成本结论。</p>
+    </div>
+    <div class="side"><div class="k">撤回状态</div><b>工作执行包 v0.1 已撤下</b><small>5份底稿 + 索引 + README + 样式文件，已从当前目录与工作清单链接中删除。此页是撤回后唯一新增的核对文件。</small></div>
+  </header>
+
+  <div class="callout red"><b>已撤回 / 不采用：</b>基于“每单1盒”“假设平台费按GMV”等假设推出的成本结余、保本线、CAC；我自行写的直播高风险问答、90分钟骨架、B轨文案、产品证据卡与价格建议；所有“已做/已出初稿”的标记。以上不作为任何决策依据。</div>
+
+  <section class="section">
+    <div class="sec-head"><div><div class="title"><span class="no">01</span><h2>千川原始数据：这些列确实在日数据里</h2></div><p>来源：此前从巨量千川后台读取的 30 天日数据 CSV（读取时间 2026-12-23 00:38–00:47）。</p></div><span class="tag green">原始字段</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:152px">项目</th><th>原始字段 / 算式</th><th class="num">合计</th><th>性质</th></tr>
+      <tr><td>整体消耗</td><td>Σ `整体消耗(元)`（30 行）</td><td class="num green">¥723.86</td><td>原始字段求和</td></tr>
+      <tr><td>整体成交金额 / 订单</td><td>Σ `整体成交金额(元)` / Σ `整体成交订单数`</td><td class="num">¥1,112.50 / 30单</td><td>原始字段求和</td></tr>
+      <tr><td>整体支付 ROI</td><td>整体成交金额 ÷ 整体消耗 = 1,112.50 ÷ 723.86</td><td class="num">1.54</td><td><b>派生</b>（日字段为平台值）</td></tr>
+      <tr><td>1 小时净成交金额 / 订单</td><td>Σ `1小时净成交金额(元)` / Σ `1小时净成交订单数`</td><td class="num">¥1,052.70 / 28单</td><td>原始字段求和</td></tr>
+      <tr><td>1 小时净成交 ROI</td><td>1,052.70 ÷ 723.86</td><td class="num">1.45</td><td><b>派生</b></td></tr>
+      <tr><td>1 小时内退款</td><td>Σ `1小时内退款金额(元)` = 59.80；59.80 ÷ 1,112.50 = 5.38%</td><td class="num">¥59.80 / 5.38%</td><td>字段求和 / 派生率</td></tr>
+      <tr><td><b>7日结算金额 / 订单</b></td><td>Σ `7日结算金额(元)` / Σ `7日结算订单数`</td><td class="num green"><b>¥952.90 / 26单</b></td><td><b>原始字段求和</b></td></tr>
+      <tr><td><b>7日结算 ROI</b></td><td>952.90 ÷ 723.86</td><td class="num green"><b>1.32</b></td><td><b>派生</b></td></tr>
+      <tr><td>7日 GMV结算率 / 订单结算率</td><td>952.90 ÷ 1,112.50；26 ÷ 30</td><td class="num">85.65% / 86.67%</td><td>派生</td></tr>
+      <tr><td>14/30/90日结算字段</td><td>分别求和：均为 ¥952.90 / 26单（与7日同值）</td><td class="num">同值</td><td>原始字段；<b>不是4个独立观察</b></td></tr>
+    </table></div>
+    <p class="source-link">原始文件：[零外DD直播计划_30天日数据_20261124-20261223.csv](零外品牌-创始人IP双轨操盘_v1.0/数据附件/千川_20261223/创始人账号_零外DD/零外DD直播计划_30天日数据_20261124-20261223.csv) · [08 报告](零外品牌-创始人IP双轨操盘_v1.0/08-千川后台首轮读数_20261223.md)</p>
+    <div class="callout amber"><b>能说到哪一步：</b>这些字段和加减关系可以核对；7日结算字段确实存在。<b>但不能由此推出“赚钱/亏损/保本 ROI/CAC 上限”</b>——那需要完整单件成本、订单盒数、全周期退款等数据。原执行包里的成本结算是假设，不是这份 CSV 的事实。</div>
+    <div class="callout"><b>字段与口径：</b>7日结算金额与订单是平台字段，7日结算 ROI 是我用“7日结算金额 ÷ 整体消耗”的派生值；14/30/90 日字段在本次快照中与7日同值，不能算作四个独立窗口的验证。它们都不是财务净利润。</div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><div><div class="title"><span class="no">02</span><h2>备案原文：只摘录，不延伸</h2></div><p>来源：原始文件《零外舒缓保湿面膜备案文案.docx》。以下均为原文摘录，不做功效延伸。</p></div><span class="tag green">原文</span></div>
+    <div class="quote">
+      <span class="label">产品名称 / 净含量</span>零外舒缓保湿面膜　净含量：28ml×10片
+    </div>
+    <div class="quote" style="margin-top:9px">
+      <span class="label">成分（原文）</span>库拉索芦荟（ALOE BARBADENSIS）叶水、甘油、水、1,2-己二醇、对羟基苯乙酮、卡波姆、积雪草（CENTELLA ASIATICA）提取物、马齿苋（PORTULACA OLERACEA）提取物。<br>其他微量成分：泛醇、黄原胶、羧甲基脱乙酰壳多糖、精氨酸、甘草酸二钾、白花春黄菊（ANTHEMIS NOBILIS）花油、雪松（CEDRUS DEODARA）木油。
+    </div>
+    <div class="quote" style="margin-top:9px">
+      <span class="label">功效（原文）</span>柔和水润配方，密集滋润肌肤，改善肌肤干燥、粗糙状态，多种护肤精华成分，清爽沁透补水，焕发水嫩美颜肌肤，更显细嫩光滑。
+    </div>
+    <div class="quote" style="margin-top:9px">
+      <span class="label">使用方法 / 注意（原文）</span>取出面膜展开并敷于面部，调整膜布使其与肌肤完全贴合；约15~20分钟后，揭下面膜，轻轻拍打或按摩至精华吸收，用清水洗净即可。<br>仅供外用，如不慎入眼，请用大量清水冲洗；三岁以下儿童勿用。
+    </div>
+    <p class="source-link">原文文件：[零外舒缓保湿面膜备案文案.docx](零外品牌-交付包_v1.0/03-原始资料/零外舒缓保湿面膜备案文案.docx) · 备案号：粤G妆网备字2026255966 · 备案人/生产企业：广东伊美生物科技有限公司</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><div><div class="title"><span class="no">03</span><h2>旧文件里出现过、但我这次没有重新核实的记录</h2></div><p>这些不是我编的，但也不是本次从千川后台得到的当前事实。</p></div><span class="tag amber">未重新核实</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>事项</th><th>旧文件里的记录</th><th>现在能用到什么程度</th></tr>
+      <tr><td>价格</td><td>39.9 元 / 10 片；29.9 元 / 12 片；35.9 元 / 15 片（来自既有价格记录/06）</td><td><b>旧口径，未重新核实</b>；35.9 的渠道待确认，单片价倒挂未解决。不写成“当前已确认”。</td></tr>
+      <tr><td>部分成本</td><td>6.6 元/盒、2.7 元/件运费、约 5.8% 平台费（旧文件的口述记录）</td><td><b>不完整、未经财务确认</b>；我不再拿它做结余、保本或 CAC 计算。</td></tr>
+      <tr><td>创始人</td><td>零外DD 为创始人本人账号（用户 2026-12-23 确认）；10 年美妆渠道经验为旧口述</td><td>账号归属已确认；“10年渠道”的公开时间线与证据仍未补齐。</td></tr>
+      <tr><td>官方号</td><td>「零外品牌官方账号」已独立存为 SQLite 数据库</td><td>不纳入本表、不纳入创始人账号分析。</td></tr>
+    </table></div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><div><div class="title"><span class="no">04</span><h2>目前明确的空白：没有就不算</h2></div><p>下面这些缺口没填之前，无法做对应结论或文案。</p></div><span class="tag red">缺</span></div>
+    <div class="cards">
+      <div class="card"><h3>财务 / 成本</h3><ul><li>完整单件成本、包材、平台费口径</li><li>全周期退款/退货、佣金、售后、人工</li><li>每单平均盒数 / SKU结构</li></ul></div>
+      <div class="card"><h3>用户 / 复购</h3><ul><li>脱敏订单、新老客、30/60/90日复购</li><li>3–5位买家回访原话</li><li>对创始人和内容的看法</li></ul></div>
+      <div class="card"><h3>直播 / 品牌</h3><ul><li>逐场停留、来源、商品点击、成交</li><li>品牌词搜索7日基线、目标词排名</li><li>创始人 90 分钟访谈与真实故事</li></ul></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><div><div class="title"><span class="no">05</span><h2>撤回后保留什么</h2></div><p>现在只有“来源核验表”这一页，以及原有系统文件。</p></div></div>
+    <div class="step"><div class="n">01</div><div><h3>保留：原始数据与原文</h3><p>千川 30 天日数据 CSV、原始备案文案、原官方号独立数据库，以及可在原文件中复核的字段和加减关系。</p></div></div>
+    <div class="step"><div class="n">02</div><div><h3>保留：工作清单及人货场框架</h3><p>只作为要做什么的目录，不代表已完成，也不再把待补项写成像事实。</p></div></div>
+    <div class="step"><div class="n">03</div><div><h3>不保留：假设结论与自起草内容</h3><p>不保留成本结余、保本线、CAC 结论；不保留自编写的直播问答、90分钟直播骨架、B轨文案、价格 FAQ 和产品证据卡。</p></div></div>
+  </section>
+
+  <div class="footer"><div>零外 LINGWAI · 来源核验表 v0.1 · 2026-12-23 · 本表只做来源核对，不是财务/法务终审</div><div><a href="零外品牌-人货场工作SOP_v0.1/人货场工作清单_v0.1.html">工作清单</a> · <a href="零外品牌-创始人IP成长驾驶舱_v1.0/index.html">成长驾驶舱</a></div></div>
+</div>
+</body></html>

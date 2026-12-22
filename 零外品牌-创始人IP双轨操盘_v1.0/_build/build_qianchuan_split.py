@@ -35,6 +35,56 @@ founder_summary = {
     "compliance_flags": old["compliance_flags"],
     "official_account_note": "官方号数据见 ../官方号_独立数据库/；全账户数据见 ../全账户参考_非IP考核/。两者均不参与创始人IP考核。",
 }
+
+# 1h net was too early. The raw 30-day daily file also has settled windows; aggregate them here.
+daily_path = FOUNDER / "零外DD直播计划_30天日数据_20261124-20261223.csv"
+with daily_path.open(encoding="utf-8-sig") as f:
+    daily_rows = list(csv.DictReader(f))
+
+
+def _n(s: str) -> float:
+    return float((s or "0").replace(",", "").replace("%", "").strip() or 0)
+
+
+spend = sum(_n(r["整体消耗(元)"]) for r in daily_rows)
+gmv = sum(_n(r["整体成交金额(元)"]) for r in daily_rows)
+orders = sum(_n(r["整体成交订单数"]) for r in daily_rows)
+net1h = sum(_n(r["1小时净成交金额(元)"]) for r in daily_rows)
+net1h_orders = sum(_n(r["1小时净成交订单数"]) for r in daily_rows)
+settled7d = sum(_n(r["7日结算金额(元)"]) for r in daily_rows)
+settled7d_orders = sum(_n(r["7日结算订单数"]) for r in daily_rows)
+
+
+def _settled_block(threshold: int | None) -> dict:
+    rs = [r for r in daily_rows if threshold is None or _n(r["整体消耗(元)"]) >= threshold]
+    s = sum(_n(r["整体消耗(元)"]) for r in rs)
+    g = sum(_n(r["整体成交金额(元)"]) for r in rs)
+    o = sum(_n(r["整体成交订单数"]) for r in rs)
+    p7 = sum(_n(r["7日结算金额(元)"]) for r in rs)
+    return {
+        "days": len(rs) if threshold is not None else None,
+        "整体支付ROI": round(g / s, 2) if s else 0,
+        "7日结算ROI": round(p7 / s, 2) if s else 0,
+        "整体消耗_元": round(s, 2), "整体成交金额_元": round(g, 2),
+        "整体成交订单数": int(o), "7日结算金额_元": round(p7, 2),
+    }
+
+
+founder_summary["settlement_summary"] = {
+    "note": "原始30天日数据中的7日/14日/30日/90日结算字段在本快照同值；以7日结算为主口径。1小时净成交不是终局。",
+    "整体支付": {"消耗_元": round(spend, 2), "成交金额_元": round(gmv, 2), "订单数": int(orders), "ROI": round(gmv / spend, 2)},
+    "1小时净成交": {"金额_元": round(net1h, 2), "订单数": int(net1h_orders), "ROI": round(net1h / spend, 2)},
+    "7日结算": {
+        "金额_元": round(settled7d, 2), "订单数": int(settled7d_orders),
+        "ROI": round(settled7d / spend, 2),
+        "GMV结算率": round(settled7d / gmv * 100, 2),
+        "订单结算率": round(settled7d_orders / orders * 100, 2),
+        "结算订单成本_元": round(spend / settled7d_orders, 2),
+    },
+    "口径差": {"整体GMV与7日结算差_元": round(gmv - settled7d, 2), "1h净成交与7日结算差_元": round(net1h - settled7d, 2)},
+    "日耗_ge_50": _settled_block(50),
+    "日耗_ge_100": _settled_block(100),
+}
 (FOUNDER / "零外DD_创始人账号_数据摘要.json").write_text(
     json.dumps(founder_summary, ensure_ascii=False, indent=2), encoding="utf-8"
 )
