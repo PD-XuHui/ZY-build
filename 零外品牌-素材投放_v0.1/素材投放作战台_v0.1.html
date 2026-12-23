@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零外 LINGWAI · 素材投放作战台 v0.1</title>
+<style>
+  :root{--paper:#FAF7F0;--card:#FFFDF7;--ink:#243117;--muted:#6B765E;--green:#3B6D11;--deep:#2F5A0C;--sage:#C0DD97;--pale:#EAF3DE;--line:#D9D2C1;--amber:#8C5B08;--amberbg:#FFF4D8;--red:#A32D2D;--redbg:#FCEBEB;--grey:#F3F0E7;}
+  *{box-sizing:border-box} html,body{margin:0;padding:0;background:var(--paper);color:var(--ink)}
+  body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-size:13.5px;line-height:1.68;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:1360px;margin:0 auto;padding:22px 40px 36px}
+  .top{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:21px;font-size:11px;color:var(--muted)}
+  .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+  .mk{width:33px;height:33px;background:var(--deep);color:#fff;display:grid;place-items:center;font-family:"STZhongsong","Songti SC","SimSun",serif;font-size:21px;font-weight:900;line-height:1}
+  .brand b{display:block;font-size:14px;letter-spacing:.05em;line-height:1.1}
+  .brand small{display:block;font-size:8.5px;letter-spacing:.12em;color:var(--muted);margin-top:2px}
+  .top a{color:var(--green);text-decoration:none}
+  .top .r{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+  h1,h2,h3{font-family:"STZhongsong","Songti SC","SimSun",serif;font-weight:900;margin:0}
+  h1{font-size:45px;line-height:1.18;letter-spacing:.005em}
+  h2{font-size:26px;line-height:1.3}
+  h3{font-size:17px;line-height:1.35}
+  p{margin:0 0 8px} p:last-child{margin-bottom:0}
+  a{color:var(--green)}
+  .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:30px;align-items:stretch;position:relative;background:var(--pale);border:1px solid var(--sage);padding:25px 28px 22px 32px;margin-bottom:14px}
+  .hero:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--green)}
+  .eyebrow{font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--green);text-transform:uppercase}
+  .hero h1{margin:8px 0 10px}
+  .hero p{font-size:13px;line-height:1.78;color:#4D5D3F;max-width:780px}
+  .hero .meta{font-size:10.5px;color:var(--muted);margin-top:10px}
+  .herostats{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:stretch}
+  .hs{background:var(--card);border:1px solid var(--line);padding:10px 12px 9px}
+  .hs .k{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.05em}
+  .hs b{display:block;font-size:22px;color:var(--deep);font-family:Georgia,"STZhongsong",serif;line-height:1.25;font-variant-numeric:tabular-nums}
+  .hs small{display:block;font-size:9.5px;color:var(--muted);line-height:1.45}
+  .callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);padding:12px 15px;font-size:12px;line-height:1.68;margin:12px 0}
+  .callout.red{border-left-color:var(--red);background:var(--redbg);color:#6D2222}
+  .callout.amber{border-left-color:#C18B1A;background:var(--amberbg);color:#5E4C23}
+  .callout b{color:inherit}
+  .section{margin-top:27px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+  .sec-head .title{display:flex;align-items:baseline;gap:9px}
+  .sec-head .no{font-family:Georgia,serif;font-size:11px;color:var(--muted)}
+  .sec-head p{font-size:11px;color:var(--muted);margin:0}
+  .tag{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 7px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+  .tag.green{background:var(--pale);border-color:var(--sage);color:var(--deep)}
+  .tag.amber{background:var(--amberbg);border-color:#E5C783;color:var(--amber)}
+  .tag.red{background:var(--redbg);border-color:#E6C1C1;color:var(--red)}
+  .tag.grey{background:var(--grey);color:var(--muted)}
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:11.5px}
+  th{background:var(--deep);color:#fff;text-align:left;padding:8px 10px;font-weight:700;vertical-align:top}
+  td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.55}
+  tr:nth-child(even) td{background:#FBF8F1}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  th.num{text-align:right}
+  .sub{font-size:10px;color:var(--muted)}
+  .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+  .card h3{margin-bottom:5px}
+  .card p,.card li{font-size:11.5px;line-height:1.68;color:#4A5B3D}
+  .card ul{padding-left:18px;margin:5px 0 0}
+  .card .big{font-family:Georgia,serif;font-size:22px;color:var(--deep);line-height:1.3}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+  .chip{display:inline-block;font-size:11px;padding:3px 10px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+  .chip.red{border-color:#E6C1C1;background:var(--redbg);color:var(--red)}
+  .chip.amber{border-color:#E5C783;background:var(--amberbg);color:var(--amber)}
+  .chip.green{border-color:var(--sage);background:var(--pale);color:var(--deep)}
+  .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px;align-items:center}
+  .fbtn{font:inherit;font-size:11px;padding:3px 11px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .fbtn:hover{border-color:var(--green)}
+  .fbtn.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .prog{margin-left:auto;font-size:11px;color:var(--muted)}
+  .prog b{color:var(--deep);font-size:15px}
+  .chk-cell{text-align:center}
+  .chk-cell input{width:15px;height:15px;accent-color:var(--green);cursor:pointer}
+  .weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+  .week{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--green);padding:13px 14px}
+  .week .wn{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--green)}
+  .week h3{font-size:18px;margin:2px 0 6px}
+  .week ul{padding-left:17px;margin:0 0 8px}
+  .week li{font-size:11px;line-height:1.62;color:#4A5B3D}
+  .week .gate{font-size:10.5px;line-height:1.55;color:var(--amber);background:var(--amberbg);border:1px solid #E5C783;padding:6px 8px}
+  .formula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);padding:11px 15px;font-size:13px;font-weight:700;margin-bottom:10px}
+  .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:13px;align-items:start}
+  .calc{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+  .calc label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
+  .calc input{width:100%;font:inherit;font-size:16px;padding:6px 9px;border:1px solid var(--line);background:#fffdf7;color:var(--ink)}
+  .calc-out{margin-top:9px;font-size:12px}
+  .calc-out b{font-size:20px;color:var(--deep);font-family:Georgia,serif}
+  .gaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gapbox{background:var(--card);border:1px solid var(--line);padding:13px 15px}
+  .gapbox h3{font-size:16px;margin-bottom:5px}
+  .gapbox ul{padding-left:17px;margin:4px 0 0}
+  .gapbox li{font-size:11.5px;line-height:1.68;color:#4A5B3D;margin-bottom:3px}
+  .footer{border-top:1px solid var(--line);margin-top:26px;padding-top:10px;display:flex;justify-content:space-between;gap:20px;font-size:10px;color:var(--muted);line-height:1.65}
+  .footer a{text-decoration:none;color:var(--green)}
+  @media(max-width:1100px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.cards3{grid-template-columns:1fr}.two{grid-template-columns:1fr}.gaps{grid-template-columns:1fr}}
+  @media(max-width:700px){.wrap{padding:14px 13px}.top{align-items:flex-start;flex-direction:column}.top .r{justify-content:flex-start}.footer{flex-direction:column;gap:4px}.weeks{grid-template-columns:1fr}h1{font-size:34px}.herostats{grid-template-columns:1fr}}
+  @media print{@page{size:A4;margin:10mm}body{background:#fff;font-size:9.5pt}.wrap{max-width:none;padding:0}.top{display:none}.hero,.card,.week,.callout,.gapbox,table{break-inside:avoid}.filters,.prog{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="brand" href="../README.md"><span class="mk">零</span><span><b>零外 LINGWAI</b><small>CREATIVE DELIVERY · v0.1</small></span></a>
+    <div class="r"><a href="../README.md">工作区首页</a><a href="../零外品牌-创始人IP成长驾驶舱_v1.0/index.html">成长驾驶舱</a><a href="../零外品牌-来源核验表_v0.1.html">来源核验表</a><a href="01-素材投放体检_20261223.md">体检 MD</a></div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">CREATIVE DELIVERY · 素材投放作战台 · 2026-12-23</div>
+      <h1>素材投放作战台</h1>
+      <p>这不是又一份报表。它先回答：钱花在哪种素材上、换回了什么；再回答：明天先停什么、补什么、测什么。</p>
+      <p class="meta">数据截至 2026-12-23 00:47 · 仅创始人账号 零外DD · 30 天（11-24 ～ 12-23）· 计划 1883995880078411 · 不含官方号 · 未改千川后台</p>
+    </div>
+    <div class="herostats">
+      <div class="hs"><span class="k">30 天消耗</span><b>¥723.86</b><small>整体 ROI 1.54 · 7 日结算 1.32</small></div>
+      <div class="hs"><span class="k">视频：消耗 → 成交</span><b>56.55% → 20.63%</b><small>15 条视频 · 5 单 · 整体 ROI 0.56</small></div>
+      <div class="hs"><span class="k">直播间画面 1h 净 ROI</span><b>3.50</b><small>30.57% 消耗 → 74.97% 成交</small></div>
+      <div class="hs"><span class="k">视频 0 单条数</span><b>11 / 15</b><small>吃掉 47.1% 的视频消耗</small></div>
+    </div>
+  </header>
+
+  <div class="callout"><b>一句话诊断：</b>直播间画面用 30.57% 的消耗拿下 74.97% 的成交；视频花了 56.55% 的消耗只拿回 20.63%。<b>先防漏，不放大。</b></div>
+  <div class="callout red"><b>先记住这条红线：</b>零外DD 计划日预算 ¥300,000、1h 净成交 ROI 目标 6.00、账户日预算「不限」、<b>开播会自动恢复投放</b>。在预算 / 单场止损 / 审批人未定前先改成有限值；<b>开播前必须确认</b>。</div>
+
+  <!-- ============================== 01 体检 ============================== -->
+  <section class="section" id="checkup">
+    <div class="sec-head">
+      <div class="title"><span class="no">01</span><h2>体检：钱花在哪，换回什么</h2></div>
+      <p>30 天 · 仅零外DD · 派生指标由原始字段复算</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>素材类型</th><th class="num">数量</th><th class="num">消耗</th><th class="num">消耗占比</th><th class="num">成交金额</th><th class="num">成交占比</th><th class="num">订单</th><th class="num">单均成本</th><th>ROI</th></tr></thead>
+        <tbody>
+          <tr><td><b>直播间画面</b></td><td class="num">1</td><td class="num">¥221.27</td><td class="num">30.57%</td><td class="num">¥834.00</td><td class="num">74.97%</td><td class="num">24</td><td class="num">¥9.22</td><td>整体 3.77（派生）· 1h 净 3.50</td></tr>
+          <tr><td><b>视频素材</b></td><td class="num">15</td><td class="num">¥409.34</td><td class="num">56.55%</td><td class="num">¥229.50</td><td class="num">20.63%</td><td class="num">5</td><td class="num">¥81.87</td><td>整体 0.56</td></tr>
+          <tr><td><b>其他创意</b></td><td class="num">1</td><td class="num">¥93.25（差额）</td><td class="num">12.88%</td><td class="num">¥49.00</td><td class="num">4.40%</td><td class="num">1</td><td class="num">¥93.25（差额）</td><td>≈0.53（差额）</td></tr>
+          <tr><td><b>合计</b></td><td class="num">17</td><td class="num"><b>¥723.86</b></td><td class="num">100%</td><td class="num"><b>¥1,112.50</b></td><td class="num">100%</td><td class="num">30</td><td class="num">¥24.13</td><td>整体 1.54 · 7 日结算 1.32</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards3">
+      <div class="card"><h3>流量贵：不是点击率的问题</h3><p class="big">11.4×</p><p>视频点击单价 ¥1.17，直播间画面 ¥0.10。千次展现 ¥196.42 vs ¥12.70（15.5×）；单均成本 ¥81.87 vs ¥9.22（8.9×）。</p><p class="sub">视频 CTR 16.79% 其实高于直播间画面 12.43%。</p></div>
+      <div class="card"><h3>有单的少：一半的钱没有信号</h3><p class="big">4 / 15</p><p>出单的 4 条合计 ROI 只有 1.06（消耗 ¥216.68 → 成交 ¥229.50 / 5 单）。另外 11 条 0 单，花掉 ¥192.66（47.1%）。</p></div>
+      <div class="card"><h3>结构错位：旧池不是双轨内容</h3><ul><li>情绪 / 生活 8 条：¥143.54 → 1 单（¥69.90）</li><li>产品 / 成分 / 信任 3 条：¥204.94 → 4 单（方向，&lt;10 单）</li><li>真正的 A 轨新素材 2 条：曝光 69 / 62 次</li><li>洁面 1 条：¥22.11，0 单，错配风险</li></ul></div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>视频 vs 直播间画面（派生）</th><th class="num">视频 15 条</th><th class="num">直播间画面 1 条</th><th>对比</th></tr></thead>
+        <tbody>
+          <tr><td>展现 / 点击</td><td class="num">2,084 / 350</td><td class="num">17,421 / 2,166</td><td>—</td></tr>
+          <tr><td>CTR（点击 ÷ 展现）</td><td class="num">16.79%</td><td class="num">12.43%</td><td>视频高 4.36pp</td></tr>
+          <tr><td>CPM（消耗 ÷ 展现 × 1000）</td><td class="num">¥196.42</td><td class="num">¥12.70</td><td>视频是 15.5 倍</td></tr>
+          <tr><td>CPC（消耗 ÷ 点击）</td><td class="num">¥1.17</td><td class="num">¥0.10</td><td>视频是 11.4 倍</td></tr>
+          <tr><td>转化率（订单 ÷ 点击）</td><td class="num">1.43%</td><td class="num">1.11%</td><td>视频略高</td></tr>
+          <tr><td>成交订单</td><td class="num">5</td><td class="num">24</td><td>—</td></tr>
+          <tr><td>单均成本（消耗 ÷ 订单）</td><td class="num">¥81.87</td><td class="num">¥9.22</td><td>视频是 8.9 倍</td></tr>
+          <tr><td>整体 ROI（成交 ÷ 消耗）</td><td class="num">0.56</td><td class="num">3.77（派生）</td><td>同口径（整体）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout amber" style="margin-top:12px"><b>不能这么读：</b>7 日结算没有拆到素材（素材 ROI 都是整体 / 1h 净，不是利润）；5 单 / 4 单 / 1 单都 &lt;10 单，只作方向性信号；没有 3 秒 / 完播 / 进房 UV / 停留 / 频次数据，不能区分「钩子问题」还是「承接问题」。<a href="01-素材投放体检_20261223.md">看完整体检 →</a></div>
+  </section>
+
+  <!-- ============================== 02 处置 ============================== -->
+  <section class="section" id="dispose">
+    <div class="sec-head">
+      <div class="title"><span class="no">02</span><h2>存量素材处置：15 条逐条有交代</h2></div>
+      <p>建议动作 · 需投手在后台确认状态后执行</p>
+    </div>
+    <div class="chips">
+      <span class="chip red">暂停 · 合规复核 1 条 · ¥95.57</span>
+      <span class="chip">停投 9 条 · ¥165.65</span>
+      <span class="chip amber">限额留观 2 条 · ¥109.37</span>
+      <span class="chip green">A 轨补证据 / 样本 3 条 · ¥38.75</span>
+    </div>
+    <div class="filters" role="group" aria-label="按处置筛选">
+      <button type="button" class="fbtn on" data-filter="all">全部 15</button>
+      <button type="button" class="fbtn" data-filter="review">暂停 · 合规复核 1</button>
+      <button type="button" class="fbtn" data-filter="stop">停投 9</button>
+      <button type="button" class="fbtn" data-filter="watch">限额留观 2</button>
+      <button type="button" class="fbtn" data-filter="atrack">A 轨补证据 3</button>
+      <span class="prog">已确认执行 <b id="progress">0</b> / 15 · 本机保存</span>
+    </div>
+    <div class="tbl-wrap">
+      <table id="dispose">
+        <thead><tr><th class="num">#</th><th>素材（标题简写）</th><th class="num">消耗</th><th class="num">单</th><th class="num">ROI</th><th class="num">CTR</th><th>处置</th><th class="chk-cell">已执行</th></tr></thead>
+        <tbody>
+          <tr data-cat="review" data-id="7719847811751690250"><td class="num">1</td><td><b>一款面膜加不加香精，我们聊了很久</b><br><span class="sub">产品 / 成分 / 信任 · 文案把「舒缓补水」当功效讲</span></td><td class="num">¥95.57</td><td class="num">1</td><td class="num">0.73</td><td class="num">17.45%</td><td><span class="tag red">暂停 · 合规复核</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 1 条处置"></td></tr>
+          <tr data-cat="watch" data-id="7720580209542037504"><td class="num">2</td><td><b>买面膜前，先想清楚这两件事</b><br><span class="sub">产品 / 成分 / 信任 · 唯一 ≥2 单的素材</span></td><td class="num">¥45.20</td><td class="num">2</td><td class="num">1.32</td><td class="num">13.11%</td><td><span class="tag amber">限额留观</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 2 条处置"></td></tr>
+          <tr data-cat="watch" data-id="7720217263890202667"><td class="num">3</td><td><b>不想让第一批信任我们的人后悔</b><br><span class="sub">产品 / 成分 / 信任 · 1 单不足以下结论</span></td><td class="num">¥64.17</td><td class="num">1</td><td class="num">0.47</td><td class="num">16.00%</td><td><span class="tag amber">限额留观</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 3 条处置"></td></tr>
+          <tr data-cat="stop" data-id="7719100316130050084"><td class="num">4</td><td><b>我的宝贝给我生了一个宝宝</b><br><span class="sub">情绪 / 生活 · 0 单</span></td><td class="num">¥34.99</td><td class="num">0</td><td class="num">0</td><td class="num">18.59%</td><td><span class="tag grey">停投</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 4 条处置"></td></tr>
+          <tr data-cat="atrack" data-id="7717931623149781033"><td class="num">5</td><td><b>零外是什么？一个品牌创始人真诚的初心</b><br><span class="sub">品牌理念 / A 轨候选 · 0 单但 CTR 25.74%</span></td><td class="num">¥32.00</td><td class="num">0</td><td class="num">0</td><td class="num">25.74%</td><td><span class="tag green">停付费 · 转 A 轨候选</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 5 条处置"></td></tr>
+          <tr data-cat="stop" data-id="7719100376344281129"><td class="num">6</td><td><b>你持续想什么，就会走向什么</b><br><span class="sub">情绪 / 生活 · 0 单</span></td><td class="num">¥24.93</td><td class="num">0</td><td class="num">0</td><td class="num">17.78%</td><td><span class="tag grey">停投</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 6 条处置"></td></tr>
+          <tr data-cat="stop" data-id="7718971809567588395"><td class="num">7</td><td><b>花一两百万买来的创业复盘</b><br><span class="sub">情绪 / 创业 · 0 单 · 金额需证据</span></td><td class="num">¥21.82</td><td class="num">0</td><td class="num">0</td><td class="num">19.35%</td><td><span class="tag grey">停投 · 补证据</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 7 条处置"></td></tr>
+          <tr data-cat="stop" data-id="7720217047565451298"><td class="num">8</td><td><b>越长大，越不想为小事较劲了</b><br><span class="sub">情绪 / 生活 · 1 单 ROI 5.95 是极小样本</span></td><td class="num">¥11.74</td><td class="num">1</td><td class="num">5.95</td><td class="num">14.42%</td><td><span class="tag grey">停投 · 不放大</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 8 条处置"></td></tr>
+          <tr data-cat="stop" data-id="7719100271570845737"><td class="num">9</td><td><b>希望我们都能活得快乐又自由</b><br><span class="sub">情绪 / 生活 · 0 单</span></td><td class="num">¥20.14</td><td class="num">0</td><td class="num">0</td><td class="num">18.09%</td><td><span class="tag grey">停投</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 9 条处置"></td></tr>
+          <tr data-cat="stop" data-id="7719472326379880463"><td class="num">10</td><td><b>敏感是一种天赋，痛苦也会是双倍的</b><br><span class="sub">情绪 / 生活 · 0 单</span></td><td class="num">¥25.75</td><td class="num">0</td><td class="num">0</td><td class="num">26.37%</td><td><span class="tag grey">停投</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 10 条处置"></td></tr>
+          <tr data-cat="atrack" data-id="7721713692840869951"><td class="num">11</td><td><b>干了十年美妆，创业还得从头来过</b><br><span class="sub">A 轨候选 · 69 展 0 点击 · 「十年」需限定美妆渠道</span></td><td class="num">¥0.54</td><td class="num">0</td><td class="num">0</td><td class="num">0.00%</td><td><span class="tag green">补证据后重测（A 轨）</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 11 条处置"></td></tr>
+          <tr data-cat="atrack" data-id="7721713682313084964"><td class="num">12</td><td><b>一个新品牌的底气，不是说自己多好</b><br><span class="sub">A 轨候选 · 62 展 11 点击 0 单 · 样本不足</span></td><td class="num">¥6.21</td><td class="num">0</td><td class="num">0</td><td class="num">17.74%</td><td><span class="tag green">补样本（A 轨）</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 12 条处置"></td></tr>
+          <tr data-cat="stop" data-id="7721713692777365546"><td class="num">13</td><td><b>洗完脸紧绷发涩，可能是洗过头了</b><br><span class="sub">洁面 · 0 单 · 洁面状态未定，内容—商品错配</span></td><td class="num">¥22.11</td><td class="num">0</td><td class="num">0</td><td class="num">6.00%</td><td><span class="tag red">停投（错配）</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 13 条处置"></td></tr>
+          <tr data-cat="stop" data-id="7721713675007148074"><td class="num">14</td><td><b>人不是输给难，是输给那句“算了”</b><br><span class="sub">情绪 / 生活 · 0 单</span></td><td class="num">¥4.17</td><td class="num">0</td><td class="num">0</td><td class="num">21.43%</td><td><span class="tag grey">停投</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 14 条处置"></td></tr>
+          <tr data-cat="stop" data-id="7721713707793039423"><td class="num">15</td><td><b>车刚开出来，我心里空了一块</b><br><span class="sub">情绪 / 生活 · 审核不通过（可优化）· 6 展 0 消耗</span></td><td class="num">¥0.00</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td><span class="tag grey">不再投（审核不通过）</span></td><td class="chk-cell"><input type="checkbox" aria-label="已执行第 15 条处置"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:10px"><b>「限额留观」不是继续随便投：</b>#2 / #3 是仅有的两条 08 报告也建议做小样本测试的 B 轨雏形素材 —— 保持内容不动，<b>设单格硬上限</b>，到上限或到时间就停；不因 1–2 单放大，也不因样本小全杀。勾选只保存在本机浏览器；投手在千川后台确认状态后再勾。<a href="04-存量素材处置表_15条.csv">看完整处置表（含理由 / 前置条件 / 负责人）→</a></div>
+  </section>
+
+  <!-- ============================== 03 四周 ============================== -->
+  <section class="section" id="weeks">
+    <div class="sec-head">
+      <div class="title"><span class="no">03</span><h2>4 周排期：先止血，再测试</h2></div>
+      <p>没批准测试盘之前：新增投流 = 0 · 存量只减不增</p>
+    </div>
+    <div class="weeks">
+      <div class="week">
+        <div class="wn">第 1 周 · D1–D7</div>
+        <h3>止血 + 建档</h3>
+        <ul>
+          <li>按处置表执行：停投 / 留观 / 合规复核</li>
+          <li>建素材投放台账（05 模板）</li>
+          <li>导出 3 秒 / 完播 / 平均播放时长、进房 UV、停留、7 日结算</li>
+          <li>确认 3 条暂停追投是否随开播恢复</li>
+          <li>停投前截图留档</li>
+        </ul>
+        <div class="gate">过关门：在投素材无合规 / 错配风险；15 条全有处置；台账建好</div>
+      </div>
+      <div class="week">
+        <div class="wn">第 2 周 · D8–D14</div>
+        <h3>补事实 + 定母题</h3>
+        <ul>
+          <li>创始人 30 分钟访谈：出镜人 / 十年渠道 / 一两百万 / 完整成本</li>
+          <li>产品 / 合规对 #1 出书面结论</li>
+          <li>拉品牌搜索 7 日基线</li>
+          <li>从 8 个候选母题选 1 个「可生产」</li>
+          <li>写 A / B 脚本与 Brief</li>
+        </ul>
+        <div class="gate">过关门：P0 关键项有结论；母题卡已确认</div>
+      </div>
+      <div class="week">
+        <div class="wn">第 3 周 · D15–D21</div>
+        <h3>第一个变量测试</h3>
+        <ul>
+          <li>拍 1 个母题：A 主片 2 个钩子版本 + B 主片 2 个证据顺序版本</li>
+          <li>合规复审</li>
+          <li>测试盘获批 → 只开 1 个测试格（2 个版本，各设上限）</li>
+          <li>24h / 72h 数据记录</li>
+        </ul>
+        <div class="gate">过关门：有 1 个变量的可对比数据；无合规事故</div>
+      </div>
+      <div class="week">
+        <div class="wn">第 4 周 · D22–D28</div>
+        <h3>判决 + 复盘</h3>
+        <ul>
+          <li>按判决规则给「放大 / 观察 / 止损」</li>
+          <li>只保留 1 个继续方向</li>
+          <li>周报四行结论 + 数据完整率</li>
+          <li>决定是否进 P2；胜出素材入资产卡</li>
+        </ul>
+        <div class="gate">过关门：有书面判决；不因 &lt;10 单放大；完整率 &lt;80% 不下方向结论</div>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:8px">叠加现有周节奏：周一母题会 → 周二集中拍摄 → 周三 A 主片 → 周五 B 主片 → 周六 90 分钟直播 → 周复盘。资源不够就降级为「两周 1 个母题」，不降级「合规 / 上限 / 一次一个变量」。</p>
+  </section>
+
+  <!-- ============================== 04 测试 ============================== -->
+  <section class="section" id="test">
+    <div class="sec-head">
+      <div class="title"><span class="no">04</span><h2>测试设计：一次只改一个变量</h2></div>
+      <p>首轮不测人群、不测价格、不测主播</p>
+    </div>
+    <div class="formula">测试格 = 1 个母题 × 1 条轨道 × 1 个变量版本 × 1 个定向层</div>
+    <div class="two">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>轨道</th><th>首轮只测</th><th>V1</th><th>V2</th><th>必须固定</th></tr></thead>
+          <tbody>
+            <tr><td><b>A 轨</b><br><span class="sub">立信 · 看触达 / 关注 / 搜索</span></td><td>前 3 秒钩子</td><td>提问式开头</td><td>判断式开头</td><td>同母题 / 同主体 / 同收口 / 同定向层</td></tr>
+            <tr><td><b>B 轨</b><br><span class="sub">给证 · 看进房 / 成交 / 结算</span></td><td>证据顺序</td><td>先读包装 / 备案</td><td>先演示质地</td><td>同证据 / 同产品 / 同 CTA / 同定向层</td></tr>
+          </tbody>
+        </table>
+        <div class="callout amber" style="margin-top:10px"><b>判决看这里：</b>立即停（违规 / 错配 / 事实争议）→ 止损（低于保本线 80% 连续 2 天 / CAC 超线连续 2 天 / 花到上限无有效线索）→ 观察（保本线 80–100% 或 &lt;10 单）→ 放大（≥ 保本 ROI 且 CAC ≤ CAC_max，连续 2 天，承接正常；一次 +20–30%）。<a href="03-素材投放数据与判决.md">完整判决规则 →</a></div>
+      </div>
+      <div class="calc">
+        <h3 style="font-size:16px;margin-bottom:6px">预算护栏（不编数字）</h3>
+        <label for="weeklyBudget">该轨周预算（元）＝ 周投流总预算 × 该轨占比（待创始人批准后填）</label>
+        <input id="weeklyBudget" type="number" min="0" step="100" inputmode="decimal" placeholder="待填，例：1000">
+        <div class="calc-out">单格测试上限（×5%）：<b id="capOut">待填</b></div>
+        <p class="sub" style="margin-top:6px">没有批准预算 → 新增投流 = 0。单格花到上限就停；周预算太小导致单格低于平台最低起量时，<b>减少测试格数</b>，不要拆细。</p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
+        <p class="sub"><b>待创始人确认：</b>月投流总上限 ¥____ · 测试盘 ¥____ / 周 · 保本 ROI 与 CAC_max（财务给数前不填）。已确认红线：计划日预算 ¥300,000、ROI 目标 6.00、开播自动恢复；素材追投 / 一键调速不重启；2027-01-04 前完成「乘方」迁移确认。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 05 缺口 ============================== -->
+  <section class="section" id="gaps">
+    <div class="sec-head">
+      <div class="title"><span class="no">05</span><h2>数据缺口：先补这 4 个 P0</h2></div>
+      <p>完整 15 项见 03 · 数据完整率 &lt;80% 的周不下方向结论</p>
+    </div>
+    <div class="gaps">
+      <div class="gapbox">
+        <h3><span class="tag red">P0</span> 不补就不能投 / 不能判</h3>
+        <ul>
+          <li><b>G1 完整单件成本</b> → 算不出保本 ROI / CAC_max → 创始人 + 财务 · W2</li>
+          <li><b>G2 合规结论</b>：#1「舒缓补水」、十年渠道、一两百万、洁面状态 → 产品 / 合规 · W2</li>
+          <li><b>G3 素材标签</b>：母题ID / 轨道 / 版本 / 定向层 / 事实卡ID → 操盘手 · W1</li>
+          <li><b>G4 素材级 7 日结算</b> → 现在所有 ROI 是整体 / 1h，不能当利润 → 投手 · W1</li>
+        </ul>
+      </div>
+      <div class="gapbox">
+        <h3><span class="tag amber">P1</span> 不补就判断不了</h3>
+        <ul>
+          <li>3 秒 / 完播 / 平均播放时长</li>
+          <li>进房 UV / 进房率 / 停留 / 引流成交占比</li>
+          <li>直播逐场承接数据（停留、来源、成交）</li>
+          <li>7 日之后的全周期退款 / 退货 · 新客标识</li>
+          <li>品牌搜索 7 日基线 / 主页访问 / 关注</li>
+          <li>投放操作日志（预算 / 出价 / 定向变更）</li>
+        </ul>
+        <h3 style="margin-top:8px"><span class="tag grey">P2</span> 优化项</h3>
+        <p class="sub">素材制作成本 / 工时 · 素材频次 / 疲劳 · 「其他创意」明细消耗 · 人群 / 定向数据</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:12px"><b>4 周后应该拿到：</b>15 条存量素材 100% 处置 → 台账可用（标签完整率 ≥80%）→ 1 个母题跑完 2A + 2B + 1 场直播 → 1 个素材级变量有对比数据 → 有财务签字的保本线 → 对「视频素材还投不投」有书面判决 → 0 合规事故。</div>
+  </section>
+
+  <div class="footer">
+    <div>来源：巨量千川后台只读快照（2026-12-23 00:38–00:47）· 创始人账号 零外DD · 直播计划 1883995880078411<br>
+      <a href="README.md">工作台说明</a> · <a href="01-素材投放体检_20261223.md">01 体检</a> · <a href="02-素材投放执行方案.md">02 执行方案</a> · <a href="03-素材投放数据与判决.md">03 数据与判决</a> · <a href="04-存量素材处置表_15条.csv">04 处置表</a> · <a href="05-素材投放测试台账_模板.csv">05 测试台账模板</a></div>
+    <div>零外 LINGWAI · 素材投放作战台 v0.1 · 内部经营资料<br>未经授权请勿外传</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY = 'zy-creative-disposal-v01';
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#dispose tbody tr'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { saved = {}; }
+
+  function filter(f){
+    rows.forEach(function(r){
+      r.hidden = !(f === 'all' || r.getAttribute('data-cat') === f);
+    });
+    btns.forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-filter') === f);
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ filter(b.getAttribute('data-filter')); });
+  });
+
+  function updateProgress(){
+    var n = rows.filter(function(r){ return r.querySelector('input[type=checkbox]').checked; }).length;
+    var p = document.getElementById('progress');
+    if (p) p.textContent = n;
+  }
+  rows.forEach(function(r){
+    var id = r.getAttribute('data-id');
+    var cb = r.querySelector('input[type=checkbox]');
+    if (saved[id]) cb.checked = true;
+    cb.addEventListener('change', function(){
+      if (cb.checked) saved[id] = true; else delete saved[id];
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  var wb = document.getElementById('weeklyBudget');
+  var out = document.getElementById('capOut');
+  if (wb) {
+    wb.addEventListener('input', function(){
+      var v = parseFloat(wb.value);
+      out.textContent = (isFinite(v) && v > 0) ? ('¥' + (v * 0.05).toFixed(2)) : '待填';
+    });
+  }
+})();
+</script>
+</body>
+</html>
