@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零外DD · 素材内容体系 v0.1</title>
+<style>
+  :root{--paper:#FAF7F0;--card:#FFFDF7;--ink:#243117;--muted:#6B765E;--green:#3B6D11;--deep:#2F5A0C;--sage:#C0DD97;--pale:#EAF3DE;--line:#D9D2C1;--amber:#8C5B08;--amberbg:#FFF4D8;--red:#A32D2D;--redbg:#FCEBEB;--grey:#F3F0E7;}
+  *{box-sizing:border-box} html,body{margin:0;padding:0;background:var(--paper);color:var(--ink)}
+  body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-size:13.5px;line-height:1.68;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:1360px;margin:0 auto;padding:22px 40px 36px}
+  .top{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:21px;font-size:11px;color:var(--muted)}
+  .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+  .mk{width:33px;height:33px;background:var(--deep);color:#fff;display:grid;place-items:center;font-family:"STZhongsong","Songti SC","SimSun",serif;font-size:21px;font-weight:900;line-height:1}
+  .brand b{display:block;font-size:14px;letter-spacing:.05em;line-height:1.1}
+  .brand small{display:block;font-size:8.5px;letter-spacing:.12em;color:var(--muted);margin-top:2px}
+  .top a{color:var(--green);text-decoration:none}
+  .top .r{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+  h1,h2,h3{font-family:"STZhongsong","Songti SC","SimSun",serif;font-weight:900;margin:0}
+  h1{font-size:46px;line-height:1.15;letter-spacing:.005em}
+  h2{font-size:26px;line-height:1.3}
+  h3{font-size:17px;line-height:1.35}
+  p{margin:0 0 8px} p:last-child{margin-bottom:0}
+  a{color:var(--green)}
+  .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:30px;align-items:stretch;position:relative;background:var(--pale);border:1px solid var(--sage);padding:25px 28px 22px 32px;margin-bottom:14px}
+  .hero:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--green)}
+  .eyebrow{font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--green);text-transform:uppercase}
+  .hero h1{margin:8px 0 8px}
+  .hero .slogan{font-size:22px;font-family:"STZhongsong","Songti SC",serif;font-weight:900;color:var(--deep);margin:4px 0 8px}
+  .hero p{font-size:12.5px;line-height:1.78;color:#4D5D3F;max-width:760px}
+  .hero .meta{font-size:10.5px;color:var(--muted);margin-top:10px}
+  .herostats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .hs{background:var(--card);border:1px solid var(--line);padding:10px 12px 9px}
+  .hs .k{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.05em}
+  .hs b{display:block;font-size:22px;color:var(--deep);font-family:Georgia,"STZhongsong",serif;line-height:1.25}
+  .hs small{display:block;font-size:9.5px;color:var(--muted);line-height:1.45}
+  .callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);padding:12px 15px;font-size:12.5px;line-height:1.7;margin:12px 0}
+  .callout.red{border-left-color:var(--red);background:var(--redbg);color:#6D2222}
+  .callout.amber{border-left-color:#C18B1A;background:var(--amberbg);color:#5E4C23}
+  .callout b{color:inherit}
+  .section{margin-top:26px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+  .sec-head .title{display:flex;align-items:baseline;gap:9px}
+  .sec-head .no{font-family:Georgia,serif;font-size:11px;color:var(--muted)}
+  .sec-head p{font-size:11px;color:var(--muted);margin:0}
+  .tag{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 7px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+  .tag.green{background:var(--pale);border-color:var(--sage);color:var(--deep)}
+  .tag.amber{background:var(--amberbg);border-color:#E5C783;color:var(--amber)}
+  .tag.red{background:var(--redbg);border-color:#E6C1C1;color:var(--red)}
+  .tag.grey{background:var(--grey);color:var(--muted)}
+  .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .linecard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--green);padding:14px 16px}
+  .linecard.alt{border-top-color:#7C8F5B}
+  .linecard.reuse{border-top-color:#C2A25A}
+  .linecard h3{margin:2px 0 5px;font-size:20px}
+  .linecard .who{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--green);margin-bottom:5px}
+  .linecard p,.linecard li{font-size:11.5px;line-height:1.68;color:#4A5B3D}
+  .linecard .say{font-size:13px;color:var(--deep);font-weight:800;line-height:1.5}
+  .linecard ul{padding-left:17px;margin:5px 0 0}
+  .linecard .meta{font-size:10px;color:var(--muted);border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}
+  .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .step{background:var(--card);border:1px solid var(--line);padding:10px 11px;position:relative}
+  .step .n{font-family:Georgia,serif;font-size:20px;color:var(--green);line-height:1}
+  .step h3{font-size:14px;margin:2px 0 2px}
+  .step p{font-size:10.5px;color:#4A5B3D;line-height:1.5}
+  .step .wk{font-size:9.5px;color:var(--muted);letter-spacing:.05em}
+  .bar{display:flex;height:26px;border:1px solid var(--line);overflow:hidden;margin:6px 0 4px;font-size:10px}
+  .bar span{display:flex;align-items:center;padding-left:7px;color:#fff;overflow:hidden;white-space:nowrap}
+  .bar .b1{background:var(--deep)}.bar .b2{background:var(--green)}.bar .b3{background:#C18B1A}.bar .b4{background:#C2A25A}.bar .b5{background:#8B9480}.bar .b6{background:#A7A093}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:10.5px;color:var(--muted)}
+  .legend i{display:inline-block;width:9px;height:9px;margin-right:4px;vertical-align:-1px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:11.5px}
+  th{background:var(--deep);color:#fff;text-align:left;padding:8px 10px;font-weight:700;vertical-align:top}
+  td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.6}
+  tr:nth-child(even) td{background:#FBF8F1}
+  .wkrow td:first-child{font-weight:800;white-space:nowrap}
+  .weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .week{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--green);padding:12px 14px}
+  .week .wn{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--green)}
+  .week h3{font-size:17px;margin:2px 0 5px}
+  .week p{font-size:11px;color:#4A5B3D;line-height:1.6}
+  .gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .gate{background:var(--card);border:1px solid var(--line);padding:13px 15px}
+  .gate b{color:var(--deep)}
+  .gate h3{font-size:16px;margin-bottom:3px}
+  .gate p{font-size:11.5px;color:#4A5B3D;line-height:1.68}
+  .footer{border-top:1px solid var(--line);margin-top:26px;padding-top:10px;display:flex;justify-content:space-between;gap:20px;font-size:10px;color:var(--muted);line-height:1.65}
+  .footer a{text-decoration:none;color:var(--green)}
+  @media(max-width:1100px){.hero{grid-template-columns:1fr}.cards3{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,1fr)}.weeks{grid-template-columns:repeat(2,1fr)}.gates{grid-template-columns:1fr}}
+  @media(max-width:700px){.wrap{padding:14px 13px}.top{align-items:flex-start;flex-direction:column}.top .r{justify-content:flex-start}.footer{flex-direction:column;gap:4px}.flow{grid-template-columns:repeat(2,1fr)}.weeks{grid-template-columns:1fr}h1{font-size:34px}}
+  @media print{@page{size:A4;margin:10mm}body{background:#fff;font-size:9.5pt}.wrap{max-width:none;padding:0}.top{display:none}.hero,.linecard,.step,.week,.gate,.callout,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="brand" href="../README.md"><span class="mk">零</span><span><b>零外 LINGWAI</b><small>ZERO-OUT DD · CONTENT SYSTEM · v0.1</small></span></a>
+    <div class="r"><a href="../README.md">工作区首页</a><a href="01-内容定位与三条内容线.md">01 定位</a><a href="02-母题库_v0.1.md">02 母题库</a><a href="03-脚本模板与钩子库.md">03 模板</a><a href="04-生产排期与SOP.md">04 SOP</a></div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">ZERO-OUT DD · 素材内容体系 · 2026-12-23</div>
+      <h1>零外DD 素材内容体系</h1>
+      <div class="slogan">不急着让你买，先把面膜背面摊开。</div>
+      <p>只做面膜线 · 创始人本人账号 · 三条内容线 · 21 条母题 · 每周 1 个母题 = 2A + 2B。</p>
+      <p class="meta">依据：06 已核事实 · 01 双轨 · 12-23 小红书 / 抖音对标 · 30 天素材 + 11 场直播数据</p>
+    </div>
+    <div class="herostats">
+      <div class="hs"><span class="k">内容线</span><b>3</b><small>给证 / 判断 / 问答</small></div>
+      <div class="hs"><span class="k">母题库</span><b>21</b><small>15 对标 + 6 事实延伸</small></div>
+      <div class="hs"><span class="k">每周母题</span><b>1</b><small>2A + 2B · 一次只改一个变量</small></div>
+      <div class="hs"><span class="k">首月</span><b>4 周</b><small>S-05 → S-01 → S-03 → S-04</small></div>
+    </div>
+  </header>
+
+  <div class="callout"><b>定位（内部选题过滤器）：</b>零外DD 是一个没有自己工厂的新品牌创始人，把面膜背面每一行字摊开给你看。<b>一条内容不在这句话里，就先别拍。</b></div>
+  <div class="callout red"><b>三道闸，缺一条都不发：</b>① 事实卡（谁、哪一天、证据）→ ② 合规结论 → ③ 数据记录。没有事实卡、没有合规结论 → 不拍、不发、不投。</div>
+
+  <section class="section">
+    <div class="sec-head">
+      <div class="title"><span class="no">01</span><h2>三条内容线：先跑前两条，第三条只做切片</h2></div>
+      <p>完整说明：<a href="01-内容定位与三条内容线.md">01 内容定位与三条内容线</a></p>
+    </div>
+    <div class="cards3">
+      <div class="linecard">
+        <div class="who">① B 轨 · 给证 · 主栏目</div>
+        <h3>《把背面摊开》</h3>
+        <p class="say">「包装背面的字，我读给你听。」</p>
+        <ul>
+          <li>45–60 秒；手 + 包装实物 + 原文 + 边界</li>
+          <li>每周 2 条：同一证据 2 个顺序</li>
+          <li>备案号 / 备案六项 / 成分表第一位 / 生产企业 / 规格</li>
+          <li>代表：S-05 · S-01 · S-10 · S-02</li>
+        </ul>
+        <div class="meta">不做：不解释成功效；不说高浓度 / 比水更补水；不读竞品</div>
+      </div>
+      <div class="linecard alt">
+        <div class="who">② A 轨 · 判断 · 辅栏目</div>
+        <h3>《这次我为什么说不》</h3>
+        <p class="say">「能多卖的话，我为什么没说。」</p>
+        <ul>
+          <li>60–90 秒；五拍：钩子 → 现场 → 冲突 → 判断 → 收口</li>
+          <li>每周 2 条：同一支 2 个钩子</li>
+          <li>不挂车、不报价；只讲本人真实经历 / 判断</li>
+          <li>代表：S-03 · S-07 · S-08 · S-13</li>
+        </ul>
+        <div class="meta">不做：卖惨、口号、编经历、影射竞品</div>
+      </div>
+      <div class="linecard reuse">
+        <div class="who">③ 复用 · 问答 · 不单独占产能</div>
+        <h3>《评论区问我》</h3>
+        <p class="say">「你们问的，我拿原文答。」</p>
+        <ul>
+          <li>15–30 秒切片：从 ① / ② / 直播里剪</li>
+          <li>1 条只答 1 个问题；先念原话</li>
+          <li>不新造事实；风险词不剪</li>
+          <li>来源：评论 · 弹幕 · 客服 · 私信</li>
+        </ul>
+        <div class="meta">第 5 周后再考虑扩备用栏目：当年没人告诉我 / 做品牌后才明白的账 / 用户给我上的一课</div>
+      </div>
+    </div>
+    <div class="callout amber" style="margin-top:12px"><b>内容不做的五件事：</b>纯情绪 / 生活 / 育儿 / 创业苦情（30 天 8 条 ¥143.54 → 1 单）· 功效承诺（修护 / 急救 / 舒缓当功效 / 敏感肌适用 / 高浓度 / 无添加）· 价格母题（35.9/15 倒挂未裁决）· 洁面（状态未定）· 拉踩 / 蹭热点 / 编故事。</div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <div class="title"><span class="no">02</span><h2>母题库 21 条：状态一眼看清</h2></div>
+      <p><a href="02-母题库_v0.1.md">查看 21 条母题总表 + 评论问题池 →</a></p>
+    </div>
+    <div class="bar">
+      <span class="b1" style="width:4.8%">本轮 1</span>
+      <span class="b2" style="width:52.4%">可排 11</span>
+      <span class="b3" style="width:19%">待合规 4</span>
+      <span class="b4" style="width:9.5%">待事实卡 2</span>
+      <span class="b5" style="width:4.8%">待证据 1</span>
+      <span class="b6" style="width:9.5%">待核包装 2</span>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--deep)"></i>本轮 = 正在做</span>
+      <span><i style="background:var(--green)"></i>可排 = 过合规后可进排期</span>
+      <span><i style="background:#C18B1A"></i>待合规 = 先要书面口径</span>
+      <span><i style="background:#C2A25A"></i>待事实卡 = 先补创始人真事</span>
+      <span><i style="background:#8B9480"></i>待证据 = 本人确认 + 可公开</span>
+      <span><i style="background:#A7A093"></i>待核包装 = 对实际标签</span>
+    </div>
+    <p style="margin-top:8px;font-size:11.5px;color:#4A5B3D"><b>本周：S-05 没有自己的工厂，怎么负责？</b> → 下一周候选 <b>S-01 成分表第一行</b> → <b>S-03 不敢说「敷完就不干」</b> → <b>S-04 香味是哪来的？</b></p>
+    <p style="font-size:11px;color:var(--muted)">另有 12 条「评论问题池」（用户原话，只当问题不当事实）—— 能答的做成《评论区问我》切片，不能答的标「待核实」，不即兴发挥。</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <div class="title"><span class="no">03</span><h2>1 个母题单元的流水线</h2></div>
+      <p>周节奏：周一选 → 周二拍 → 周三 A → 周五 B → 周六直播 → 周复盘 → 资产卡</p>
+    </div>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><h3>母题</h3><p>周一 30′：从「可排」里选 1 个；写下用户问题 + 一句话判断。</p><div class="wk">周一</div></div>
+      <div class="step"><div class="n">2</div><h3>事实卡</h3><p>F-编号：谁、哪一天、什么证据；合规预审书面结论：「可拍 / 改后拍 / 不可拍」。</p><div class="wk">周一</div></div>
+      <div class="step"><div class="n">3</div><h3>2A + 2B</h3><p>周二 90–120′ 一次拍：A 五拍 × 2 个钩子；B 四步 × 2 个证据顺序。</p><div class="wk">周二</div></div>
+      <div class="step"><div class="n">4</div><h3>周三 · A 主片</h3><p>先立信：不挂车、不报价；评论里收问题。</p><div class="wk">周三</div></div>
+      <div class="step"><div class="n">5</div><h3>周五 · B 主片</h3><p>给证：复核 A 的问题 → 原文/实物 → 划边界 → 一个动作（直播预约）。</p><div class="wk">周五</div></div>
+      <div class="step"><div class="n">6</div><h3>周六 · 直播 / 复盘</h3><p>19:00–21:00，本母题 90 分钟主题段；下播后填场次表 + 周复盘 + 资产卡。</p><div class="wk">周六 / 周日</div></div>
+    </div>
+    <p style="margin-top:8px;font-size:11px;color:var(--muted)">切片：《评论区问我》只从已合规的主片 / 直播里剪；不新造事实；不把片段剪成结论。</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <div class="title"><span class="no">04</span><h2>首月 4 周排期（候选，滚动改）</h2></div>
+      <p>完整版：<a href="04-生产排期与SOP.md">04 生产排期与 SOP</a></p>
+    </div>
+    <div class="weeks">
+      <div class="week"><div class="wn">W1 · 12-24 ～ 12-30</div><h3>S-05 没有自己的工厂，怎么负责？</h3><p>A：没有工厂，品牌负责什么？<br>B：三样东西 · 生产企业 → 备案 → 成分表</p><p><span class="tag green">脚本已写（05）</span> <span class="tag amber">待合规</span></p></div>
+      <div class="week"><div class="wn">W2 · 12-31 ～ 1-6</div><h3>S-01 成分表第一行，为什么不是水？</h3><p>A：为什么第一次做产品先盯这一行<br>B：库拉索芦荟叶水 + 备案六项 + 边界</p><p><span class="tag amber">待合规确认</span></p></div>
+      <div class="week"><div class="wn">W3 · 1-7 ～ 1-13</div><h3>S-03 我们不敢说「敷完就不干」</h3><p>A：承诺 vs 备案原文；个体差异<br>B：备案六项原文，逐条读</p><p><span class="tag amber">A 待事实卡 / B 用 S-10</span></p></div>
+      <div class="week"><div class="wn">W4 · 1-14 ～ 1-20</div><h3>S-04 香味是哪来的？</h3><p>A：为什么把香味先告诉你<br>B：精油行 + 成分表</p><p><span class="tag amber">待合规</span></p></div>
+    </div>
+    <p style="margin-top:6px;font-size:11px;color:var(--muted)">备选：S-08 别把面膜当急救神器 · S-14 新品牌的底气 · S-02 敷完要不要洗。每周一可滚动改；某周没过合规 → 从备选换 1 个，不空档。</p>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <div class="title"><span class="no">05</span><h2>三道闸 + 资产化：发出去不算完，留下来才算</h2></div>
+      <p>模板 / 钩子库：<a href="03-脚本模板与钩子库.md">03 脚本模板与钩子库</a></p>
+    </div>
+    <div class="gates">
+      <div class="gate"><h3>① 事实闸</h3><p>事实卡：<b>谁、哪一天、什么证据</b>。<br>找不到 → 回访谈，不拍。<br>格式：F-编号 + 原文/物证。</p></div>
+      <div class="gate"><h3>② 合规闸</h3><p>过 <b>合规 8 问</b> + 黑名单速查（舒缓只作名称 / 不说高浓度 / 不说敏感肌适用 / 不说无添加 / 不说自研 / 不报价）。</p></div>
+      <div class="gate"><h3>③ 数据闸</h3><p>每条：D1 / D3 / D7 的 <b>播放 · 完播 · 互动 · 主页访问 · 关注 · 进房</b>；每周四行结论 + 下周唯一变量。<br>样本 <10 单只写方向。</p></div>
+    </div>
+    <div class="callout" style="margin-top:12px"><b>资产卡（一行一条，见 <a href="05-内容资产台账_模板.csv">05 内容资产台账模板</a>）：</b>资产ID · 母题ID · 轨道 · 版本 · 发布链接 · 事实卡ID · 合规结论 · 原始素材路径 / 时间码 · 可切片数 · 已批准切片 · 是否入库 · D1/D3/D7 · 资产结论 · 复用次数。<br><b>入库五项齐全才算：</b>事实来源/证据 · 原始素材及时间码 · 合规审核结果 · 可切片清单 · 发布链接与数据记录。<b>同一原始画面 30 天内同平台最多复用 3 次。</b></div>
+  </section>
+
+  <div class="footer">
+    <div>零外 LINGWAI · 零外DD 素材内容体系 v0.1 · 2026-12-23<br>
+      <a href="README.md">体系说明</a> · <a href="01-内容定位与三条内容线.md">01 定位与三条内容线</a> · <a href="02-母题库_v0.1.md">02 母题库</a> · <a href="03-脚本模板与钩子库.md">03 模板与钩子库</a> · <a href="04-生产排期与SOP.md">04 生产排期与 SOP</a> · <a href="05-内容资产台账_模板.csv">05 资产台账模板</a></div>
+    <div>内部经营资料 · 未经授权请勿外传<br>本版为体系草稿：所有选题须过事实卡 + 合规</div>
+  </div>
+</div>
+</body>
+</html>
