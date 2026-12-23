@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零外 LINGWAI · 素材全流程 SOP v0.1</title>
+<style>
+  :root{--paper:#FAF7F0;--card:#FFFDF7;--ink:#243117;--muted:#68755C;--green:#3B6D11;--deep:#2F5A0C;--sage:#C0DD97;--pale:#EAF3DE;--line:#D9D2C1;--amber:#8C5B08;--amberbg:#FFF4D8;--red:#A32D2D;--redbg:#FCEBEB;--grey:#F3F0E7;--blue:#315F86;--bluebg:#EDF5FC;}
+  *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--paper);color:var(--ink)}
+  body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-size:14px;line-height:1.72;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:1400px;margin:0 auto;padding:22px 40px 40px}
+  .topbar{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:20px;font-size:11px;color:var(--muted)}
+  .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+  .mk{width:33px;height:33px;background:var(--deep);color:#fff;display:grid;place-items:center;font-family:"STZhongsong","Songti SC","SimSun",serif;font-size:21px;font-weight:900;line-height:1}
+  .brand b{display:block;font-size:14px;letter-spacing:.05em;line-height:1.1}.brand small{display:block;font-size:8.5px;letter-spacing:.12em;color:var(--muted);margin-top:2px}
+  .topbar nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+  h1,h2,h3{font-family:"STZhongsong","Songti SC","SimSun",serif;font-weight:900;margin:0;letter-spacing:.005em}
+  h1{font-size:52px;line-height:1.14}h2{font-size:28px;line-height:1.28}h3{font-size:18px;line-height:1.35}
+  p{margin:0 0 8px}p:last-child{margin-bottom:0}
+  .eyebrow{font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--green);text-transform:uppercase}
+  .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,.7fr);gap:30px;align-items:start;position:relative;background:var(--pale);border:1px solid var(--sage);padding:25px 29px 24px 33px;margin-bottom:14px}
+  .hero:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--green)}
+  .hero h1{margin:8px 0 10px}
+  .hero p{font-size:14px;line-height:1.8;color:#4D5D3F;max-width:760px}
+  .hero .side{border-left:1px solid rgba(59,109,17,.24);padding-left:21px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:7px}
+  .side .k{font-size:10px;color:var(--muted);letter-spacing:.06em}.side b{color:var(--deep);font-size:18px}.side small{font-size:11px;line-height:1.65;color:var(--muted)}
+  .callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);padding:12px 16px;font-size:13px;line-height:1.72;margin:12px 0}
+  .callout.red{border-left-color:var(--red);background:var(--redbg);color:#6D2222}.callout.amber{border-left-color:#C18B1A;background:var(--amberbg);color:#5E4C23}.callout.blue{border-left-color:var(--blue);background:var(--bluebg);color:#244A6A}
+  .callout b{color:inherit}
+  .section{margin-top:28px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+  .sec-head .title{display:flex;align-items:baseline;gap:9px}.sec-head .no{font-family:Georgia,serif;font-size:11px;color:var(--muted)}
+  .sec-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+  .tag{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border:1px solid var(--line);background:var(--card);white-space:nowrap;border-radius:2px}
+  .tag.green{background:var(--pale);border-color:var(--sage);color:var(--deep)}.tag.amber{background:var(--amberbg);border-color:#E5C783;color:var(--amber)}.tag.red{background:var(--redbg);border-color:#E6C1C1;color:var(--red)}.tag.grey{background:var(--grey);color:var(--muted)}.tag.blue{background:var(--bluebg);border-color:#C8DEEE;color:var(--blue)}
+  /* 3 hard gates */
+  .hard-gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:12px 0 4px}
+  .gate{border:1px solid var(--line);background:var(--card);padding:11px 15px;display:flex;gap:12px;align-items:flex-start}
+  .gate .gdot{flex:0 0 auto;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:15px;margin-top:1px}
+  .gate.red{border-left:4px solid var(--red)}.gate.red .gdot{background:var(--redbg);color:var(--red)}
+  .gate.amber{border-left:4px solid #C18B1A}.gate.amber .gdot{background:var(--amberbg);color:var(--amber)}
+  .gate.blue{border-left:4px solid var(--blue)}.gate.blue .gdot{background:var(--bluebg);color:var(--blue)}
+  .gate b{display:block;font-size:13px}.gate span{display:block;font-size:11.5px;color:var(--muted);line-height:1.6}
+  /* flow ribbon */
+  .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:29px;margin:14px 0 18px;counter-reset:node}
+  .flow .item{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--green);padding:13px 12px 11px;position:relative;min-height:125px}
+  .flow .item:not(:last-child):after{content:"→";position:absolute;right:-25px;top:38px;color:#B4AD9B;font-size:19px;line-height:1}
+  .flow .n{font-family:Georgia,serif;font-size:11px;color:var(--muted)}
+  .flow b{display:block;font-family:"STZhongsong","Songti SC","SimSun",serif;font-size:20px;line-height:1.25;margin:1px 0 4px}
+  .flow small{display:block;font-size:10.5px;color:var(--muted);line-height:1.55}
+  .flow .out{display:block;font-size:10.5px;color:var(--deep);font-weight:700;margin-top:7px;line-height:1.45}
+  .flow .item.final{border-top-color:var(--amber);background:#FFFBF0}
+  /* step cards */
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .step{background:var(--card);border:1px solid var(--line);padding:15px 17px 13px}
+  .step .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .step .num{font-family:Georgia,serif;font-size:11px;color:var(--muted)}
+  .step h3{font-size:20px;margin:0 0 5px}
+  .step .one{font-size:12px;color:var(--deep);font-weight:700;line-height:1.65;margin-bottom:7px}
+  .step .row{font-size:11.5px;line-height:1.67;color:#4A5B3D;margin-top:4px}
+  .step .row b{color:var(--ink);font-size:10.5px;margin-right:3px}
+  .step .out{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px;font-size:10.5px;color:var(--muted);line-height:1.56}
+  .step .out b{color:var(--deep)}
+  .step .pass{color:var(--green);font-weight:700}
+  .step .warn{color:var(--red);font-weight:700}
+  /* decision flow */
+  .decision{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+  .gate-row{display:grid;grid-template-columns:43px 160px minmax(0,1fr) 25px minmax(0,1fr);gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+  .gate-row:first-child{border-top:0;padding-top:1px}
+  .gate-row .gn{font-family:Georgia,serif;font-size:22px;color:var(--green);line-height:1}
+  .gate-row .q{font-family:"STZhongsong","Songti SC","SimSun",serif;font-weight:900;font-size:18px}
+  .gate-row .pass{font-size:11.5px;line-height:1.6;color:#4A5B3D}.gate-row .pass b{display:block;font-size:10.5px;color:var(--green)}
+  .gate-row .arrow{font-size:16px;color:#9A927E;text-align:center}
+  .gate-row .no{font-size:11.5px;line-height:1.6;color:#4A5B3D}.gate-row .no b{display:block;font-size:10.5px;color:var(--red)}
+  .outcome{display:inline-block;padding:2px 7px;font-size:10.5px;font-weight:800;border:1px solid;border-radius:2px;white-space:nowrap}
+  .outcome.stop{background:var(--redbg);border-color:#E6C1C1;color:var(--red)}
+  .outcome.thin{background:var(--grey);border-color:var(--line);color:var(--muted)}
+  .outcome.watch{background:var(--amberbg);border-color:#E5C783;color:var(--amber)}
+  .outcome.pass{background:var(--pale);border-color:var(--sage);color:var(--deep)}
+  .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:12px}
+  .four .f{border:1px solid var(--line);padding:12px 14px;background:var(--card)}
+  .four .f b{display:block;font-size:14px;margin-bottom:2px}
+  .four .f span{display:block;font-size:11.5px;line-height:1.64;color:var(--muted)}
+  .f.stop{border-top:3px solid var(--red)}.f.stop b{color:var(--red)}
+  .f.thin{border-top:3px solid #B8B5A8}.f.thin b{color:var(--muted)}
+  .f.watch{border-top:3px solid #C18B1A}.f.watch b{color:var(--amber)}
+  .f.pass{border-top:3px solid var(--green)}.f.pass b{color:var(--deep)}
+  /* five-dim */
+  .dims{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0 13px}
+  .dim{background:var(--pale);border:1px solid var(--sage);padding:9px 10px 8px;text-align:center;position:relative}
+  .dim:not(:last-child):after{content:"›";position:absolute;right:-9px;top:23px;color:var(--green);font-size:21px;z-index:1}
+  .dim .k{font-family:"STZhongsong","Songti SC","SimSun",serif;font-weight:900;font-size:19px;color:var(--deep);line-height:1.25}
+  .dim .s{font-size:10px;color:var(--muted);line-height:1.45}
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:12px}
+  th{background:var(--deep);color:#fff;text-align:left;padding:8px 10px;font-weight:700;vertical-align:top;font-size:11px}
+  td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.62}
+  tr:nth-child(even) td{background:#FBF8F1}
+  .mono{font-family:Georgia,serif;font-weight:800;color:var(--deep);white-space:nowrap}
+  .cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .card{background:var(--card);border:1px solid var(--line);padding:14px 17px}
+  .card h3{font-size:18px;margin-bottom:4px}.card p,.card li{font-size:11.5px;line-height:1.7;color:#4A5B3D}
+  .card ul{padding-left:18px;margin:4px 0 0}.card li{margin-bottom:3px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .checklist{background:var(--card);border:1px solid var(--line);padding:13px 16px}
+  .checklist b{display:block;font-size:14px;margin-bottom:4px}
+  .checklist p,.checklist li{font-size:11.5px;color:#4A5B3D;line-height:1.65}
+  .checklist ul{padding-left:18px;margin:3px 0 0}
+  .pending{background:var(--amberbg);border:1px solid #E5C783;padding:15px 18px}
+  .pending h3{margin:0 0 2px}.pending p{font-size:12px;color:#5E4C23}
+  .pending-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px}
+  .q{background:#FFFDF7;border:1px solid #E5C783;padding:11px 13px}
+  .q .qn{font-family:Georgia,serif;font-size:11px;color:var(--amber)}.q b{display:block;font-size:14px;margin:1px 0 2px}.q span{font-size:11.5px;line-height:1.6;color:#5E4C23}
+  .foot{border-top:1px solid var(--line);margin-top:27px;padding-top:10px;display:flex;justify-content:space-between;gap:20px;font-size:10.5px;color:var(--muted);line-height:1.6}
+  .foot nav{display:flex;gap:15px;flex-wrap:wrap}
+  .small{font-size:11px;color:var(--muted);line-height:1.6}
+  @media(max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,1fr);gap:24px}.flow .item:not(:last-child):after{display:none}.four{grid-template-columns:repeat(2,1fr)}.hard-gates{grid-template-columns:1fr}}
+  @media(max-width:760px){.wrap{padding:16px 14px}.hero{grid-template-columns:1fr}.hero .side{border-left:0;border-top:1px solid rgba(59,109,17,.24);padding-left:0;padding-top:12px}.topbar{flex-direction:column;align-items:flex-start}.topbar nav{justify-content:flex-start}.steps,.flow,.four,.cards2,.two-col,.pending-grid{grid-template-columns:1fr}h1{font-size:36px}.flow .item{min-height:auto}.gate-row{grid-template-columns:32px 1fr;gap:5px}.gate-row .pass,.gate-row .no,.gate-row .arrow{grid-column:2}.gate-row .arrow{display:none}.dims{grid-template-columns:repeat(2,1fr)}.dim:not(:last-child):after{display:none}.sec-head{flex-direction:column;align-items:flex-start}}
+  @media print{@page{size:A4;margin:11mm}body{background:#fff;font-size:9pt}.wrap{max-width:none;padding:0}.topbar{display:none}.hero,.hard-gates,.flow,.step,.decision,.four,.dim,.tbl-wrap,.card,.checklist,.pending,q{break-inside:avoid}.section{margin-top:16px}.foot{margin-top:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="#"><span class="mk">零</span><span><b>零外 LINGWAI</b><small>MATERIAL SOP · v0.1 · 2026-12-24</small></span></a>
+    <nav><a href="#flow">全流程</a><a href="#steps">六步展开</a><a href="#judge">合格判定</a><a href="#five">五维图</a><a href="#audience">人群匹配</a><a href="#open">待拍板</a><a href="零外品牌-素材五维与10条脚本_v0.1/index.html">昨日盘点 →</a></nav>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">MATERIAL FLOW SOP · DRAFT FOR DISCUSSION · 2026-12-24</div>
+      <h1>一个母题，<br>走完一次能判断的测试。</h1>
+      <p>不是“拍了就发、发完看 ROI”。这份 SOP 只用一条编号，从 <b>立项 → 拍摄 → 发布 → 投放 → 数据反馈 → 判定回库</b>，每一步都写清楚：做什么、交什么、什么算过关，以及不合格时停在哪里。</p>
+    </div>
+    <div class="side">
+      <div class="k">最小测试单元</div>
+      <b>1 个母题 = 1 次测试</b>
+      <small>建议：1 母题 = 2A + 2B + 1 场直播；一次只改 1 个变量。<br>账号：零外DD（创始人本人）；不含官方号。</small>
+    </div>
+  </header>
+
+  <div class="hard-gates">
+    <div class="gate red"><div class="gdot">1</div><div><b>无事实卡 / 合规不过</b><span>不拍、不发、不投。先过闸，不用数据补救。</span></div></div>
+    <div class="gate amber"><div class="gdot">2</div><div><b>无目标人群 / 无唯一变量</b><span>不进测试。不要把“全都试一下”当成测试。</span></div></div>
+    <div class="gate blue"><div class="gdot">3</div><div><b>缺 7 日结算 / 完整成本</b><span>不能称“可放量合格”。没有口径，就不下结论。</span></div></div>
+  </div>
+
+  <section class="section" id="flow">
+    <div class="sec-head"><div><div class="title"><span class="no">A</span><h2>一张图看全流程</h2></div><p>先把它当一条生产线：上一关没过，不进入下一关。</p></div><span class="tag green">拍照前一看</span></div>
+    <div class="flow">
+      <div class="item"><span class="n">01</span><b>立项</b><small>1 个用户问题、1 句话判断、1 份事实卡</small><span class="out">交：母题立项单</span></div>
+      <div class="item"><span class="n">02</span><b>拍摄</b><small>同母题集中拍：2A + 2B，同场景、同衣服、同道具</small><span class="out">交：剧本 + 原片 + 素材ID</span></div>
+      <div class="item"><span class="n">03</span><b>发布</b><small>先合规终审，再自然发布；记录链接和素材ID</small><span class="out">交：发布记录</span></div>
+      <div class="item"><span class="n">04</span><b>投放</b><small>只投过闸素材；固定预算、窗口、止损线，不边跑边改</small><span class="out">交：投放测试单</span></div>
+      <div class="item"><span class="n">05</span><b>数据反馈</b><small>T+1 / T+3 / T+7：五维 + 人群画像，都带快照时间</small><span class="out">交：数据回填表</span></div>
+      <div class="item final"><span class="n">06</span><b>判定 · 回库</b><small>四档结论；赢的入资产，输的写原因，下一轮只改 1 件事</small><span class="out">交：判定页 + 资产卡</span></div>
+    </div>
+    <div class="callout amber"><b>编号就是线索：</b>一个母题一个编号（如 S-05），每条素材再用「母题-轨道-版本」命名。后面的剧本、发布、投放、数据、结论，全都用同一个编号找得到。<b>没有编号的素材，不进入复盘。</b></div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="sec-head"><div><div class="title"><span class="no">B</span><h2>六步展开：每步做什么，交什么，怎么过</h2></div><p>现在不先按岗位、人数排；先把工作和交付物摆清楚。</p></div><span class="tag grey">流程主体</span></div>
+    <div class="steps">
+      <article class="step">
+        <div class="head"><span class="num">STEP 01</span><span class="tag green">拍之前</span></div>
+        <h3>立项：先选问题，不先想画面</h3>
+        <div class="one">“这条只回答一个用户问题，只证明一件事。”</div>
+        <div class="row"><b>动作</b>从母题库选 1 个「可排 / 本轮」；写 1 句话判断；找到事实卡/备案原文；写下“这条对谁说话”；只选 1 个变量。</div>
+        <div class="row"><b>要交</b>母题立项单 + 事实卡 + 合规预审。</div>
+        <div class="out"><b>过关：</b>问题真、证据在、目标人群具体、变量唯一。<span class="warn">缺一项 → 不拍。</span></div>
+      </article>
+      <article class="step">
+        <div class="head"><span class="num">STEP 02</span><span class="tag green">集中拍</span></div>
+        <h3>拍摄：同母题一次拍够</h3>
+        <div class="one">A 轨立信；B 轨给证。2A 只改钩子；2B 只改证据顺序。</div>
+        <div class="row"><b>动作</b>同一件衣服、同一张桌、同一组道具；用包装原文/实物当证据；字幕照口播，不临时加词。每条留 raw、cut、cover、script。</div>
+        <div class="row"><b>要交</b>逐字稿 + 分镜 + 原片 + 素材 ID。</div>
+        <div class="out"><b>过关：</b>口播/字幕没有新增未核事实；画面产品 = 挂车 / 直播产品；V1/V2 只差 1 个变量。</div>
+      </article>
+      <article class="step">
+        <div class="head"><span class="num">STEP 03</span><span class="tag green">对外之前</span></div>
+        <h3>发布：合规终审，再自然发布</h3>
+        <div class="one">先审标题、封面、字幕、置顶评论，再看整条视频。</div>
+        <div class="row"><b>动作</b>按合规 8 问逐条勾；A 主片先发、B 主片后发（沿用周三→周五）；记录平台、时间、链接、素材 ID。不报价；A 轨不挂车。</div>
+        <div class="row"><b>要交</b>发布记录 + 合规勾选。</div>
+        <div class="out"><b>过关：</b>没新增承诺/禁用词；标题与内容一致；素材与商品一致；旧素材不冒充当新事实。</div>
+      </article>
+      <article class="step">
+        <div class="head"><span class="num">STEP 04</span><span class="tag amber">钱开始花</span></div>
+        <h3>投放：先写死预算和止损，再开跑</h3>
+        <div class="one">只投过闸的素材；同母题同单元；测试期间不边跑边改。</div>
+        <div class="row"><b>动作</b>在测试单写：投放日、预算上限、归因窗口、止损线、唯一的变量。开跑后只在检查点看；每次改动都记“时间+改了什么+为什么”。</div>
+        <div class="row"><b>要交</b>投放测试单（一条素材一行）。</div>
+        <div class="out"><b>过关：</b>在投素材全部合规；预算 / ROI 目标 / 素材的改动有明确批准；确认开播自动恢复的规则。</div>
+      </article>
+      <article class="step">
+        <div class="head"><span class="num">STEP 05</span><span class="tag blue">看数</span></div>
+        <h3>数据反馈：固定时点、固定字段</h3>
+        <div class="one">别当天判；别拿不同口径比；别拿 1 单当爆款。</div>
+        <div class="row"><b>动作</b>T+1 初查、T+3 看方向、T+7 做判决。每条回填：消耗、展现、点击、3 秒播放率、订单、GMV、整体ROI、1h净ROI；人群五维另记。</div>
+        <div class="row"><b>要交</b>素材级数据回填表 + 快照时间/截图。</div>
+        <div class="out"><b>过关：</b>每个数都有来源和快照时间；缺失写“无数据”；<b>&lt;10 单只写方向</b>。7日结算没拿到就写“待补”。</div>
+      </article>
+      <article class="step">
+        <div class="head"><span class="num">STEP 06</span><span class="tag amber">做完决定</span></div>
+        <h3>判定与回库：写结论，也写下一次改什么</h3>
+        <div class="one">先看合规，再看样本，再看人群，最后看转化和 ROI。</div>
+        <div class="row"><b>动作</b>按四档写：不合格 / 样本不足 / 观察 / 可放量合格；五维图上写“短板→下一步”。胜出的入资产卡，输的写清停因。</div>
+        <div class="row"><b>要交</b>判定页 + 资产卡 + 下一轮唯一变量。</div>
+        <div class="out"><b>过关：</b>结论带数据；不把 &lt;10 单叫验证；失败的下一轮只改 1 件事，不重开一堆变量。</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="judge">
+    <div class="sec-head"><div><div class="title"><span class="no">C</span><h2>合格判定：四道闸，按顺序过</h2></div><p>“合格”不是一张图好看，也不是单条 ROI 高。先过一票否决，再谈数据。</p></div><span class="tag red">一票否决在前</span></div>
+    <div class="decision">
+      <div class="gate-row">
+        <div class="gn">1</div><div class="q">合规 / 事实</div>
+        <div class="pass"><b>过 → 进入下一闸</b>已核备案原文；无禁用词、无未证事实；商品/状态对得上。</div>
+        <div class="arrow">→</div>
+        <div class="no"><b>不过 →</b><span class="outcome stop">不合格 · 停</span> 先停、改、重审；不能靠优化 ROI 救。</div>
+      </div>
+      <div class="gate-row">
+        <div class="gn">2</div><div class="q">有效样本</div>
+        <div class="pass"><b>够 → 进入下一闸</b>至少 10 单；时间/预算/数据都完整，且没有中途换过别的变量。</div>
+        <div class="arrow">→</div>
+        <div class="no"><b>不够 →</b><span class="outcome thin">样本不足</span> 只写方向；不放大、不叫验证。</div>
+      </div>
+      <div class="gate-row">
+        <div class="gn">3</div><div class="q">人群匹配</div>
+        <div class="pass"><b>匹配 → 进入下一闸</b>实际曝光的人群结构，和立项时写的“对谁说话”能对上；画像覆盖够。</div>
+        <div class="arrow">→</div>
+        <div class="no"><b>不匹配 →</b><span class="outcome stop">不合格 · 换人群/母题</span> 画面吸引来的人 ≠ 想买的人；先别改价、别加钱。</div>
+      </div>
+      <div class="gate-row">
+        <div class="gn">4</div><div class="q">转化 &amp; 经济</div>
+        <div class="pass"><b>全过 →</b><span class="outcome pass">可放量合格</span> 五维转化健康 + 7日结算ROI ≥ 保本ROI + CAC ≤ CAC_max + 退款不恶化。</div>
+        <div class="arrow">→</div>
+        <div class="no"><b>有信号未达标 →</b><span class="outcome watch">观察</span> 小额继续，先补短板；<b>没信号 → 不合格。</b></div>
+      </div>
+    </div>
+    <div class="four">
+      <div class="f stop"><b>不合格</b><span>合规/事实硬伤、商品错配、已花到上限仍 0 单、或人群完全不对。先停，不改价、不加钱。</span></div>
+      <div class="f thin"><b>样本不足</b><span>消耗/订单/数据不足，不能下结论。只写方向，不放大；补数据或补样本。</span></div>
+      <div class="f watch"><b>观察</b><span>有成交或某些指标有信号，但 &lt;10 单 / 未达放量线。只能小额、不放大。</span></div>
+      <div class="f pass"><b>可放量合格</b><span>四闸全过、≥10单、7日结算 ≥ 保本 ROI、CAC ≤ 上限、退款不恶化。缺成本/7日结算 → 不给此结论。</span></div>
+    </div>
+    <div class="callout amber"><b>今天的事实基线：</b>12-24 新快照里 15 条视频：<b>0 条可放量合格、10 条不合格、2 条观察、3 条样本不足</b>；全部 7 单。这个 SOP 不是为了“给每条素材找个合格”，而是让它停在正确处理的位置。</div>
+  </section>
+
+  <section class="section" id="five">
+    <div class="sec-head"><div><div class="title"><span class="no">D</span><h2>五维图：看形状，找短板</h2></div><p>五轴 = 展现量 → 3秒播放率 → 点击率 → 转化率 → 整体ROI。相对同一批素材的位次，不做平均总分。</p></div><span class="tag blue">诊断用</span></div>
+    <div class="dims">
+      <div class="dim"><div class="k">量</div><div class="s">展现次数<br>拿量大小</div></div>
+      <div class="dim"><div class="k">3秒</div><div class="s">3秒播放率<br>钩子力</div></div>
+      <div class="dim"><div class="k">点击</div><div class="s">点击 ÷ 展现<br>兴趣</div></div>
+      <div class="dim"><div class="k">转化</div><div class="s">订单 ÷ 点击<br>购买</div></div>
+      <div class="dim"><div class="k">ROI</div><div class="s">素材GMV ÷ 消耗<br>投产（非利润）</div></div>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th style="width:24%">五维形状</th><th style="width:32%">先怀疑什么</th><th>下一步（一次只改一件事）</th></tr></thead>
+      <tbody>
+        <tr><td><b>3秒低 + 点击低</b></td><td>开头/封面没抓住；还没进内容</td><td>改前 3 秒或封面；同母题重拍；不先加预算</td></tr>
+        <tr><td><b>3秒高 + 点击低</b></td><td>开头有吸引力，正文/证据没有接住</td><td>改证据顺序、主体、字幕、构图</td></tr>
+        <tr><td><b>3秒/点击高 + 转化低</b></td><td>点进来了但不想买：人群、需求或承诺不对</td><td>先查人群匹配和直播承接；换母题或对谁说话</td></tr>
+        <tr><td><b>转化有 + ROI低</b></td><td>成本/客单/退款/后端吃不住</td><td>不放大；查成本、结算、直播承接；不谈“改开头”</td></tr>
+        <tr><td><b>3秒低 + 转化/ROI高</b></td><td>小众高意图，量起不来</td><td>只小额留观；不因1单放大</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:7px">五维图是诊断工具，不是财务终稿。ROI 是整体支付 ROI，不是 7 日结算，更不是利润；订单 &lt;10 单只读方向。</p>
+  </section>
+
+  <section class="section" id="audience">
+    <div class="sec-head"><div><div class="title"><span class="no">E</span><h2>画面人群 vs 素材人群：先定义，再匹配</h2></div><p>“匹配”不是凭感觉，也不是只看出镜人是谁。</p></div><span class="tag amber">口径要先写死</span></div>
+    <div class="cards2">
+      <div class="card">
+        <h3>开拍前写：这条在对谁说？</h3>
+        <p>在母题立项单写 1 句具体的对象，不写“18–50岁女性”。示例：<b>“会翻成分表、对‘第一位是不是水’有疑问的面膜用户”</b>。</p>
+        <ul><li>写清读者问题、场景、为什么停</li><li>这句话在写脚本前定，不能事后倒推</li><li>没有具体对象 → 不拍</li></ul>
+      </div>
+      <div class="card">
+        <h3>跑出来看：实际是谁在曝光？</h3>
+        <p>看千川「人群分析」的五维：<b>八大人群 / 年龄 / 性别 / 省份 / 城市</b>。对照立项时写的对象，不只看“有没有点击”。</p>
+        <ul><li>看 top 人群和31–50岁/女性占比，不只看峰值</li><li>看画像覆盖率；覆盖太低 → 写“画像不足，不能判”</li><li>样本太小（如 &lt;10 单）→ 匹配只作方向，不叫验证</li></ul>
+      </div>
+    </div>
+    <div class="callout"><b>怎么判：</b>如果实际曝光主力不是立项时写的人 → 先判“人群不匹配”，回母题 / 改画面，不是改价；如果点击高但人群散，也不能叫“人群对”。<br><b>下一轮的目标人群是否采用“可归类成交画像”作为当前基准，仍待你确认（见下方）。</b></div>
+  </section>
+
+  <section class="section" id="open">
+    <div class="pending">
+      <div class="eyebrow" style="color:var(--amber)">OPEN DECISIONS · 讨论稿</div>
+      <h3>这版流程有 4 个地方要你拍板</h3>
+      <p>不拍板也可以先看流程；确认后再把 v0.1 定稿。特别是“合格”的最终线，不能靠我们猜。</p>
+      <div class="pending-grid">
+        <div class="q"><div class="qn">01 · 目标人群</div><b>用当前成交画像做临时基准？</b><span>12-24 数据：可归类成交金额 ¥229.50 / 5笔；按GMV：31–50岁87.0%、女性69.5%。若你已有正式品牌目标人群，以你的为准。</span></div>
+        <div class="q"><div class="qn">02 · 测试单位</div><b>按 1 母题 = 2A + 2B + 1 场直播？</b><span>这是我们之前的排期，适合“一次只改1个变量”。如果你要按天批量，SOP 的判定口径要重写。</span></div>
+        <div class="q"><div class="qn">03 · 发布与投放</div><b>同一条素材是否自然发布后也投千川？</b><span>可分开记数；还要定测试预算上限、测试天数、单条止损线。SOP 暂留空，不替你拍数。</span></div>
+        <div class="q"><div class="qn">04 · 千川操作</div><b>后台改动由谁执行？</b><span>本 SOP 先只定义流程，不授权直接改预算/目标/素材。需要你明确：我按单操作，还是你/投手执行。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div>零外 LINGWAI · 素材全流程 SOP v0.1 · 2026-12-24 · 讨论稿，不代表已获后台操作授权</div>
+    <nav><a href="零外品牌-素材五维与10条脚本_v0.1/index.html">素材五维复盘 →</a><a href="零外品牌-素材五维与10条脚本_v0.1/10条素材脚本.html">10条脚本 →</a><a href="零外品牌-DD素材内容体系_v0.1/03-脚本模板与钩子库.md">脚本模板</a><a href="零外品牌-素材投放_v0.1/03-素材投放数据与判决.md">判决规则</a></nav>
+  </div>
+</div>
+</body>
+</html>
