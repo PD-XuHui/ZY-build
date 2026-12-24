@@ -7,14 +7,14 @@
 
 | 对象 | 状态 |
 |---|---|
-| `数据/zeroout_ops.sqlite` | 已建库并灌入历史数据（35/35 校验通过） |
+| `数据/zeroout_ops.sqlite` | 已建库并灌入历史数据（49/49 校验通过） |
 | `schema.sql` | 13 张表 + 2 个视图（schema v0.1） |
 | `scripts/` | 建库 / 灌历史 / 新快照入库 / 校验 / 周报生成 |
-| `reports/2026-W52_周报_20261224.md` | 第一份周报样例（周四晚前草稿；数据截至 12-24 00:20） |
+| `reports/2026-W52_周报_20261224.md` | 第一份周报样例（含 12-24 晚场；素材快照仍为 12-24 00:20） |
 | DSH skill `zeroout-material-review` | 已写入 `skills/zeroout-material-review/SKILL.md` 并安装到 DSH（`~/.agents/skills/zeroout-material-review/SKILL.md`） |
 | 定时 | 已建 2 个 DSH 定时任务（周四 22:30 汇总 / 周五 09:00 汇报） |
 
-**库内现状**：2 个账号 · 15 条素材 · **30 条素材快照**（2 个快照 × 15）· **1,217 行人群画像** · 15 条判定 · **11 场直播** · 21 条母题 · 14 条脚本（R01–R10 + S-05 4 条）· 5 个采集批次 · 1 份周报登记。
+**库内现状**：2 个账号 · 15 条素材 · **30 条素材快照**（2 个快照 × 15）· **1,217 行人群画像** · 15 条判定 · **12 场直播** · 21 条母题 · 14 条脚本（R01–R10 + S-05 4 条）· 6 个采集批次 · 1 份周报登记。
 
 ## 目录
 
@@ -27,8 +27,9 @@
 │  ├─ _common.py                 ← 公共连接 / 工具
 │  ├─ init_db.py                 ← 建库
 │  ├─ seed_from_repo.py          ← 历史数据灌库（可重复）
-│  ├─ ingest_weekly.py           ← 周四：新快照 + 人群 + 判定 + 直播入库
-│  ├─ validate.py                ← 35 项对账（FAIL 则 exit 1）
+│  ├─ ingest_weekly.py           ← 周四：新素材快照 + 人群 + 判定入库
+│  ├─ ingest_live_overview.py    ← 周四：罗盘直播概览 55 列 xlsx → live_sessions
+│  ├─ validate.py                ← 49 项对账（FAIL 则 exit 1）
 │  └─ weekly_report.py           ← 生成周报 MD + 登记 weekly_reports
 ├─ reports/2026-W52_周报_20261224.md  ← 第一份周报样例
 ├─ inbox/README.md               ← 新数据放这里
@@ -41,7 +42,7 @@
 $py = 'C:\Users\Administrator\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
 Set-Location 'D:\Projet with ZHAOYUAN\品牌运营操盘\零外品牌-数据中台_v0.1'
 
-& $py scripts\validate.py                         # 35 项对账
+& $py scripts\validate.py                         # 49 项对账
 & $py scripts\weekly_report.py --date 2026-12-24  # 重出本周样例周报
 ```
 
@@ -60,14 +61,16 @@ Set-Location 'D:\Projet with ZHAOYUAN\品牌运营操盘\零外品牌-数据中�
 |---|---|---|---|
 | `20261224-0020` | 千川 · 新快照（12-24 00:20–00:31） | 2026-11-24 → 12-23 | 15 条、3 秒播放率、五维人群、判定 |
 | `20261223-0038` | 千川 · 旧快照（12-23 00:38） | 2026-11-24 → 12-23 | 15 条（无 3 秒 / 无人群；用于 delta） |
-| `compass_live-20261223` | 抖音电商罗盘 · 11 场 | 2026-11-23 → 12-22 | 直播场次 32 列 |
+| `compass_live-20261223` | 抖音电商罗盘 · 11 场基线 | 2026-11-23 → 12-22 | 直播场次 32 列 |
+| `compass_live-20261224` | 抖音电商罗盘 · 12-24 场 | 2026-12-24 | 直播概览 55 列 + 详情页补充 |
 | `repo_topics-v0.1` | 内容体系 02 母题库 | — | 21 条母题 |
 | `repo_scripts-10-v0.1` | 10 条素材脚本 | — | R01–R10（S-05 4 条另在 content_scripts） |
 
-**已对上的账（validate.py → 35/35 PASS）**：
+**已对上的账（validate.py → 49/49 PASS）**：
 - 新快照：¥568.63 · 7 单 · ¥329.30 · 3,955 展现 · 499 点击 · ROI 0.58
 - 旧快照：¥409.34 · 5 单 · ¥229.50 · ROI 0.56
-- 直播：11 场 · 曝光 10,136 · 观看 1,727 · 买家 30 · 31 单 · GMV ¥1,142.40 · 消耗 ¥723.85 · 退款 ¥159.60
+- 直播基线（11 场）：曝光 10,136 · 观看 1,727 · 买家 30 · 31 单 · GMV ¥1,142.40 · 消耗 ¥723.85 · 退款 ¥159.60
+- **新增 12-24 场**：曝光 1,075 / 1,831 · 观看 127 / 159 · 买家 3 / 3 单 · GMV ¥109.70 · 消耗 ¥26.70（与千川整体消耗一致）· 评论 42 · 新粉 5 · 退款 ¥0
 - 判定：0 可放量 / 10 不合格 / 2 观察 / 3 样本不足；人群画像 1,217 行。
 
 ## 表结构一览
@@ -80,7 +83,7 @@ Set-Location 'D:\Projet with ZHAOYUAN\品牌运营操盘\零外品牌-数据中�
 | `material_snapshots` | 快照事实：消耗/展现/点击/CTR/3 秒/订单/GMV/整体 ROI/1h ROI/转化率/订单成本/CPC/CPM；PK(snapshot_id, material_id) |
 | `material_audience` | 曝光口径五维：八大人群/年龄/性别/省份/城市 × 曝光/点击/GMV |
 | `material_verdicts` | 判定/处置/依据/匹配判断/覆盖率/31–50 年龄比/女性比 |
-| `live_sessions` | 罗盘 32 列：曝光/观看/进房率/停留/评论/成交/消耗/退款/首购率… |
+| `live_sessions` | 罗盘直播：曝光/观看/进房率/停留/评论/成交/消耗/退款/首购率…；含 `live_room_id`、`ad_spend_shop_bound`、`ad_spend_shop_invested` |
 | `content_topics` | 21 条母题：轨道/证据/状态/优先级 |
 | `content_scripts` | 14 条脚本（R01–R10 + S-05 2A+2B） |
 | `content_assets` | 预留：发布后资产卡（目前 0） |
@@ -100,13 +103,15 @@ Set-Location 'D:\Projet with ZHAOYUAN\品牌运营操盘\零外品牌-数据中�
 
 ## 周四晚 / 周五上午怎么跑
 
-**周四晚（建议 22:00）— 汇总**
-1. 罗盘直播场次 → **下载明细**，放 `inbox/<日期>/`；千川素材走 **ego**（见下）。
-2. 整理成 3 份 CSV（列名照 12-24 的源文件：素材跑量 28 列 / 人群画像 7 列 / 直播场次 32 列）。
-3. `scripts\ingest_weekly.py` 入库（新快照 + 人群 + 判定 + 直播）。
-4. `scripts\validate.py` → 必须全 PASS。
+**周四晚（建议 22:30）— 汇总**
+1. 罗盘直播概览 → **下载明细**（55 列 xlsx）放 `inbox/<日期>/`；再打开该场详情页补 互动率 / 关注率 / 付费曝光 / 首购率 到 `..._补充字段_YYYYMMDD.json`；千川素材走 **ego**（见下）。
+2. 素材快照 / 人群文件照 12-24 样例放 inbox。
+3. `scripts\ingest_weekly.py` 入素材快照（新 snapshot）；`scripts\ingest_live_overview.py` 入直播场次（最新样例：`inbox\2026-12-24\`）。
+4. `scripts\validate.py` → 必须全 PASS（当前 49 项）。
 5. `scripts\weekly_report.py --date <周四>` 生成 `reports/<ISO周>_周报_<日期>.md`。
 6. `git add` 只加本数据中台相关文件 → commit → push。
+
+> 2026-12-24 21:26：已录入 12-24 晚场 `DD-20261224-1908`（直播概览 55 列 + 详情页补充）。投放消耗取与千川整体消耗一致的店铺绑定 26.70；店铺被投为 0，两个原始字段另存。
 
 **周五上午（建议 09:00）— 汇报**
 读昨晚周报 → 4–5 句：**素材总盘 / 四道闸判定 / 本周直播 / 下周唯一变量 / 缺数**。
@@ -115,7 +120,7 @@ Set-Location 'D:\Projet with ZHAOYUAN\品牌运营操盘\零外品牌-数据中�
 
 | 数据 | 后台入口 | 是否能导出 | 结论 |
 |---|---|---|---|
-| **罗盘 直播场次** | 直播 → 场次明细 | **有「下载明细」**（12-23 已成功下 xlsx） | ✅ 可导出 → inbox |
+| **罗盘 直播场次** | 直播 → 直播概览及列表 → 直播明细 | **有「下载明细」**（55 列 xlsx；12-23/12-24 均已下） | ✅ 可导出 → inbox |
 | **千川 素材分析 / 人群** | 素材经营洞察、`dataV3/roi2-material-analysis`、全域数据 → 素材维度 | 页面 / HTML 均**没有导出或下载按钮**（实测） | ❌ 无导出 → **继续用 ego 抓** |
 
 > 千川入口：`https://qianchuan.jinritemai.com/dataV3/roi2-material-analysis?aavid=1877746025964544`（aavid=零外DD 千川账户）；账号 `零外DD`（抖音号 dtx951101）。只读，未改任何后台设置。

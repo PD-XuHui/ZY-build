@@ -106,6 +106,7 @@ CREATE TABLE IF NOT EXISTS material_verdicts (
 -- 直播场次（罗盘，一行 = 一场）--------------------------------------------
 CREATE TABLE IF NOT EXISTS live_sessions (
   session_id TEXT PRIMARY KEY,
+  live_room_id TEXT,
   account_id TEXT NOT NULL DEFAULT 'zeroout_dd',
   session_date TEXT NOT NULL,
   start_time TEXT,
@@ -135,6 +136,8 @@ CREATE TABLE IF NOT EXISTS live_sessions (
   gmv REAL,
   user_pay REAL,
   ad_spend REAL,
+  ad_spend_shop_bound REAL,
+  ad_spend_shop_invested REAL,
   gpm REAL,
   refund_amount REAL,
   net_gmv REAL,

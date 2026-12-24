@@ -74,19 +74,40 @@ def main():
     audrows = read_rows(REPO / "零外品牌-素材五维与10条脚本_v0.1" / "数据" / "素材人群画像_30天_20261224.csv")
     check("audience csv rows", len(audrows), 1217)
 
-    # 直播
+    # 直播：11 场基线（2026-11-23 ～ 2026-12-22）
     live = q("""SELECT COUNT(*) n, SUM(exposure_people) ep, SUM(watch_people) wp,
                        SUM(buyers) b, SUM(orders) o, ROUND(SUM(gmv),2) gm,
                        ROUND(SUM(ad_spend),2) sp, ROUND(SUM(refund_amount),2) rf
-                FROM live_sessions""")
-    check("live sessions", live["n"], 11)
-    check("live exposure people", live["ep"], 10136)
-    check("live watch people", live["wp"], 1727)
-    check("live buyers", live["b"], 30)
-    check("live orders", live["o"], 31)
-    check("live gmv", live["gm"], 1142.40)
-    check("live ad spend", live["sp"], 723.85)
-    check("live refund", live["rf"], 159.60)
+                FROM live_sessions WHERE session_date BETWEEN '2026-11-23' AND '2026-12-22'""")
+    check("live baseline sessions", live["n"], 11)
+    check("live baseline exposure people", live["ep"], 10136)
+    check("live baseline watch people", live["wp"], 1727)
+    check("live baseline buyers", live["b"], 30)
+    check("live baseline orders", live["o"], 31)
+    check("live baseline gmv", live["gm"], 1142.40)
+    check("live baseline ad spend", live["sp"], 723.85)
+    check("live baseline refund", live["rf"], 159.60)
+
+    # 新增 12-24 场（2026-12-24 21:26 录入）
+    l24 = q("""SELECT COUNT(*) n, SUM(exposure_people) ep, SUM(exposure_times) et,
+                      SUM(watch_people) wp, SUM(watch_times) wt, SUM(buyers) b, SUM(orders) o,
+                      ROUND(SUM(gmv),2) gm, ROUND(SUM(ad_spend),2) sp, ROUND(SUM(user_pay),2) up,
+                      SUM(comments) c, SUM(new_fans) nf, ROUND(SUM(refund_amount),2) rf
+               FROM live_sessions WHERE session_date='2026-12-24'""")
+    check("live 2026-12-24 sessions", l24["n"], 1)
+    check("live 2026-12-24 exposure people", l24["ep"], 1075)
+    check("live 2026-12-24 exposure times", l24["et"], 1831)
+    check("live 2026-12-24 watch people", l24["wp"], 127)
+    check("live 2026-12-24 watch times", l24["wt"], 159)
+    check("live 2026-12-24 buyers", l24["b"], 3)
+    check("live 2026-12-24 orders", l24["o"], 3)
+    check("live 2026-12-24 gmv", l24["gm"], 109.70)
+    check("live 2026-12-24 ad spend", l24["sp"], 26.70)
+    check("live 2026-12-24 user pay", l24["up"], 109.70)
+    check("live 2026-12-24 comments", l24["c"], 42)
+    check("live 2026-12-24 new fans", l24["nf"], 5)
+    check("live 2026-12-24 refund", l24["rf"], 0)
+    check("live total sessions", q("SELECT COUNT(*) n FROM live_sessions")["n"], 12)
 
     # 内容
     check("content topics", q("SELECT COUNT(*) n FROM content_topics")["n"], 21)
