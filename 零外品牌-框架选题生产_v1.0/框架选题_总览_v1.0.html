@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零外DD · 框架选题生产 v1.0 · 2026-12-24</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.stat-big{font-family:Georgia,serif;font-size:42px;line-height:1;color:var(--deep)}
+.logic-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.logic-step{background:var(--card);border:1px solid var(--line);padding:13px 15px;font-size:10.5px;line-height:1.65;color:#4A5B3D}
+.logic-step b{display:block;font-size:10px;color:var(--green);letter-spacing:.08em;margin-bottom:4px}
+.logic-step h3{font-size:17px;margin-bottom:4px}
+.formula{background:var(--deep);color:#fff;padding:15px 19px;margin:12px 0;font-size:14px;line-height:1.75}
+.formula b{color:#D5ECB8}
+.six-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.six-cell{background:var(--card);border:1px solid var(--line);padding:10px 13px;font-size:10.5px;line-height:1.6;color:#4A5B3D}
+.six-cell b{display:block;color:var(--deep);font-size:12px}
+.six-cell.off{border-style:dashed;background:var(--grey);color:var(--muted)}
+.node-table td:nth-child(1){white-space:nowrap;font-family:Georgia,serif;color:var(--muted)}
+.node-table td:nth-child(1) b{font-family:"Microsoft YaHei",sans-serif;color:var(--deep);font-size:11px}
+.node-table td:nth-child(3){white-space:nowrap;color:var(--green);font-weight:800}
+.node-table .xs{letter-spacing:.02em}
+.mini-topic{display:block;margin:2px 0;color:var(--deep);font-weight:800}
+.mini-topic span{color:var(--muted);font-weight:400;font-size:10px}
+.top5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.top-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--green);padding:15px 18px}
+.top-card .tid{font-family:Georgia,serif;font-size:11px;color:var(--muted)}
+.top-card h3{font-size:19px;margin:3px 0 7px}
+.top-card .angle{font-size:10px;color:var(--green);font-weight:800;margin-bottom:7px}
+.top-card .thook{background:var(--pale);border-left:3px solid var(--sage);padding:8px 10px;font-size:12px;line-height:1.7;margin-bottom:8px}
+.top-card ol{padding-left:19px;margin:5px 0 7px;font-size:11px;line-height:1.75;color:#3E4E34}
+.top-card .tiny{margin:0}
+.topic-pill{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 5px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.topic-pill.ready{background:var(--pale);border-color:var(--sage);color:var(--deep)}
+.topic-pill.wait{background:var(--amberbg);border-color:#E5C783;color:var(--amber)}
+.all-table td:nth-child(2){min-width:220px}
+.all-table td:nth-child(3){min-width:140px}
+.all-table td:nth-child(4){min-width:110px}
+.all-table .sub{font-size:9.8px}
+.gap-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gap-card{background:var(--card);border:1px solid var(--line);padding:12px 15px;font-size:10.5px;line-height:1.65;color:#4A5B3D}
+.gap-card b{display:block;color:var(--deep);font-size:12px}
+@media(max-width:1050px){.logic-steps,.six-grid,.gap-list{grid-template-columns:repeat(2,minmax(0,1fr))}.top5-grid{grid-template-columns:1fr}}
+@media(max-width:750px){.logic-steps,.six-grid,.gap-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="../README.md"><span class="mk">零</span><span><b>零外 LINGWAI</b><small>FRAMEWORK → TOPICS v1.0 · 2026-12-24</small></span></a>
+    <nav>
+      <a href="#logic">生产逻辑</a>
+      <a href="#matrix">12 个工作块</a>
+      <a href="#top5">先拍 5 条</a>
+      <a href="#pool">23 条选题</a>
+      <a href="#gaps">缺口</a>
+      <a href="../零外品牌-人货场工作SOP_v0.1/人货场工作总框架.html">← 人货场框架</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">FRAMEWORK → TOPICS · 23 CANDIDATES · 2026-12-24 · v1.0</div>
+      <h1>从 12 个工作块里，<br>长 23 个选题。</h1>
+      <p>不是拍脑袋想选题。用 <a href="../零外品牌-人货场工作SOP_v0.1/人货场工作总框架.html"><b>人货场工作总框架</b></a> 的 12 个工作块，找出用户真正会问的问题；用 <a href="../零外品牌-DD素材内容体系_v0.1/README.md"><b>零外DD 素材内容体系</b></a> 的三条内容线 + 母题四件套过一遍：有证据的，排队；没证据的，先标缺什么；不该出的，刹车。</p>
+    </div>
+    <div class="side">
+      <div class="k">这一批</div>
+      <b>23 个候选选题</b>
+      <small>11 条可排 · 12 条待补。与 v0.1 R01–R10、v0.2.1 R11–R22 已写脚本不重复。</small>
+      <div class="k">先拍</div>
+      <b>X01 → X02 → X03<br>→ X04 → X05</b>
+      <small>谁在讲 · 谁在看 · 凭什么信 · 在哪买 · 在哪看见</small>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi green"><div class="l">候选选题</div><div class="v">23</div><div class="s">从 12 个工作块里长出来</div></div>
+    <div class="kpi green"><div class="l">可排</div><div class="v">11</div><div class="s">可写脚本 / 进合规终审</div></div>
+    <div class="kpi amber"><div class="l">待补</div><div class="v">12</div><div class="s">包装 / 财务 / 访谈 / 授权 / 回访 / 评论</div></div>
+    <div class="kpi"><div class="l">先拍</div><div class="v">5</div><div class="s">分别来自 5 个不同工作块</div></div>
+    <div class="kpi"><div class="l">不重复已写脚本</div><div class="v">22</div><div class="s">v0.1 十条 + v0.2.1 十二条</div></div>
+    <div class="kpi"><div class="l">先停的工作块</div><div class="v">1</div><div class="s">货-03 值不值：价格倒挂未裁决</div></div>
+  </div>
+
+  <div class="callout amber"><b>先看一句：框架不是拿来“凑选题”的。</b> 人货场 12 格，不是 12 个视频题；能翻成“用户会问的问题”的，才进选题池。翻不成、缺证据、越边界——就停在“待补”，不硬写。</div>
+
+  <section class="section" id="logic">
+    <div class="sec-head"><div><div class="title"><span class="no">01</span><h2>选题是怎么“生产”出来的</h2></div><p>同一套公式，从工作块走到选题卡。</p></div><span class="tag green">生产逻辑</span></div>
+    <div class="formula"><b>候选选题</b> = 工作块里的<b>用户真问题</b> × <b>创始人能说的判断</b> × <b>已核产品证据</b> × <b>能拍 / 能直播承接的场</b>　→　四件套齐 → 母题；缺一件 → 待补；越线 → 停。</div>
+    <div class="logic-steps">
+      <div class="logic-step"><b>STEP 01</b><h3>翻成用户问题</h3>从 12 格问：人-01 谁在看？人-03 凭什么信？货-02 证据在哪？场-03 怎么确认买对？<b>不是问“我们内部缺什么”，而是问“用户会问我什么”。</b></div>
+      <div class="logic-step"><b>STEP 02</b><h3>找老板能说的判断</h3>只能用 06 已核事实 + 12-22 直播原稿里能用的说法；不能把“十年渠道 / 亲历故事”编出来。<b>没有真实经历，就写立场题，不写故事题。</b></div>
+      <div class="logic-step"><b>STEP 03</b><h3>配证据，决定内容线</h3>能摊开包装 / 原文 → <b>B轨《把背面摊开》</b>；能说“为什么不说” → <b>A轨《这次我为什么说不》</b>；有真实评论 → <b>问答线《评论区问我》</b>；有人物现场 → 人物层栏目。</div>
+      <div class="logic-step"><b>STEP 04</b><h3>标状态，不许硬拍</h3><b>可排</b> = 可进合规终审；<b>待核包装 / 待财务 / 待访谈 / 待授权 / 待回访 / 待评论</b> = 只占位，不写死；<b>停</b> = 价格倒挂等未决项。</div>
+    </div>
+    <div class="callout"><b>为什么不是把 12 个工作块都配一条视频？</b> 货-03（值不值）有价格倒挂，先停；货-04（算账）和场-04（放大）本来是内部工作，不是用户内容；货-02 才是能给用户看的证据。<b>能出题 ≠ 每个工作块都要出题。</b></div>
+  </section>
+
+  <section class="section" id="matrix">
+    <div class="sec-head"><div><div class="title"><span class="no">02</span><h2>12 个工作块 → 用户问题 → 本批选题</h2></div><p>人 / 货 / 场各 4 格。绿色的编号可以点进下方选题池。</p></div><span class="tag green">人货场 × 素材体系</span></div>
+    <div class="tbl-wrap"><table class="node-table">
+      <thead><tr><th>工作块</th><th>从这一格长出的用户问题</th><th>本批选题</th><th>读法 / 刹车</th></tr></thead>
+      <tbody><tr><td><b>人-01</b> 谁在看</td><td>“我是需要这盒面膜的人吗？”</td><td class="xs"><a class="topic-pill ready" href="#x02" title="这盒面膜，我劝这3种人先别买">X02</a> </td><td>缺 3–5 位买家回访；只出自我筛查/劝退题，不编人群场景</td></tr>
+<tr><td><b>人-02</b> 谁在讲</td><td>“为什么是你讲？”</td><td class="xs"><a class="topic-pill ready" href="#x01" title="我不是配方师，为什么敢做这盒面膜？">X01</a> <a class="topic-pill ready" href="#x08" title="我为什么不在视频里教你护肤？">X08</a> <a class="topic-pill ready" href="#x10" title="出了问题，你找零外，还是找工厂？">X10</a> <a class="topic-pill ready" href="#x11" title="开播前30分钟，我只做这几件事">X11</a> <a class="topic-pill ready" href="#x16" title="为什么叫“零外”？">X16</a> <a class="topic-pill ready" href="#x17" title="当年没人告诉我：做渠道，第一课是看背面">X17</a> <a class="topic-pill ready" href="#x18" title="我为什么先只做这一盒面膜？">X18</a> <a class="topic-pill ready" href="#x19" title="我从渠道出来，为什么自己做品牌？">X19</a> <a class="topic-pill ready" href="#x20" title="30天，15条视频，7单：这笔账我摊开给你看">X20</a> </td><td>本批最大出题区；不能编经历；待访问题先占位</td></tr>
+<tr><td><b>人-03</b> 凭什么信</td><td>“凭什么信你？”</td><td class="xs"><a class="topic-pill ready" href="#x03" title="我的视频里，为什么没有“前后对比”？">X03</a> <a class="topic-pill ready" href="#x06" title="我不会拿一条好评，当1000个人的效果">X06</a> </td><td>用“证据的边界”“个例的边界”出声，不用好评代替证明</td></tr>
+<tr><td><b>人-04</b> 谁留下</td><td>“用过的人会回来吗？”</td><td class="xs"><a class="topic-pill ready" href="#x09" title="这盒面膜，我劝你别一次囤">X09</a> <a class="topic-pill ready" href="#x21" title="一个用了没感觉的人，后来怎么样了？">X21</a> <a class="topic-pill ready" href="#x22" title="买过的人，为什么还会回来？">X22</a> </td><td>缺回访；先出立场题，回访题待补</td></tr>
+<tr><td><b>货-01</b> 卖什么</td><td>“它是什么、怎么用？”</td><td class="xs"><a class="topic-pill ready" href="#x07" title="膜布厚不厚、精华多不多？我不说，你自己看">X07</a> <a class="topic-pill ready" href="#x12" title="28ml×10片，28ml到底指什么？">X12</a> <a class="topic-pill ready" href="#x13" title="敷完面膜要不要洗？先看包装这一行">X13</a> <a class="topic-pill ready" href="#x14" title="干皮可以天天敷吗？包装比我会答">X14</a> </td><td>实物可拍；规格 / 用法全部等包装原文</td></tr>
+<tr><td><b>货-02</b> 凭什么信</td><td>“证据在哪？”</td><td class="xs"><a class="topic-pill ready" href="#x02" title="这盒面膜，我劝这3种人先别买">X02</a> <a class="topic-pill ready" href="#x04" title="收到货，先别急着用。先对这三处。">X04</a> <a class="topic-pill ready" href="#x05" title="第一次来？30秒带你看完一盒面膜的背面">X05</a> <a class="topic-pill ready" href="#x06" title="我不会拿一条好评，当1000个人的效果">X06</a> </td><td>备案号、六项原文、成分表、生产企业——只读已核</td></tr>
+<tr><td><b>货-03</b> 值不值</td><td>“值不值这个价？”</td><td class="xs"><span class="topic-pill">—</span></td><td><span style="color:var(--red);font-weight:800">停：29.9/12 与 35.9/15 倒挂未裁决；不出题</span></td></tr>
+<tr><td><b>货-04</b> 算不算得过账</td><td>“一盒的钱花在哪？”</td><td class="xs"><a class="topic-pill ready" href="#x15" title="这盒面膜的钱，到底花在哪？">X15</a> </td><td>只有财务确认后，才可做人物层《做品牌后才明白的账》</td></tr>
+<tr><td><b>场-01</b> 在哪看见</td><td>“为什么在这里这样讲？”</td><td class="xs"><a class="topic-pill ready" href="#x03" title="我的视频里，为什么没有“前后对比”？">X03</a> <a class="topic-pill ready" href="#x05" title="第一次来？30秒带你看完一盒面膜的背面">X05</a> <a class="topic-pill ready" href="#x08" title="我为什么不在视频里教你护肤？">X08</a> </td><td>账号自白 / 置顶导览 / 内容方法</td></tr>
+<tr><td><b>场-02</b> 在哪相信</td><td>“直播里怎么信？”</td><td class="xs"><a class="topic-pill ready" href="#x09" title="这盒面膜，我劝你别一次囤">X09</a> <a class="topic-pill ready" href="#x11" title="开播前30分钟，我只做这几件事">X11</a> <a class="topic-pill ready" href="#x13" title="敷完面膜要不要洗？先看包装这一行">X13</a> <a class="topic-pill ready" href="#x14" title="干皮可以天天敷吗？包装比我会答">X14</a> <a class="topic-pill ready" href="#x23" title="评论区最常问的三个问题，我一次答">X23</a> </td><td>只拍真实现场 / 真实评论；不摆拍</td></tr>
+<tr><td><b>场-03</b> 在哪买</td><td>“怎么确认买对？”</td><td class="xs"><a class="topic-pill ready" href="#x04" title="收到货，先别急着用。先对这三处。">X04</a> <a class="topic-pill ready" href="#x10" title="出了问题，你找零外，还是找工厂？">X10</a> </td><td>收到先核对；售后口径先确认</td></tr>
+<tr><td><b>场-04</b> 在哪放大</td><td>“投了多少钱，值吗？”</td><td class="xs"><a class="topic-pill ready" href="#x20" title="30天，15条视频，7单：这笔账我摊开给你看">X20</a> </td><td>需本人同意公开 + 口径；日常不出内部投放题</td></tr></tbody>
+    </table></div>
+    <div class="callout"><b>三处连接：</b> 人×货（为什么信）→ X01 / X03 / X06 / X10；货×场（为什么买）→ X04 / X05 / X07 / X12–X14；场×人（为什么留）→ X09 / X21 / X22 / X23。<b>先跑通 1 个母题的 2A+2B+1 场直播，再谈复制。</b></div>
+  </section>
+
+  <section class="section" id="top5">
+    <div class="sec-head"><div><div class="title"><span class="no">03</span><h2>先拍这 5 条</h2></div><p>不是按编号顺序，是按 5 个不同工作块各取一条。</p></div><span class="tag green">首批选题卡</span></div>
+    <div class="top5-grid"><div class="top-card" id="topx01">
+  <div class="tid">X01 · 人-02 谁在讲 × 货-01 卖什么</div>
+  <h3>我不是配方师，为什么敢做这盒面膜？</h3>
+  <div class="angle">A轨 · 这次我为什么说不</div>
+  <div class="thook"><b>主钩子：</b>我不是配方师。这盒面膜，我为什么敢做？</div>
+  <ol><li>我不是配方师。这个我得先承认。</li><li>这盒零外舒缓保湿面膜，由广东伊美生物科技有限公司（清远）ODM 生产。零外没有自己的工厂。</li><li>那零外负责什么？产品定义、验收、说出去的话。配方我不装懂，这三件事我得管。</li><li>不信，你翻到背面：生产企业、备案号，都写着。</li></ol>
+  <p class="tiny"><b>证据：</b>06 已核：创始人不是医生/配方师/科学家；ODM 广东伊美（清远）；无自有工厂；品牌对产品定义与验收负责</p>
+  <p class="tiny"><b>不能越线：</b>不说“自研 / 自有工厂 / 研发团队”；不提“十年渠道”；不称医生、配方师、科学家。</p>
+  <p class="tiny"><b>直播怎么接：</b>把包装翻到背面，指“生产企业”；问：那我负责什么？</p>
+</div>
+<div class="top-card" id="topx02">
+  <div class="tid">X02 · 人-01 谁在看 × 货-02 凭什么信</div>
+  <h3>这盒面膜，我劝这3种人先别买</h3>
+  <div class="angle">A轨 · 这次我为什么说不</div>
+  <div class="thook"><b>主钩子：</b>这盒面膜，我劝这3种人先别买。</div>
+  <ol><li>第一种，想靠一片解决所有皮肤问题的。备案里就六项，它不是万能的。</li><li>第二种，对香味很介意的。成分表里有白花春黄菊花油、雪松木油。</li><li>第三种，希望一敷马上就变的。备案里没有写时间，我不承诺。</li><li>你要不是这三种，再往下看。</li></ol>
+  <p class="tiny"><b>证据：</b>06 已核：备案六项；成分含白花春黄菊花油、雪松木油；没有见效时点承诺；个体差异</p>
+  <p class="tiny"><b>不能越线：</b>不把“敏感肌 / 修护 / 急救”等词说进来；不把备案六项扩写；不承诺时点；不嘲笑想变好的人。</p>
+  <p class="tiny"><b>直播怎么接：</b>让观众自己对号入座：你介意哪一种？评论区说。</p>
+</div>
+<div class="top-card" id="topx03">
+  <div class="tid">X03 · 人-03 凭什么信 × 场-01 在哪看见</div>
+  <h3>我的视频里，为什么没有“前后对比”？</h3>
+  <div class="angle">A轨 · 这次我为什么说不</div>
+  <div class="thook"><b>主钩子：</b>我的视频里，没有“前后对比”。以后也不会有。</div>
+  <ol><li>不是我拍不出来。是一张前后对比，代表不了你的脸。</li><li>每个人的皮肤、环境、用法都不一样；备案里也就六项。</li><li>所以我不放对比、不承诺效果；我把备案六项、成分表摊开。</li><li>你用完之后怎么样，只能你自己说。</li></ol>
+  <p class="tiny"><b>证据：</b>06 已核：不做前后对比 / 效果保证；备案六项；个体差异</p>
+  <p class="tiny"><b>不能越线：</b>不做前后对比、不承诺效果、不把别人的体验当你的保证；不使用未授权的人脸。</p>
+  <p class="tiny"><b>直播怎么接：</b>字卡：不做前后对比；讲为什么，再邀请观众说想看哪一项证据。</p>
+</div>
+<div class="top-card" id="topx04">
+  <div class="tid">X04 · 场-03 在哪买 × 货-02 凭什么信</div>
+  <h3>收到货，先别急着用。先对这三处。</h3>
+  <div class="angle">B轨 · 把背面摊开</div>
+  <div class="thook"><b>主钩子：</b>收到货，先别急着用。先对这三处。</div>
+  <ol><li>收到货，先别急着用。拿盒子，对三处。</li><li>第一，产品全称：零外舒缓保湿面膜。第二，备案号：粤G妆网备字2026255966。第三，生产企业：广东伊美生物科技有限公司。</li><li>和直播间里看到的一样吗？对不上，先别用，回来问我。</li><li>备案号还能去国家药监局官网，或者“化妆品监管”APP 查。</li></ol>
+  <p class="tiny"><b>证据：</b>06 已核：产品名 零外舒缓保湿面膜；备案号 粤G妆网备字2026255966；生产企业 广东伊美生物科技有限公司（清远）</p>
+  <p class="tiny"><b>不能越线：</b>不承诺未核的退换 / 赔付；对不上时只让用户先别用、先核实，不甩锅。</p>
+  <p class="tiny"><b>直播怎么接：</b>直播里拿一盒真货，近景对这三处；评论区接“你收到了吗？”</p>
+</div>
+<div class="top-card" id="topx05">
+  <div class="tid">X05 · 场-01 在哪看见 × 货-02 凭什么信</div>
+  <h3>第一次来？30秒带你看完一盒面膜的背面</h3>
+  <div class="angle">B轨 · 把背面摊开</div>
+  <div class="thook"><b>主钩子：</b>第一次来？30秒，带你看完这盒面膜的背面。</div>
+  <ol><li>第一次来，30 秒，带你看完这盒面膜的背面。</li><li>产品全名、备案号，是一行；备案原文，就六项；成分表，先看第一位，再看第7、第8位；最后，生产企业。</li><li>记不住也没关系，先记住：买东西，翻到背面看一眼。</li><li>想看原文，直播间我一行一行念。</li></ol>
+  <p class="tiny"><b>证据：</b>06 已核：产品名 / 备案号 / 六项 / 成分表 / 生产企业（第一行、7/8位、精油见已写脚本）</p>
+  <p class="tiny"><b>不能越线：</b>不发明包装上没有的字；六项照原文；这是导览，不是新证据。</p>
+  <p class="tiny"><b>直播怎么接：</b>做成置顶；直播间用它开场“新来的先看这条”。</p>
+</div></div>
+    <div class="callout"><b>完整 30 秒骨架：</b>见 <a href="03-首批5条选题卡.md">03-首批5条选题卡.md</a>。这 5 条还没写成逐字稿；先定题，再按 12-22 原稿的老板口吻写。</div>
+  </section>
+
+  <section class="section" id="pool">
+    <div class="sec-head"><div><div class="title"><span class="no">04</span><h2>23 个候选选题 · 全部在这里</h2></div><p>可排 11 条 + 待补 12 条。状态不是“拍不拍”，是“能不能进入脚本”。</p></div><span class="tag green">选题池</span></div>
+    <h3 style="font-size:18px;margin:4px 0 8px">可排 11 条</h3>
+    <div class="tbl-wrap"><table class="all-table">
+      <thead><tr><th>编号</th><th>选题 / 主钩子</th><th>内容线</th><th>来源工作块</th><th>证据</th><th>状态</th></tr></thead>
+      <tbody><tr id="x01"><td class="num">X01</td><td><b>我不是配方师，为什么敢做这盒面膜？</b><span class="sub">钩子：我不是配方师。这盒面膜，我为什么敢做？</span></td><td>A轨 · 这次我为什么说不</td><td>人-02 谁在讲 × 货-01 卖什么</td><td>06 已核：创始人不是医生/配方师/科学家；ODM 广东伊美（清远）；无自有工厂；品牌对产品定义与验收负责</td><td><span class="topic-pill ready">可排</span></td></tr>
+<tr id="x02"><td class="num">X02</td><td><b>这盒面膜，我劝这3种人先别买</b><span class="sub">钩子：这盒面膜，我劝这3种人先别买。</span></td><td>A轨 · 这次我为什么说不</td><td>人-01 谁在看 × 货-02 凭什么信</td><td>06 已核：备案六项；成分含白花春黄菊花油、雪松木油；没有见效时点承诺；个体差异</td><td><span class="topic-pill ready">可排</span></td></tr>
+<tr id="x03"><td class="num">X03</td><td><b>我的视频里，为什么没有“前后对比”？</b><span class="sub">钩子：我的视频里，没有“前后对比”。以后也不会有。</span></td><td>A轨 · 这次我为什么说不</td><td>人-03 凭什么信 × 场-01 在哪看见</td><td>06 已核：不做前后对比 / 效果保证；备案六项；个体差异</td><td><span class="topic-pill ready">可排</span></td></tr>
+<tr id="x04"><td class="num">X04</td><td><b>收到货，先别急着用。先对这三处。</b><span class="sub">钩子：收到货，先别急着用。先对这三处。</span></td><td>B轨 · 把背面摊开</td><td>场-03 在哪买 × 货-02 凭什么信</td><td>06 已核：产品名 零外舒缓保湿面膜；备案号 粤G妆网备字2026255966；生产企业 广东伊美生物科技有限公司（清远）</td><td><span class="topic-pill ready">可排</span></td></tr>
+<tr id="x05"><td class="num">X05</td><td><b>第一次来？30秒带你看完一盒面膜的背面</b><span class="sub">钩子：第一次来？30秒，带你看完这盒面膜的背面。</span></td><td>B轨 · 把背面摊开</td><td>场-01 在哪看见 × 货-02 凭什么信</td><td>06 已核：产品名 / 备案号 / 六项 / 成分表 / 生产企业（第一行、7/8位、精油见已写脚本）</td><td><span class="topic-pill ready">可排</span></td></tr>
+<tr id="x06"><td class="num">X06</td><td><b>我不会拿一条好评，当1000个人的效果</b><span class="sub">钩子：我不会拿一条好评，当1000个人的效果。</span></td><td>A轨 · 这次我为什么说不</td><td>人-03 凭什么信 × 人-04 谁留下</td><td>06 已核：不编用户评价；不能用一条好评推导普遍效果；备案六项</td><td><span class="topic-pill ready">可排</span></td></tr>
+<tr id="x07"><td class="num">X07</td><td><b>膜布厚不厚、精华多不多？我不说，你自己看</b><span class="sub">钩子：膜布厚不厚、精华多不多？我不说，你自己看。</span></td><td>B轨 · 把背面摊开</td><td>货-01 卖什么 × 评论区问我</td><td>实物展示：膜布、袋内液体；06 已核：不夸大、不用绝对化</td><td><span class="topic-pill ready">可排</span></td></tr>
+<tr id="x08"><td class="num">X08</td><td><b>我为什么不在视频里教你护肤？</b><span class="sub">钩子：我为什么不在视频里教你护肤？</span></td><td>A轨 · 这次我为什么说不</td><td>人-02 谁在讲 × 场-01 在哪看见</td><td>06 已核：创始人不是医生 / 配方师 / 科学家；不装专家；只说可核对的</td><td><span class="topic-pill ready">可排</span></td></tr>
+<tr id="x09"><td class="num">X09</td><td><b>这盒面膜，我劝你别一次囤</b><span class="sub">钩子：这盒面膜，我劝你别一次囤。</span></td><td>A轨 · 这次我为什么说不</td><td>人-04 谁留下 × 场-02 在哪相信</td><td>06 已核：按包装用法；个体差异；不承诺效果</td><td><span class="topic-pill ready">可排</span></td></tr>
+<tr id="x10"><td class="num">X10</td><td><b>出了问题，你找零外，还是找工厂？</b><span class="sub">钩子：出了问题，你找零外，还是找工厂？</span></td><td>A轨 · 这次我为什么说不</td><td>人-02 谁在讲 × 货-02 凭什么信 × 场-03 在哪买</td><td>06 已核：品牌对产品定义与验收负责；生产企业 广东伊美（清远）；无自有工厂</td><td><span class="topic-pill ready">可排</span></td></tr>
+<tr id="x11"><td class="num">X11</td><td><b>开播前30分钟，我只做这几件事</b><span class="sub">钩子：开播前30分钟，我只做这几件事。</span></td><td>人物层 · 创始人今天在干嘛</td><td>场-02 在哪相信 × 人-02 谁在讲</td><td>需真实现场拍摄；不写台词，不摆拍</td><td><span class="topic-pill ready">可排</span></td></tr></tbody>
+    </table></div>
+    <h3 style="font-size:18px;margin:20px 0 8px">待补 12 条</h3>
+    <div class="tbl-wrap"><table class="all-table">
+      <thead><tr><th>编号</th><th>选题 / 主钩子</th><th>内容线</th><th>来源工作块</th><th>缺口</th><th>状态</th></tr></thead>
+      <tbody><tr id="x12"><td class="num">X12</td><td><b>28ml×10片，28ml到底指什么？</b><span class="sub">钩子：包装上写“28ml×10片”。28ml，到底指什么？</span></td><td>B轨 · 把背面摊开</td><td>货-01 卖什么 × 场-02 在哪相信</td><td>包装原文未核；核完再写</td><td><span class="topic-pill wait">待核包装</span></td></tr>
+<tr id="x13"><td class="num">X13</td><td><b>敷完面膜要不要洗？先看包装这一行</b><span class="sub">钩子：敷完面膜要不要洗？别听我的，先看包装这一行。</span></td><td>B轨 · 把背面摊开</td><td>货-01 卖什么 × 场-02 在哪相信</td><td>包装用法原文未核</td><td><span class="topic-pill wait">待核包装</span></td></tr>
+<tr id="x14"><td class="num">X14</td><td><b>干皮可以天天敷吗？包装比我会答</b><span class="sub">钩子：干皮可以天天敷吗？这个问题，包装比我会答。</span></td><td>B轨 · 把背面摊开</td><td>货-01 卖什么 × 场-02 在哪相信</td><td>包装用法原文未核；不得编频次 / 时长</td><td><span class="topic-pill wait">待核包装</span></td></tr>
+<tr id="x15"><td class="num">X15</td><td><b>这盒面膜的钱，到底花在哪？</b><span class="sub">钩子：这盒面膜的钱，到底花在哪？没算清的，我不报数。</span></td><td>人物层 · 做品牌后才明白的账</td><td>货-04 算不算得过账</td><td>财务完整成本 + 可公开口径</td><td><span class="topic-pill wait">待财务</span></td></tr>
+<tr id="x16"><td class="num">X16</td><td><b>为什么叫“零外”？</b><span class="sub">钩子：“零外”这个名字，到底什么意思？</span></td><td>人物层 · 我和零外</td><td>人-02 谁在讲</td><td>创始人访谈：起名起点 / 当时场景</td><td><span class="topic-pill wait">待访谈</span></td></tr>
+<tr id="x17"><td class="num">X17</td><td><b>当年没人告诉我：做渠道，第一课是看背面</b><span class="sub">钩子：做了美妆渠道我才知道：正面是给顾客看的，背面才是给做事的人看的。</span></td><td>人物层 · 当年没人告诉我</td><td>人-02 谁在讲</td><td>本人确认 + 时间线 / 案例 / 证据</td><td><span class="topic-pill wait">待访谈</span></td></tr>
+<tr id="x18"><td class="num">X18</td><td><b>我为什么先只做这一盒面膜？</b><span class="sub">钩子：别人问我为什么不做水乳，先只做这一盒面膜？</span></td><td>A轨 · 这次我为什么说不</td><td>人-02 谁在讲</td><td>创始人访谈：真实决策与代价</td><td><span class="topic-pill wait">待访谈</span></td></tr>
+<tr id="x19"><td class="num">X19</td><td><b>我从渠道出来，为什么自己做品牌？</b><span class="sub">钩子：我从渠道出来，为什么自己做品牌？</span></td><td>人物层 · 我和零外</td><td>人-02 谁在讲</td><td>90 分钟访谈；不先给台词</td><td><span class="topic-pill wait">待访谈</span></td></tr>
+<tr id="x20"><td class="num">X20</td><td><b>30天，15条视频，7单：这笔账我摊开给你看</b><span class="sub">钩子：30天，15条视频，7单。这笔账，我摊开给你看。</span></td><td>人物层 · 做品牌后才明白的账</td><td>场-04 在哪放大 × 人-02 谁在讲</td><td>本人同意公开 + 数据口径复核</td><td><span class="topic-pill wait">待授权</span></td></tr>
+<tr id="x21"><td class="num">X21</td><td><b>一个用了没感觉的人，后来怎么样了？</b><span class="sub">钩子：一个用了没感觉的人，后来怎么样了？</span></td><td>人物层 · 用户给我上的一课</td><td>人-04 谁留下</td><td>回访 3–5 位买家（脱敏 / 授权）</td><td><span class="topic-pill wait">待回访</span></td></tr>
+<tr id="x22"><td class="num">X22</td><td><b>买过的人，为什么还会回来？</b><span class="sub">钩子：买过的人，为什么还会回来？</span></td><td>人物层 · 用户给我上的一课</td><td>人-04 谁留下</td><td>90 天复购 / 3–5 位买家回访</td><td><span class="topic-pill wait">待回访</span></td></tr>
+<tr id="x23"><td class="num">X23</td><td><b>评论区最常问的三个问题，我一次答</b><span class="sub">钩子：评论区最常问的三个问题，我一次答。</span></td><td>问答线 · 评论区问我</td><td>场-02 在哪相信 × 评论问题池</td><td>评论导出 / 归类；平台评论尚未接入数据中台</td><td><span class="topic-pill wait">待评论整理</span></td></tr></tbody>
+    </table></div>
+    <div class="callout amber"><b>待补的不等于是坏题。</b> X15 / X17 / X20 这些可能是最像“人”的题；但它们缺的是事实、不是文案。<b>先补采访/财务/授权，再写。</b></div>
+  </section>
+
+  <section class="section" id="gaps">
+    <div class="sec-head"><div><div class="title"><span class="no">05</span><h2>还缺的 6 件东西（先补，再产）</h2></div><p>人货场工作清单说得很清楚：缺输入就标“待补”，不编。</p></div><span class="tag amber">待补清单</span></div>
+    <div class="gap-list">
+      <div class="gap-card"><b>① 包装原文</b>用法、28ml 到底是什么、膜布/规格原文——照实物核。缺：X12、X13、X14。</div>
+      <div class="gap-card"><b>② 财务</b>完整成本、保本 ROI、可公开口径——缺：X15。未核前不报数。</div>
+      <div class="gap-card"><b>③ 创始人访谈</b>零外名字、从渠道出来、为什么先做这一盒、当年没人告诉我——缺：X16–X19。</div>
+      <div class="gap-card"><b>④ 用户回访</b>3–5 位买家：为什么买、为什么没感觉、为什么回来——缺：X21、X22。</div>
+      <div class="gap-card"><b>⑤ 评论整理</b>307 条可见评论按问题归类；平台评论未接入数据中台——缺：X23。</div>
+      <div class="gap-card"><b>⑥ 公开授权</b>30 天投流数据（15 条/7 单/¥568.63/¥329.30/ROI 0.58）要本人同意 + 口径复核——缺：X20。</div>
+    </div>
+    <div class="callout red"><b>一直不能碰的：</b> 价格倒挂未裁决前不出「值不值」；不说“十年渠道 / 一两百万 / 团队人数”等未核信息；不编用户故事、不编前后对比；不把「舒缓」当功效；不承诺效果、不承诺时点。</div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="sec-head"><div><div class="title"><span class="no">06</span><h2>每条为什么是它 · 一句话</h2></div><p>选题卡全量字段见 <a href="04-选题池_v1.0.csv">04-选题池_v1.0.csv</a>。</p></div><span class="tag green">逐条理由</span></div>
+    <div class="gap-list"><div class="gap-card"><b>X01 我不是配方师，为什么敢做这盒面膜？</b>回答“你懂什么”，不靠头衔。先承认不是配方师，再讲清品牌负责什么。这是“谁在讲”的第一块牌。</div><div class="gap-card"><b>X02 这盒面膜，我劝这3种人先别买</b>从“谁在看”长出来：不扩人群，先劝退错的人，留下能接受真实边界的人。</div><div class="gap-card"><b>X03 我的视频里，为什么没有“前后对比”？</b>别人用“对比”抢信任，我们用“不做对比”建立另一套信任：把证据摆出来，把结果留给你自己说。</div><div class="gap-card"><b>X04 收到货，先别急着用。先对这三处。</b>把“在哪买”延伸成买后的第一步：收到先核对；把交易信任变成可见动作。</div><div class="gap-card"><b>X05 第一次来？30秒带你看完一盒面膜的背面</b>场-01 的置顶导览：把已经写过的证据串成一张“先看这条”的入口，给新顾客、也当账号置顶。</div><div class="gap-card"><b>X06 我不会拿一条好评，当1000个人的效果</b>接住“别人说好，我用了也会好吗”；不拿个例当承诺，也保护真实好评。</div><div class="gap-card"><b>X07 膜布厚不厚、精华多不多？我不说，你自己看</b>评论池里的真实问题。用实物演示替代形容词，镜头本身就是证据。</div><div class="gap-card"><b>X08 我为什么不在视频里教你护肤？</b>说清“谁在讲”的边界：不装作什么都懂，账号的可信度来自不越界。</div><div class="gap-card"><b>X09 这盒面膜，我劝你别一次囤</b>从“谁留下”反推：不靠多买，靠合适。它也是“不催单”的另一个说法。</div><div class="gap-card"><b>X10 出了问题，你找零外，还是找工厂？</b>把“为什么信”翻译成出事时你会问的那句话。比再念一遍“没有工厂”更靠近人。</div><div class="gap-card"><b>X11 开播前30分钟，我只做这几件事</b>人物层的固定栏目：让“人”出现在场里，而不是只在口播里。</div><div class="gap-card"><b>X12 28ml×10片，28ml到底指什么？</b>货-01 规格的最常见误读；一旦说错就是虚假标注。</div><div class="gap-card"><b>X13 敷完面膜要不要洗？先看包装这一行</b>评论池高频问题；答案在包装，不在评论区经验里。</div><div class="gap-card"><b>X14 干皮可以天天敷吗？包装比我会答</b>评论池高频问题；多一个字，就可能变成用法建议。</div><div class="gap-card"><b>X15 这盒面膜的钱，到底花在哪？</b>货-04 的账本来是内部工作；只有财务确认，才可能变成《做品牌后才明白的账》。</div><div class="gap-card"><b>X16 为什么叫“零外”？</b>《我和零外》的入口；先有本人真实起点，再拍。</div><div class="gap-card"><b>X17 当年没人告诉我：做渠道，第一课是看背面</b>栏目《当年没人告诉我》的头号候选；没有事实卡就不能拍。</div><div class="gap-card"><b>X18 我为什么先只做这一盒面膜？</b>S-06 一直是待事实卡；它其实最能讲“取与舍”的人。</div><div class="gap-card"><b>X19 我从渠道出来，为什么自己做品牌？</b>《我和零外》的起点故事；也是人物层置顶候选。</div><div class="gap-card"><b>X20 30天，15条视频，7单：这笔账我摊开给你看</b>场-04 的数据能变成最强的“老板认账”故事；但先本人同意公开、并带上统计范围。</div><div class="gap-card"><b>X21 一个用了没感觉的人，后来怎么样了？</b>人-04 的缺口；不能编用户故事。</div><div class="gap-card"><b>X22 买过的人，为什么还会回来？</b>留存是“谁留下”的主问题；没数据不出稿。</div><div class="gap-card"><b>X23 评论区最常问的三个问题，我一次答</b>场-02 的切片来源；比另起新题更贴近真实买家。</div></div>
+  </section>
+
+  <div class="foot">
+    <div>零外 LINGWAI · 框架选题生产 v1.0 · 2026-12-24 · 依据：人货场工作总框架 / 零外DD 素材内容体系 v0.1 / 06 已核事实与红线</div>
+    <nav>
+      <a href="README.md">说明</a>
+      <a href="01-从人货场到选题_生产逻辑.md">生产逻辑</a>
+      <a href="02-选题池_23条.md">选题池 MD</a>
+      <a href="03-首批5条选题卡.md">首批 5 条</a>
+      <a href="04-选题池_v1.0.csv">CSV</a>
+    </nav>
+  </div>
+</div>
+</body>
+</html>
