@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零外 LINGWAI · 全盘驾驶舱 v1.0</title>
+<style>
+  :root{
+    --paper:#FAF7F0; --card:#FFFDF7; --ink:#243117; --muted:#6B765E; --green:#3B6D11;
+    --deep:#2F5A0C; --sage:#C0DD97; --pale:#EAF3DE; --line:#D9D2C1; --dim:#B5A78E;
+    --red:#A32D2D; --redbg:#FCEBEB; --amber:#8C5B08; --amberbg:#FFF4D8; --grey:#F0ECE2;
+    --blue:#315F86; --bluebg:#EDF5FC;
+    --serif:"STZhongsong","Songti SC","SimSun",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-size:14px;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font:inherit}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(250,247,240,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1440px;margin:0 auto;padding:11px 34px;display:flex;align-items:center;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;flex:0 0 auto}
+  .brand:hover{text-decoration:none}
+  .mark{width:34px;height:34px;background:var(--deep);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:22px;font-weight:900;line-height:1}
+  .brand b{display:block;font-size:13px;letter-spacing:.05em;line-height:1.15}
+  .brand small{display:block;font-size:8.5px;letter-spacing:.13em;color:var(--muted);margin-top:2px}
+  .topnav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-size:12px;font-weight:700}
+  .topnav a{color:var(--muted);padding:4px 0;border-bottom:2px solid transparent}
+  .topnav a:hover{color:var(--deep);text-decoration:none;border-bottom-color:var(--sage)}
+  .stamp{font-size:10.5px;color:var(--muted);white-space:nowrap;border-left:1px solid var(--line);padding-left:18px;line-height:1.6}
+  .stamp b{display:block;color:var(--ink);font-size:11.5px}
+
+  .wrap{max-width:1440px;margin:0 auto;padding:0 34px 42px}
+  .eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--green);text-transform:uppercase}
+  h1,h2,h3{font-family:var(--serif);font-weight:900;margin:0;letter-spacing:.005em}
+  h2{font-size:30px;line-height:1.25}
+  h3{line-height:1.3}
+  p{margin:0}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.62fr);gap:30px;background:var(--pale);border:1px solid var(--sage);border-left:6px solid var(--green);padding:27px 32px 25px;margin:22px 0 14px}
+  .hero h1{font-size:clamp(50px,5.6vw,74px);line-height:1.04;margin:8px 0 10px}
+  .hero .lead{font-size:20px;font-weight:800;color:var(--deep);line-height:1.5}
+  .hero .desc{font-size:13px;line-height:1.85;color:#4D5E3E;max-width:810px;margin-top:8px}
+  .hero .desc b{color:var(--ink)}
+  .hero-side{border-left:1px solid rgba(59,109,17,.25);padding-left:24px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+  .hs{border-bottom:1px solid rgba(59,109,17,.16);padding-bottom:8px}
+  .hs:last-child{border-bottom:0;padding-bottom:0}
+  .hs span{display:block;font-size:10px;color:var(--muted);letter-spacing:.08em}
+  .hs b{display:block;font-family:var(--serif);font-size:19px;line-height:1.35;color:var(--deep)}
+  .hs em{display:block;font-style:normal;font-size:11px;color:var(--muted);line-height:1.5}
+
+  /* ---------- 4 answers ---------- */
+  .answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+  .answer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--green);padding:14px 17px 13px;min-height:150px}
+  .answer.now{border-top-color:var(--blue)}
+  .answer.done-to{border-top-color:var(--green)}
+  .answer.stuck{border-top-color:#C18B1A}
+  .answer.today{border-top-color:var(--red)}
+  .answer .k{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--muted)}
+  .answer h3{font-size:21px;line-height:1.35;margin:5px 0 6px}
+  .answer p{font-size:11.5px;line-height:1.72;color:var(--muted)}
+  .answer.now h3{color:var(--blue)}
+  .answer.stuck h3{color:var(--amber)}
+  .answer.today h3{color:var(--red)}
+
+  /* ---------- readouts ---------- */
+  .readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:10px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--dim);padding:14px 17px 13px}
+  .kpi.green{border-top-color:var(--green)}
+  .kpi.amber{border-top-color:#C18B1A}
+  .kpi.red{border-top-color:var(--red)}
+  .kpi .k{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+  .kpi .v{font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:1.1;color:var(--deep);margin:7px 0 5px}
+  .kpi.amber .v{color:var(--amber)}
+  .kpi.red .v{color:var(--red)}
+  .kpi .s{font-size:11px;color:var(--muted);line-height:1.55}
+  .note{display:block;background:var(--amberbg);border:1px solid #E8CE95;border-left:4px solid #C18B1A;color:#5E4C23;font-size:11.5px;line-height:1.75;padding:11px 15px;margin:0 0 4px}
+  .note b{color:#4c3b15}
+
+  /* ---------- section headers ---------- */
+  .sec{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:34px 0 13px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .sec .eyebrow{display:block;margin-bottom:5px}
+  .sec p{font-size:11.5px;color:var(--muted);line-height:1.7;max-width:650px;text-align:right;margin:0}
+
+  /* ---------- foundation + pipeline ---------- */
+  .foundation{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);padding:10px 14px;margin:0 0 12px;font-size:11px}
+  .foundation b{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--green);margin-right:2px;white-space:nowrap}
+  .foundation i{font-style:normal;display:inline-block;border:1px solid var(--line);background:var(--paper);padding:3px 8px;color:#53623F}
+  .foundation i.ok{background:var(--pale);border-color:var(--sage);color:var(--deep)}
+  .pipeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);padding:14px 14px 13px;min-height:193px}
+  .step .sn{display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:Georgia,serif;font-size:11px;color:var(--muted)}
+  .step .st{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:10px;font-weight:800;padding:2px 6px;border:1px solid var(--line);white-space:nowrap}
+  .step h3{font-size:22px;margin:5px 0 5px}
+  .step p{font-size:11px;line-height:1.68;color:var(--muted)}
+  .step.doing{border-top:4px solid var(--green);background:var(--pale)}
+  .step.doing .st{background:#fff;border-color:var(--sage);color:var(--deep)}
+  .step.todo{border-top:4px solid #C18B1A}
+  .step.todo .st{background:var(--amberbg);border-color:#E7C986;color:var(--amber)}
+  .step:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:19px;color:#B4AD9B;font-size:17px;line-height:1;z-index:1}
+  .after-loop{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0;font-size:11px;color:var(--muted)}
+  .after-loop span{border:1px dashed var(--line);padding:4px 9px;background:rgba(255,253,247,.5)}
+
+  /* ---------- todo ---------- */
+  .todo-summary{display:flex;align-items:center;gap:18px;background:var(--deep);color:#fff;padding:13px 18px;margin-bottom:12px}
+  .todo-summary .label{font-size:10px;letter-spacing:.1em;color:#C7DAB4;white-space:nowrap}
+  .todo-summary .cnt{font-family:Georgia,serif;font-size:29px;line-height:1;white-space:nowrap}
+  .todo-summary .cnt small{font-family:"Microsoft YaHei",sans-serif;font-size:12px;color:#C7DAB4}
+  .todo-summary .bar{flex:1;height:7px;background:rgba(255,255,255,.18);min-width:80px}
+  .todo-summary .bar i{display:block;height:100%;width:0;background:var(--sage);transition:width .2s}
+  .todo-summary button{appearance:none;background:transparent;color:#D6E7BE;border:1px solid #7FA861;padding:5px 10px;font-size:11px;cursor:pointer;white-space:nowrap}
+  .todo-summary button:hover{background:rgba(255,255,255,.08)}
+
+  .todo-group{background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+  .tg-head{display:flex;align-items:flex-start;gap:14px;padding:14px 18px 11px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--pale),rgba(234,243,222,0) 78%)}
+  .tg-no{font-family:Georgia,serif;font-size:25px;line-height:1.05;color:var(--green);min-width:31px}
+  .tg-head h3{font-size:24px;line-height:1.2;margin:0}
+  .tg-head p{font-size:11px;color:var(--muted);margin:2px 0 0;line-height:1.55}
+  .tg-count{margin-left:auto;white-space:nowrap;font-family:Georgia,serif;font-size:14px;color:var(--muted);border:1px solid var(--line);background:var(--card);padding:3px 9px}
+  .tg-count.alldone{background:var(--green);border-color:var(--green);color:#fff}
+  .tasks{margin:0}
+  .task{display:grid;grid-template-columns:22px minmax(0,1fr) max-content;column-gap:12px;align-items:start;padding:11px 18px 12px;border-top:1px dashed var(--line);cursor:pointer;position:relative}
+  .tasks .task:first-child{border-top:0}
+  .task:hover{background:#FCF9F0}
+  .task input{position:absolute;opacity:0;width:1px;height:1px}
+  .task .box{display:block;width:18px;height:18px;border:1.5px solid #9EAA8A;background:#fff;margin-top:2px;position:relative}
+  .task input:focus-visible + .box{outline:2px solid var(--green);outline-offset:2px}
+  .task input:checked + .box{background:var(--green);border-color:var(--green)}
+  .task input:checked + .box::after{content:"✓";position:absolute;left:3px;top:-4px;color:#fff;font-size:14px;font-weight:700}
+  .task .tt{display:block;font-size:13.5px;font-weight:800;line-height:1.55}
+  .task .td{display:block;font-size:11.5px;line-height:1.72;color:var(--muted);margin-top:1px}
+  .task .who{display:inline-block;font-size:10px;font-weight:700;border:1px solid var(--line);white-space:nowrap;color:var(--muted);padding:2px 7px;background:var(--paper);margin-top:1px}
+  .task.done{background:rgba(234,243,222,.4)}
+  .task.done .tt{text-decoration:line-through;color:var(--muted)}
+  .task.done .td{opacity:.58}
+  .task.done .who{opacity:.55}
+  .tg-foot{border-top:1px solid var(--line);padding:8px 18px;font-size:11px;color:var(--muted);background:rgba(250,247,240,.5)}
+  .tg-foot a{margin-right:14px}
+  .rule-note{font-size:11.5px;line-height:1.75;color:#3E4E31;background:var(--pale);border:1px solid var(--sage);border-left:4px solid var(--green);padding:10px 14px;margin:0 18px 15px}
+  .rule-note b{color:var(--deep)}
+
+  /* ---------- delivered ---------- */
+  .done-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .dcol{background:var(--card);border:1px solid var(--line);padding:14px 16px 10px}
+  .dcol h3{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:3px}
+  .dcol .sub{font-size:10px;color:var(--muted);letter-spacing:.05em;margin-bottom:4px}
+  .dcol a.item{display:block;padding:7px 0;border-bottom:1px dotted #E3DDCF;color:var(--ink)}
+  .dcol a.item:last-child{border-bottom:0}
+  .dcol a.item:hover{text-decoration:none;color:var(--green)}
+  .dcol a.item b{display:block;font-size:12.5px;line-height:1.5}
+  .dcol a.item span{display:block;font-size:10.5px;color:var(--muted);line-height:1.55}
+  .new,.dcol a.item .new{display:inline-block;font-size:9px;font-weight:800;color:#fff;background:var(--green);padding:0 4px;vertical-align:1px;margin-left:4px;line-height:1.5}
+  .landed-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+  .landed{background:var(--pale);border:1px solid var(--sage);border-top:3px solid var(--green);padding:13px 16px 12px}
+  .landed .lk{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--green)}
+  .landed h3{font-size:18px;margin:3px 0 5px}
+  .landed p{font-size:11px;line-height:1.68;color:#4D5E3E}
+  .landed a{font-size:11px;font-weight:800}
+
+  /* ---------- calendar ---------- */
+  .timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);background:var(--card)}
+  .tl{padding:14px 15px 13px;border-right:1px solid var(--line)}
+  .tl:last-child{border-right:0}
+  .tl .date{display:block;font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--green)}
+  .tl b{display:block;font-family:var(--serif);font-size:19px;line-height:1.3;margin:4px 0 4px}
+  .tl span{display:block;font-size:11px;line-height:1.65;color:var(--muted)}
+  .tl.hot{background:var(--pale)}
+
+  /* ---------- log / footer ---------- */
+  .log{background:var(--card);border:1px solid var(--line);padding:13px 18px;margin-top:13px}
+  .log ul{list-style:none;margin:0;padding:0}
+  .log li{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:5px 0;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.65}
+  .log li:first-child{border-top:0}
+  .log time{font-family:Georgia,serif;font-size:11px;color:var(--green)}
+  .log b{font-weight:800}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px;padding-top:13px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);line-height:1.8}
+  .foot .fl a{margin-left:12px}
+
+  @media(max-width:1220px){
+    .hero{grid-template-columns:1fr}
+    .hero-side{border-left:0;border-top:1px solid rgba(59,109,17,.25);padding-left:0;padding-top:13px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .hs{border-bottom:0;padding-bottom:0}
+    .pipeline{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .step::after{display:none !important}
+    .timeline{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .tl:nth-child(3){border-right:0}
+    .tl:nth-child(-n+3){border-bottom:1px solid var(--line)}
+    .done-grid,.landed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:880px){
+    .topbar-in{padding:10px 18px;flex-wrap:wrap;gap:10px 18px}
+    .topnav{margin-left:0;order:3;width:100%;gap:14px}
+    .stamp{border-left:0;padding-left:0;margin-left:auto}
+    .wrap{padding:0 18px 30px}
+    .answers,.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sec{display:block}
+    .sec p{text-align:left;margin-top:5px}
+    .task{grid-template-columns:22px minmax(0,1fr)}
+    .task .who{grid-column:2;justify-self:start;margin-top:4px}
+  }
+  @media(max-width:620px){
+    .answers,.readouts,.pipeline,.timeline,.done-grid,.landed-grid{grid-template-columns:1fr}
+    .hero-side{grid-template-columns:1fr}
+    .tl{border-right:0;border-bottom:1px solid var(--line)}
+    .tl:last-child{border-bottom:0}
+    .todo-summary{flex-wrap:wrap}
+    .todo-summary .bar{flex-basis:100%;order:4}
+    .hero{padding:20px 20px 18px}
+  }
+  @media print{
+    .topbar{position:static}
+    .todo-summary button{display:none}
+    body{background:#fff}
+    .hero,.answer,.kpi,.step,.todo-group,.dcol,.timeline,.log{break-inside:avoid}
+    .task{cursor:default}
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">
+      <span class="mark">零</span>
+      <span><b>零外 LINGWAI</b><small>MASTER COCKPIT · v1.0</small></span>
+    </a>
+    <nav class="topnav" aria-label="全盘驾驶舱导航">
+      <a href="#answers">现在</a>
+      <a href="#loop">六步主线</a>
+      <a href="#todo">待完成</a>
+      <a href="#done">已交付</a>
+      <a href="#calendar">节点</a>
+      <a href="#log">更新</a>
+    </nav>
+    <div class="stamp">本轮盘点<b>2026-12-24 14:00</b></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">MASTER COCKPIT · 全盘盘点 · 2026-12-24</div>
+      <h1>全盘驾驶舱</h1>
+      <p class="lead">方案已经铺到「开拍」前一步，执行层还没起跑。</p>
+      <p class="desc">数据把话说清楚了：<b>15 条视频 0 条可放量</b>。内容也备齐了：<b>21 个母题 · 26 条脚本 · 今日 R01/R02 拍摄包</b>。数据中台 v0.1、素材复盘 skill 和周四 / 周五定时也已落地。但按仓库记录，还没有拍摄、发布或改后台的回填。今天先过合规闸，<b>拍 R01 → R02</b>；今晚 22:30 数据中台首跑，明早 09:00 首期周报。</p>
+    </div>
+    <aside class="hero-side">
+      <div class="hs"><span>当前阶段</span><b>01 · 单点成交</b><em>下一阶 02 · 双轨闭环</em></div>
+      <div class="hs"><span>下一闸门槛</span><b>1 个母题跑通</b><em>A → B → 直播 → 数据</em></div>
+      <div class="hs"><span>7 天冲刺</span><b>D1 / 7 · 今天</b><em>12-24 → 12-30</em></div>
+    </aside>
+  </section>
+
+  <!-- ================= FOUR ANSWERS ================= -->
+  <section class="answers" id="answers">
+    <article class="answer now">
+      <div class="k">01 · 现在在哪</div>
+      <h3>01 单点成交</h3>
+      <p>有成交（30 天 30 单 / ¥1,112.50），但 7 日结算 ROI 1.32；复购、品牌搜索、资产都还没长出来。未跑出 1 个完整母题。</p>
+    </article>
+    <article class="answer done-to">
+      <div class="k">02 · 做到哪</div>
+      <h3>已到开拍前一步</h3>
+      <p>数据基线 · 素材复盘 · 21 母题 · 26 条脚本 · 今日拍摄包 · 数据中台 v0.1 / skill / 定时 已交。<b>仓库内的拍摄回填 0 条。</b></p>
+    </article>
+    <article class="answer stuck">
+      <div class="k">03 · 卡在哪</div>
+      <h3>3 个卡点</h3>
+      <p>① 4 个 SOP 问题待你拍板；② 今天两条的拍摄事实卡 / 合规未过，完整成本还缺；③ 数据中台已建但还没实跑，今晚 22:30 才第一次汇总。</p>
+    </article>
+    <article class="answer today">
+      <div class="k">04 · 今天先做</div>
+      <h3>过闸 → 拍 R01/R02</h3>
+      <p>先核包装原文、建事实卡、合规预审；今天同场拍两条；拍完命名回填；12-25 接主片 + 19:00 直播。</p>
+    </article>
+  </section>
+
+  <!-- ================= READOUTS ================= -->
+  <section class="readouts" aria-label="核心读数">
+    <div class="kpi">
+      <div class="k">30 天投放 · 全账户</div>
+      <div class="v">¥723.86</div>
+      <div class="s">11 / 30 天有消耗 · 账户快照 12-23 00:47</div>
+    </div>
+    <div class="kpi green">
+      <div class="k">30 天成交 · 全账户</div>
+      <div class="v">¥1,112.50</div>
+      <div class="s">30 单 · 整体支付 ROI 1.54 · 7 日结算 ROI 1.32（¥952.90 / 26 单）</div>
+    </div>
+    <div class="kpi amber">
+      <div class="k">15 条视频 · 整体 ROI（二采）</div>
+      <div class="v">0.58</div>
+      <div class="s">¥568.63 → ¥329.30 · 7 单 · 新增 3 秒播放率与人群画像（12-24 00:20）</div>
+    </div>
+    <div class="kpi red">
+      <div class="k">可放量合格</div>
+      <div class="v">0 条</div>
+      <div class="s">10 条不合格 · 2 条观察 · 3 条样本不足 · 全部只有 7 单</div>
+    </div>
+  </section>
+  <p class="note"><b>先看口径，别拿旧数字做决定：</b>素材二采把 15 条视频从旧快照的 ¥409.34 / 5 单 / ¥229.50 更正为 <b>¥568.63 / 7 单 / ¥329.30</b>（补齐 12-23 全天）。全账户消耗、成交、7 日结算仍是 <b>12-23 00:47</b> 的首轮快照，本次没有重采全账户；两组数字窗口相同但采集批次不同，<b>不能相加或混算</b>。ROI 是平台归因值，不是利润；&lt;10 单只读方向。直播 30 天（11 场）：曝光 10,136 → 观看 1,727（17.0%）→ 成交 30（1.74%），场均 157、中位 137、只有 3/11 场 ≥200 <b>——最大漏点是曝光量</b>。</p>
+  <p class="note" style="margin-top:8px"><b>13:56 千川只读复核：</b>计划 1883995880078411 仍<b>「已暂停」</b>；日预算 ¥300,000、1h 净成交 ROI 6.00 <b>未改</b>；自选视频 12 条全部「已暂停」。<b>今天如要复投：</b>只建议 <b>#2「买面膜前，先想清楚这两件事」</b>（2 单 / ROI 1.32 / 3 秒 42.59% / 转化 5.00%）<b>小额试</b>——2 单 &lt;10 单，只算限额留观；建议单场封顶 ¥30、下播就停。若 R01/R02 过审，优先新素材。没有改后台。</p>
+
+  <!-- ================= PIPELINE ================= -->
+  <div class="sec" id="loop">
+    <div><span class="eyebrow">THE ONE LOOP · 一个母题六步走完</span><h2>主线只走一条：立项 → 拍摄 → 发布 → 投放 → 数据 → 判定</h2></div>
+    <p>上一关没过，不进入下一关。现在的位置：<b>STEP 01 → 02 之间</b>。</p>
+  </div>
+
+  <div class="foundation">
+    <b>地基已交</b>
+    <i class="ok">千川 30 天</i>
+    <i class="ok">罗盘 11 场</i>
+    <i class="ok">素材五维复盘 + 人群</i>
+    <i class="ok">21 母题</i>
+    <i class="ok">26 条脚本</i>
+    <i class="ok">今日拍摄包</i>
+    <i class="ok">全流程 SOP 讨论稿</i>
+    <i class="ok">数据中台 v0.1 · 35/35 PASS</i>
+    <i class="ok">DSH skill 已装</i>
+    <i class="ok">周四 22:30 / 周五 09:00 定时</i>
+  </div>
+
+  <section class="pipeline" aria-label="六步主线">
+    <article class="step doing">
+      <div class="sn"><span>STEP 01</span><span class="st">进行中</span></div>
+      <h3>立项</h3>
+      <p>今天的两条 = <b>R01（S-01）</b>、<b>R02（S-10）</b>，都是 B 轨《把背面摊开》。<b>F-S01 / F-S10 事实卡还没建</b> → 不算过闸。</p>
+    </article>
+    <article class="step todo">
+      <div class="sn"><span>STEP 02</span><span class="st">待开始 · 今天</span></div>
+      <h3>拍摄</h3>
+      <p>同场 60–90 分钟拍 <b>R01 → R02</b>；每条 2 个正式版 + 特写空镜；按 S-01-B-V1 / S-10-B-V1 命名存档。</p>
+    </article>
+    <article class="step todo">
+      <div class="sn"><span>STEP 03</span><span class="st">待开始 · 12-25</span></div>
+      <h3>发布</h3>
+      <p>拍摄包建议 12-25 发 <b>B 主片</b>；旧 7 天表写 12-25 发 <b>A 主片</b> → 先统一。先过合规终审，再自然发布。</p>
+    </article>
+    <article class="step todo">
+      <div class="sn"><span>STEP 04</span><span class="st">未开始</span></div>
+      <h3>投放</h3>
+      <p><b>13:56 只读</b>：计划仍「已暂停」；日预算 ¥300,000、目标 6.00 未改；自选 12 条全部已暂停。要试 → 预算 ¥100 / 目标 1.20；只留 #2 或已过审的 R01/R02。</p>
+    </article>
+    <article class="step todo">
+      <div class="sn"><span>STEP 05</span><span class="st">未开始</span></div>
+      <h3>数据反馈</h3>
+      <p>T+1 初查 / T+3 看方向 / T+7 判决。回填消耗、曝光、点击、3 秒、订单、GMV、ROI、人群 + 快照时间。</p>
+    </article>
+    <article class="step todo">
+      <div class="sn"><span>STEP 06</span><span class="st">未开始</span></div>
+      <h3>判定 · 回库</h3>
+      <p>四档结论：不合格 / 样本不足 / 观察 / 可放量合格。12-30 用 5 个指标复盘；胜出入资产卡，输的写停因。</p>
+    </article>
+  </section>
+  <div class="after-loop">
+    <span>并行的数据线已落地：SQLite 数据中台 v0.1 + 零外素材复盘 skill + 周四 22:30 汇总 → 周五 09:00 汇报（定时已启用，今晚首跑）</span>
+    <span>硬边界：缺 7 日结算 / 完整成本 → 不给「可放量合格」</span>
+  </div>
+
+  <!-- ================= TODO ================= -->
+  <div class="sec" id="todo">
+    <div><span class="eyebrow">OPEN ITEMS · 待完成</span><h2>还有哪些待完成</h2></div>
+    <p>共 27 项，按优先级从上往下做。勾选只存本机浏览器，不上传；<b>已交付</b>只代表仓库里有文件，不代表执行过。</p>
+  </div>
+
+  <div class="todo-summary">
+    <span class="label">本机勾选进度</span>
+    <span class="cnt"><b id="doneCount">0</b> <small>/ <span id="totalCount">27</span></small></span>
+    <span class="bar"><i id="progressBar"></i></span>
+    <button type="button" id="resetTasks">清空本机勾选</button>
+  </div>
+
+  <!-- GROUP 01 -->
+  <section class="todo-group" data-group="now">
+    <div class="tg-head">
+      <div class="tg-no">01</div>
+      <div><h3>这周就做</h3><p>今天—本周 · 先做这些，其他都排队</p></div>
+      <span class="tg-count" data-group-count="now">0 / 8</span>
+    </div>
+    <div class="tasks">
+      <label class="task" for="t-now-1">
+        <input type="checkbox" id="t-now-1" data-task="now-1">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">拍前过闸：建 F-S01 / F-S10 事实卡 + 包装原文核对 + 合规预审</b>
+          <span class="td">对照<strong>实际包装</strong>核：成分表第一位「库拉索芦荟叶水」；“往下是甘油、水”与包装不符就删这句；备案号 <b>粤G妆网备字2026255966</b>；备案功效原文六项逐字。按“合规 8 问”预审；“舒缓”只作产品名。工作台已有 5 张“已核可公开”事实底稿（F002–F005、F007），但今天两条的 F-S01 / F-S10 拍摄事实卡与包装实拍核对还没做。任何一项对不上 → <b>停拍</b>。</span></span>
+        <span class="who">创始人 · 合规</span>
+      </label>
+      <label class="task" for="t-now-2">
+        <input type="checkbox" id="t-now-2" data-task="now-2">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">今天拍 R01 → R02（同场 60–90 分钟）</b>
+          <span class="td">R01《成分表第一行，写的不是水》→ R02《备案里能写的，只有这六项》。每条 2 个正式版 + 空镜；按 <b>S-01-B-V1 / S-10-B-V1</b> 存 raw / cut / cover / srt，回填 <a href="../零外品牌-DD素材内容体系_v0.1/05-内容资产台账_模板.csv">05 内容资产台账</a>。今天只拍这两条。</span></span>
+        <span class="who">创始人 · 拍摄</span>
+      </label>
+      <label class="task" for="t-now-3">
+        <input type="checkbox" id="t-now-3" data-task="now-3">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">12-25 发哪条？先把排期统一</b>
+          <span class="td">12-24 拍摄包建议 <b>12-25 发 B 主片</b>；旧 7 天冲刺表写 <b>12-25 发 A 主片</b>。二选一；标题 / 封面 / 置顶评论还要过同一套合规终审。</span></span>
+        <span class="who">你拍板</span>
+      </label>
+      <label class="task" for="t-now-4">
+        <input type="checkbox" id="t-now-4" data-task="now-4">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">12-25 首场直播 · 19:00–21:00</b>
+          <span class="td">固定 19:00–21:00；每天 1–2 条短视频引流；按 <a href="../零外品牌-直播投放_v0.1/03-直播间进人方案_v0.1.md">03 进人方案</a> 执行。开播前 10 分钟确认计划已启用、目标 1.20、预算 100。</span></span>
+        <span class="who">直播负责人</span>
+      </label>
+      <label class="task" for="t-now-5">
+        <input type="checkbox" id="t-now-5" data-task="now-5">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">千川后台：护栏没改，先定今晚投不投</b>
+          <span class="td">13:56 只读：计划 <b>1883995880078411</b> 仍「已暂停」；日预算仍 <b>¥300,000</b>、1h 净成交 ROI 仍 <b>6.00</b>；自选 12 条视频全部已暂停。今晚要试 → 日预算 <b>¥100</b>、目标 <b>1.20</b>，自选只留 <b>#2</b>（建议单场封顶 ¥30）或已过审的 <b>R01/R02</b>；确认开播自动恢复规则。若没有过审新素材，只给 #2 限额留观（2 单 &lt;10 单，不是验证）。</span></span>
+        <span class="who">你 / 投手</span>
+      </label>
+      <label class="task" for="t-now-6">
+        <input type="checkbox" id="t-now-6" data-task="now-6">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">逐场回填 + 素材 T+1 / T+3 / T+7</b>
+          <span class="td">每场下播填：曝光 / 观看 / 进房率 / 人均观看 / 互动 / 商品点击 / 成交 / 退款。素材看 T+1 初查、T+3 方向、T+7 判决；<b>&lt;10 单只写方向</b>。</span></span>
+        <span class="who">投手 · 直播</span>
+      </label>
+      <label class="task" for="t-now-7">
+        <input type="checkbox" id="t-now-7" data-task="now-7">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">12-30 · 7 天复盘 → 12-31 / 1-1 判决</b>
+          <span class="td">用 <a href="../零外品牌-直播投放_v0.1/04-直播复盘_关键指标_v0.1.md">04 的 5 个关键指标</a> 判：继续 / 换 1 个变量 / 止损；出下一轮计划。</span></span>
+        <span class="who">操盘手 · 创始人</span>
+      </label>
+      <label class="task" for="t-now-8">
+        <input type="checkbox" id="t-now-8" data-task="now-8">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">2027-01-04 前 · 全域计划迁到乘方</b>
+          <span class="td">平台截止日；投手提前确认迁移路径。2027-01-04 起全域计划不能新建 / 编辑 / 复制 / 开启。</span></span>
+        <span class="who">投手</span>
+      </label>
+    </div>
+    <div class="tg-foot"><a href="../零外品牌-DD素材内容体系_v0.1/07-今日拍摄_R01_R02_20261224.md">今日拍摄包 →</a><a href="../零外品牌-直播投放_v0.1/00-7天冲刺总览.md">7 天冲刺 →</a><a href="../零外品牌-直播投放_v0.1/06-千川后台操作教程_图文版_v0.1.md">千川后台图文教程 →</a></div>
+  </section>
+
+  <!-- GROUP 02 -->
+  <section class="todo-group" data-group="decide">
+    <div class="tg-head">
+      <div class="tg-no">02</div>
+      <div><h3>等你拍板</h3><p>不拍板，口径就定不下来 · 先回 4 个 SOP 问题，再关价格 / 事实 / 成本</p></div>
+      <span class="tg-count" data-group-count="decide">0 / 8</span>
+    </div>
+    <div class="tasks">
+      <label class="task" for="t-decide-1">
+        <input type="checkbox" id="t-decide-1" data-task="decide-1">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">目标人群：用当前「成交画像」做临时基准？</b>
+          <span class="td">可归类成交画像：¥229.50 / 5 笔 → <b>31–50 岁 87.0%、女性 69.5%、31–40 岁 56.5%</b>。可识别曝光里 31–50 岁只有 47.4%。这只是 5 笔的方向；有正式品牌目标人群就以你的为准。</span></span>
+        <span class="who">你拍板</span>
+      </label>
+      <label class="task" for="t-decide-2">
+        <input type="checkbox" id="t-decide-2" data-task="decide-2">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">测试单位：1 个母题 = 2A + 2B + 1 场直播？</b>
+          <span class="td">这是之前的排期，适合“一次只改 1 个变量”；如果要按天批量，SOP 的判定口径要重写。</span></span>
+        <span class="who">你拍板</span>
+      </label>
+      <label class="task" for="t-decide-3">
+        <input type="checkbox" id="t-decide-3" data-task="decide-3">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">同一条素材自然发布后，也投千川？预算 / 天数 / 单条止损线定多少？</b>
+          <span class="td">SOP 留空，不替你拍数；三件事一起定：测试预算上限、测试天数、单条止损线。自然与付费可以分开记数。</span></span>
+        <span class="who">你拍板</span>
+      </label>
+      <label class="task" for="t-decide-4">
+        <input type="checkbox" id="t-decide-4" data-task="decide-4">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">千川后台改动：谁来执行？</b>
+          <span class="td">SOP 不授权直接改预算 / 目标 / 素材。是你或投手按单点，还是我按单操作？</span></span>
+        <span class="who">你拍板</span>
+      </label>
+      <label class="task" for="t-decide-5">
+        <input type="checkbox" id="t-decide-5" data-task="decide-5">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">价格倒挂 &amp; 35.9 归属</b>
+          <span class="td">29.9 / 12（2.49/片）vs 35.9 / 15（2.39/片）；35.9 的渠道待确认。统一前<b>不拍价格母题、不直播比价</b>。</span></span>
+        <span class="who">创始人 · 财务</span>
+      </label>
+      <label class="task" for="t-decide-6">
+        <input type="checkbox" id="t-decide-6" data-task="decide-6">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">洁面当前到底在不在售？</b>
+          <span class="td">12-02 口述“两 SKU 已上线”vs 12-03 审计“洁面暂缓”。还要补备案功效原文；确认前只用面膜线。</span></span>
+        <span class="who">创始人 · 店铺</span>
+      </label>
+      <label class="task" for="t-decide-7">
+        <input type="checkbox" id="t-decide-7" data-task="decide-7">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">“十年”与“一两百万”：能不能公开、用什么证？</b>
+          <span class="td">“十年”只能是美妆<b>渠道</b>并需时间线 + 可公开证据；“一两百万”需本人确认并举证。未证前不用。</span></span>
+        <span class="who">创始人</span>
+      </label>
+      <label class="task" for="t-decide-8">
+        <input type="checkbox" id="t-decide-8" data-task="decide-8">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">老板口吻 v0.2：首批按 R11 → R22 → R14 → R12 → R15 排？</b>
+          <span class="td">新出 12 条（5A+7B）：8 条可进合规终审，4 条（R13 / R18 / R19 / R20）待合规。v0.2 不占今天的 R01/R02 拍摄位；下一批是否按这个顺序？还要老板本人确认“这是我说话的样子”。</span></span>
+        <span class="who">你拍板</span>
+      </label>
+    </div>
+    <div class="tg-foot"><a href="../零外品牌-素材全流程SOP_v0.1.html#open">SOP 4 个待拍板项 →</a><a href="../零外品牌-创始人IP双轨操盘_v1.0/06-零外落地事实与红线.md">事实与红线 / 未决清单 →</a><a href="../零外品牌-创始人IP双轨操盘_v1.0/05-团队分工与90天落地.md">启动会 8 件事 →</a></div>
+  </section>
+
+  <!-- GROUP 03 -->
+  <section class="todo-group" data-group="data">
+    <div class="tg-head">
+      <div class="tg-no">03</div>
+      <div><h3>待补的底账</h3><p>硬闸补不齐，就不给「可放量合格」 · 缺的写缺，不用 0 或猜测填空 · 状态按 12-24 最新复核</p></div>
+      <span class="tg-count" data-group-count="data">0 / 8</span>
+    </div>
+    <div class="tasks">
+      <label class="task" for="t-data-1">
+        <input type="checkbox" id="t-data-1" data-task="data-1">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">财务 · 经济线（缺 → 阻断）</b>
+          <span class="td">完整单件成本：实收、生产成本、包材、履约、平台费、全周期退款、佣金、售后、人工、税费 → 贡献毛利 / 保本 ROI / CAC_max。现有 ¥6.6/盒、¥2.7 运费、约 5.8% 平台费均未财务确认，<b>不能算保本线</b>。</span></span>
+        <span class="who">创始人 · 财务</span>
+      </label>
+      <label class="task" for="t-data-2">
+        <input type="checkbox" id="t-data-2" data-task="data-2">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">素材级 7 日结算（缺 → 阻断）</b>
+          <span class="td">现在只有整体支付 ROI；没它 + 完整成本 → 不给“可放量合格”。</span></span>
+        <span class="who">投手 / 千川</span>
+      </label>
+      <label class="task" for="t-data-3">
+        <input type="checkbox" id="t-data-3" data-task="data-3">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">品牌 · 心智（缺）</b>
+          <span class="td">品牌词搜索量 7 日基线、目标词排名、UGC。</span></span>
+        <span class="who">数据 / 操盘手</span>
+      </label>
+      <label class="task" for="t-data-4">
+        <input type="checkbox" id="t-data-4" data-task="data-4">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">用户 · 复购（缺）</b>
+          <span class="td">脱敏订单、新老客、90 日复购；3–5 位买家回访。</span></span>
+        <span class="who">店铺 · 客服</span>
+      </label>
+      <label class="task" for="t-data-5">
+        <input type="checkbox" id="t-data-5" data-task="data-5">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">创始人访谈 / 事实卡（部分）</b>
+          <span class="td">工作台已有 7 张事实底稿：5 张已核可公开（F002–F005、F007），2 张待核（F001 十年渠道、F006 价格）。已达「≥3 张已核可公开」；距阶段 0 的「≥10 张」还差访谈补齐，90 分钟访谈记录未填。</span></span>
+        <span class="who">创始人 · 操盘手</span>
+      </label>
+      <label class="task" for="t-data-6">
+        <input type="checkbox" id="t-data-6" data-task="data-6">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">直播 · 逐场剩余缺口（部分）</b>
+          <span class="td">11 场 × 33 列已补（12-23 15:05 罗盘，含曝光 / 观看 / 进房率 / 人均观看 / 互动 / 商品点击 / 成交 / 退款）。还缺：完整来源拆分、新增群、退换明细。</span></span>
+        <span class="who">直播负责人</span>
+      </label>
+      <label class="task" for="t-data-7">
+        <input type="checkbox" id="t-data-7" data-task="data-7">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">素材 · 完播率（缺）</b>
+          <span class="td">3 秒播放率 12-24 已补（中位 48%）；完播率仍未取。</span></span>
+        <span class="who">投手</span>
+      </label>
+      <label class="task" for="t-data-8">
+        <input type="checkbox" id="t-data-8" data-task="data-8">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">预算 · 授权（部分）</b>
+          <span class="td">月投流总上限 / 测试盘 / 单场止损 / 审批人 / 账户日预算还没定；计划日预算仍是 ¥300,000、目标 6.00、账户不限。</span></span>
+        <span class="who">创始人</span>
+      </label>
+    </div>
+    <div class="tg-foot"><a href="../零外品牌-素材五维与10条脚本_v0.1/素材复盘报告_完整版_20261224.md">复盘完整版（数据限制）→</a><a href="../零外品牌-素材投放_v0.1/03-素材投放数据与判决.md">数据缺口清单 →</a><a href="../零外品牌-创始人IP成长驾驶舱_v1.0/index.html">成长驾驶舱 · 03 数据缺口 →</a></div>
+  </section>
+
+  <!-- GROUP 04 -->
+  <section class="todo-group" data-group="platform">
+    <div class="tg-head">
+      <div class="tg-no">04</div>
+      <div><h3>已落地 · 等首跑：数据中台 + 复盘 skill + 周报</h3><p>12-24 13:51 已建库并提交（deff48e）：SQLite 13 表 + 2 视图、35/35 PASS、1,217 行人群画像、11 场直播、21 母题、14 条脚本；skill 已装进 DSH；定时周四 22:30 / 周五 09:00 已启用。只剩「今晚首跑」和「v0.2 入中台」。</p></div>
+      <span class="tg-count" data-group-count="platform">0 / 3</span>
+    </div>
+    <div class="tasks">
+      <label class="task" for="t-platform-1">
+        <input type="checkbox" id="t-platform-1" data-task="platform-1">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">今晚 22:30 · 周四汇总首跑</b>
+          <span class="td">19:00–21:00 直播后，按 zeroout-material-review skill：罗盘下载明细 + 千川用 ego 取数 → ingest_weekly.py 追加新快照 → validate.py 必须 35/35 PASS → weekly_report.py --date 2026-12-24 → 只提交数据中台相关文件。</span></span>
+        <span class="who">DSH · 定时已建</span>
+      </label>
+      <label class="task" for="t-platform-2">
+        <input type="checkbox" id="t-platform-2" data-task="platform-2">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">明早 09:00 · 周五上午首期汇报</b>
+          <span class="td">读最新周报 → 5 句：素材总盘 / 四道闸判定 / 本周直播 / 下周唯一变量 / 缺数。已有 2026-W52 样例（数据截至 12-24 00:20，<b>12-24 晚场尚未入库</b>）——明早要用的是跑完今晚后的版本。</span></span>
+        <span class="who">DSH · 定时已建</span>
+      </label>
+      <label class="task" for="t-platform-3">
+        <input type="checkbox" id="t-platform-3" data-task="platform-3">
+        <span class="box" aria-hidden="true"></span>
+        <span><b class="tt">把 v0.2 的 12 条老板口吻脚本补进中台</b>
+          <span class="td">数据中台现在登记 14 条脚本（R01–R10 + S-05 4 条）；v0.2 的 R11–R22 与 3 个新母题（N-01 / N-02 / N-03）还没入 content_scripts / content_topics。补完再跑一次 validate。</span></span>
+        <span class="who">DSH</span>
+      </label>
+    </div>
+    <div class="rule-note"><b>取数实测：</b>罗盘直播场次可「下载明细」；千川素材 / 人群<b>没有导出入口</b> → 用 ego 只读抓。<br><b>自动化边界：</b>自动 = 拉数 → 校验 → 入库 → 计算 → 草稿周报 → 提交。人工 = 合规结论、最终“可放量”判定、预算 / 目标修改 —— <b>绝不自动改后台</b>。</div>
+    <div class="tg-foot"><a href="../零外品牌-数据中台_v0.1/README.md">数据中台说明 →</a><a href="../零外品牌-数据中台_v0.1/reports/2026-W52_周报_20261224.md">2026-W52 周报样例 →</a><a href="../零外品牌-数据中台_v0.1/skills/zeroout-material-review/SKILL.md">DSH skill →</a><a href="../零外品牌-数据中台_v0.1/schema.sql">schema →</a></div>
+  </section>
+
+  <!-- ================= DONE ================= -->
+  <div class="sec" id="done">
+    <div><span class="eyebrow">DELIVERED · 已交付</span><h2>底盘都在这里（可点开原文）</h2></div>
+    <p>本轮新增（12-24 13:30 → 13:56）：素材复盘完整版 · 今日拍摄包 R01/R02 · 数据中台 v0.1 + skill + 周报样例 · 老板口吻 v0.2 · 直播运营方法论与避坑 v0.1。其余为 12-23 → 12-24 已交付。</p>
+  </div>
+
+  <section class="done-grid">
+    <div class="dcol">
+      <h3>数据 · 诊断</h3>
+      <div class="sub">READING &amp; VERDICT</div>
+      <a class="item" href="../零外品牌-素材五维与10条脚本_v0.1/index.html"><b>素材复盘 · 五维图 + 人群匹配<span class="new">新</span></b><span>15 条逐条判定 · 3 秒 / CTR / 转化 / ROI · 可归类成交画像</span></a>
+      <a class="item" href="../零外品牌-素材五维与10条脚本_v0.1/素材复盘报告_完整版_20261224.md"><b>素材复盘报告 · 完整版<span class="new">新</span></b><span>逐条依据 + 四道闸 + 五维判读 + 评估依据</span></a>
+      <a class="item" href="../零外品牌-直播投放_v0.1/04-直播复盘_关键指标_v0.1.md"><b>罗盘直播 · 11 场复盘</b><span>11 场 × 33 列 · 5 个关键指标 · 曝光是最大漏点</span></a>
+      <a class="item" href="../零外品牌-创始人IP双轨操盘_v1.0/08-千川后台首轮读数_20261223.md"><b>千川 30 天 · 首轮读数</b><span>账户快照 12-23 00:47 · ¥723.86 / ¥1,112.50 / 30 单</span></a>
+      <a class="item" href="../零外品牌-来源核验表_v0.1.html"><b>来源核验表 v0.1</b><span>原始字段 / 原文 / 派生值 分开</span></a>
+    </div>
+    <div class="dcol">
+      <h3>内容 · 脚本</h3>
+      <div class="sub">CONTENT &amp; SCRIPTS</div>
+      <a class="item" href="../零外品牌-DD素材内容体系_v0.1/DD素材内容体系_全景图_v0.1.html"><b>DD 素材内容体系 · 全景图</b><span>3 条内容线 · 21 条母题 · 模板 / 排期 / 资产台账</span></a>
+      <a class="item" href="../零外品牌-DD素材内容体系_v0.1/06-创始人IP内容线_v0.2.md"><b>创始人 IP 内容线 v0.2</b><span>3 锚点 · 5 栏目 · 5 形式 · 首月 4 条 IP 主片</span></a>
+      <a class="item" href="../零外品牌-素材五维与10条脚本_v0.1/10条素材脚本.html"><b>10 条新素材脚本 · R01–R10</b><span>3 条 B 轨 + 7 条 A 轨，全部草稿待合规</span></a>
+      <a class="item" href="../零外品牌-老板口吻选题与口播_v0.2/选题与口播_v0.2.html"><b>老板口吻 · 选题与口播 v0.2<span class="new">新</span></b><span>12 个新选题（5A+7B）· 12 条逐字口播 · 先拍 R11 → R22 → R14 → R12 → R15；8 条可终审 / 4 条待合规</span></a>
+      <a class="item" href="../零外品牌-DD素材内容体系_v0.1/07-今日拍摄_R01_R02_20261224.md"><b>今日拍摄包 · R01 / R02<span class="new">新</span></b><span>逐字稿 · 分镜 · 包装核对 · 拍完回填</span></a>
+      <a class="item" href="../零外品牌-直播投放_v0.1/05-脚本_S-05_没有自己的工厂_怎么负责_v0.1.md"><b>S-05 脚本 · 2A + 2B</b><span>没有自己的工厂，怎么负责？</span></a>
+    </div>
+    <div class="dcol">
+      <h3>投放 · 流程</h3>
+      <div class="sub">PLAYBOOK &amp; OPS</div>
+      <a class="item" href="../零外品牌-素材全流程SOP_v0.1.html"><b>素材全流程 SOP v0.1</b><span>六步 / 四道闸 / 五维 / 人群匹配 / 4 个待拍板</span></a>
+      <a class="item" href="../零外品牌-素材投放_v0.1/素材投放作战台_v0.1.html"><b>素材投放作战台 v0.1</b><span>15 条处置 · 体检 · 执行方案 · 测试台账</span></a>
+      <a class="item" href="../零外品牌-直播运营方法论与避坑_v0.1/README.md"><b>直播运营方法论与避坑 v0.1<span class="new">新</span></b><span>抖音 + 视频号双平台规则 / 处置梯度 · 直播方法 · 52 条避坑 · 复盘口径 · 11 个 GitHub 仓库评估</span></a>
+      <a class="item" href="../零外品牌-直播运营方法论与避坑_v0.1/开播前红线一页图_v0.1.html"><b>开播前红线一页图 v0.1</b><span>A3 一页 · 红线 5 问 / 一票否决 / 处置梯度 / 最容易犯的 10 条</span></a>
+      <a class="item" href="../零外品牌-直播投放_v0.1/00-7天冲刺总览.md"><b>7 天直播冲刺 v0.1</b><span>对标选题 · ¥100/天 · 进人方案 · 复盘指标</span></a>
+      <a class="item" href="../零外品牌-人货场工作SOP_v0.1/人货场工作清单_v0.1.html"><b>人货场工作清单 v0.1</b><span>12 项工作 ×「现在有什么 → 要做什么 → 交什么 → 怎么算合格」</span></a>
+      <a class="item" href="../零外品牌-创始人IP双轨操盘_v1.0/README.md"><b>创始人 IP 双轨操盘体系 v1.0</b><span>8 份手册 + 15 页 Excel 工作台 + 一页总览</span></a>
+    </div>
+    <div class="dcol">
+      <h3>主视图 · 原稿</h3>
+      <div class="sub">MAPS &amp; SOURCE</div>
+      <a class="item" href="../零外品牌-创始人IP成长驾驶舱_v1.0/index.html"><b>创始人 IP 成长驾驶舱 v1.0</b><span>12-23 00:47 快照 · 成长坐标 / 增长引擎 / 数据缺口 / 本周动作（旧快照，看数据详情用）</span></a>
+      <a class="item" href="../零外品牌-人货场工作SOP_v0.1/人货场工作总框架.html"><b>人货场工作总框架</b><span>先拆工作，不拆岗位 · 3 处连接 · 1 个最小闭环</span></a>
+      <a class="item" href="../零外品牌-直播原稿审读_v0.1.html"><b>直播原稿审读 v0.1</b><span>原文索引 · 原话摘录 · 风险标注（不改写）</span></a>
+      <a class="item" href="../零外品牌-创始人IP双轨操盘_v1.0/05-团队分工与90天落地.md"><b>90 天路线图 · D14 / D45 / D75 闸门</b><span>阶段 0 立地基 → 阶段 3 定型</span></a>
+      <a class="item" href="../零外品牌-创始人IP双轨操盘_v1.0/07-创始人访谈提纲.md"><b>创始人访谈提纲</b><span>90 分钟题库 · 追问 · 证据清单</span></a>
+    </div>
+  </section>
+
+  <section class="landed-grid" aria-label="本轮刚落地">
+    <div class="landed">
+      <span class="lk">DATA CENTER · 13:51</span>
+      <h3>SQLite 数据中台 v0.1</h3>
+      <p><code>zeroout_ops.sqlite</code> · 13 表 + 2 视图 · 30 条素材快照 / 1,217 行人群 / 11 场直播 / 21 母题 / 14 条脚本 · 35/35 对账 PASS。</p>
+      <a href="../零外品牌-数据中台_v0.1/README.md">打开说明 →</a>
+    </div>
+    <div class="landed">
+      <span class="lk">DSH SKILL · INSTALLED</span>
+      <h3>zeroout-material-review</h3>
+      <p>只给 DSH 用：触发词、口径、四道闸、五维、与上期 diff、周报流程、只读边界（不自动改后台）。已装进 DSH skill 目录。</p>
+      <a href="../零外品牌-数据中台_v0.1/skills/zeroout-material-review/SKILL.md">打开 SKILL.md →</a>
+    </div>
+    <div class="landed">
+      <span class="lk">DSH SCHEDULE · ACTIVE</span>
+      <h3>周四 22:30 → 周五 09:00</h3>
+      <p>每周四晚直播后汇总 → 周五上午汇报。两个 DSH 定时已启用；下一次：<b>今晚 22:30</b> 汇总 → <b>明早 09:00</b> 首报。</p>
+      <a href="../零外品牌-数据中台_v0.1/README.md">看怎么跑 →</a>
+    </div>
+    <div class="landed">
+      <span class="lk">WEEKLY SAMPLE · 2026-W52</span>
+      <h3>第一份周报样例</h3>
+      <p>数据截至 12-24 00:20；本周直播只含已入库的 12-21 → 12-22 两场。<b>12-24 晚场尚未入库</b>，今晚首跑后更新。</p>
+      <a href="../零外品牌-数据中台_v0.1/reports/2026-W52_周报_20261224.md">打开周报样例 →</a>
+    </div>
+  </section>
+
+  <!-- ================= CALENDAR ================= -->
+  <div class="sec" id="calendar">
+    <div><span class="eyebrow">WHAT HAPPENS NEXT · 节点</span><h2>接下来 7 天 → 迁移截止</h2></div>
+    <p>日期未获你确认的，都是建议；已排定的以你们实际为准。</p>
+  </div>
+  <section class="timeline" aria-label="未来节点">
+    <div class="tl hot"><span class="date">12-24 周四 · 今天</span><b>过闸 → 拍 R01/R02</b><span>先核包装原文、建事实卡、合规预审；同场 60–90 分钟拍两条；存档回填。22:30 数据中台首跑。</span></div>
+    <div class="tl hot"><span class="date">12-25 周五</span><b>09:00 首期周报 + 直播</b><span>09:00 周报（定时已建） · 发主片（先统一 A/B 排期） · 19:00–21:00 第 1 场直播。</span></div>
+    <div class="tl"><span class="date">12-26 → 12-29</span><b>每天直播 + 回填</b><span>19:00–21:00 固定档；每天 1–2 条短视频；逐场填表；素材 T+1 / T+3。</span></div>
+    <div class="tl"><span class="date">12-30 周四</span><b>7 天复盘</b><span>5 个关键指标判：继续 / 换 1 个变量 / 止损。</span></div>
+    <div class="tl"><span class="date">12-31 / 1-1</span><b>判决 → 下一轮</b><span>出下一轮计划；胜出入资产卡，输的写清停因。</span></div>
+    <div class="tl"><span class="date">2027-01-04 截止</span><b>全域计划迁乘方</b><span>平台截止；投手提前确认迁移。</span></div>
+  </section>
+
+  <!-- ================= LOG ================= -->
+  <div class="sec" id="log">
+    <div><span class="eyebrow">PROGRESS LOG · 进度日志</span><h2>本轮更新了什么</h2></div>
+    <p>Δ 只在有证据的地方记账：交付 = 仓库有文件；执行 = 有回填 / 截图。</p>
+  </div>
+  <details class="log" open>
+    <summary style="cursor:pointer;font-size:11.5px;color:var(--muted);margin-bottom:5px">展开 / 收起 2026-12-23 → 12-24 的进度日志</summary>
+    <ul>
+      <li><time>12-24 14:00</time><span><b>本轮盘点</b>：更新全盘驾驶舱 v1.0（补入 13:50 老板口吻 v0.2、13:51 数据中台落地、13:56 直播方法论）；执行层仍未见回填（未拍 / 未发 / 未改后台）。</span></li>
+      <li><time>12-24 13:57</time><span><b>只读复核</b>：千川计划仍「已暂停」；日预算 ¥300,000 / ROI 6.00 未改；自选 12 条全部已暂停。今天可小额复投只有 #2（2 单 / ROI 1.32，&lt;10 单只算限额留观；建议封顶 ¥30）。</span></li>
+      <li><time>12-24 13:56</time><span><b>交付</b>：直播运营方法论与避坑 v0.1 — 抖音 + 视频号双平台规则 / 处置梯度、直播方法、52 条避坑、复盘口径、11 个 GitHub 仓库评估；另附开播前红线一页图。</span></li>
+      <li><time>12-24 13:51</time><span><b>落地</b>：数据中台 v0.1 提交（deff48e）——SQLite 13 表 + 2 视图 · 35/35 PASS · skill 已装 DSH · 周四 22:30 / 周五 09:00 定时已启用 · 2026-W52 周报样例已出。</span></li>
+      <li><time>12-24 13:50</time><span><b>交付</b>：老板口吻 · 选题与口播 v0.2 — 12 个新选题（5A+7B）/ 12 条逐字口播；8 条可进合规终审、4 条待合规；先拍 R11 → R22 → R14 → R12 → R15。</span></li>
+      <li><time>12-24 13:38</time><span><b>你拍板</b>：周四晚直播后汇总数据 → 周五上午汇报；skill 只给 DSH 用；先确认导出，导不出再 EGO。</span></li>
+      <li><time>12-24 13:30</time><span><b>交付</b>：素材复盘报告·完整版 + 今日拍摄包 R01/R02（commit 4724dda）。</span></li>
+      <li><time>12-24 00:46</time><span><b>交付</b>：素材全流程 SOP v0.1（讨论稿）· 附 4 个待你拍板项。</span></li>
+      <li><time>12-24 00:36</time><span><b>交付</b>：30 天素材五维复盘 + 10 条新脚本（commit 260bae2）。</span></li>
+      <li><time>12-24 00:20</time><span><b>数据</b>：素材二采 — 15 条视频 ¥409.34/5 单 → ¥568.63/7 单；判定 0 可放量 / 10 不合格 / 2 观察 / 3 样本不足。</span></li>
+      <li><time>12-23 18:10</time><span><b>交付</b>：DD 素材内容体系 v0.1 + 创始人 IP 内容线 v0.2（人物层）。</span></li>
+      <li><time>12-23 15:25</time><span><b>数据</b>：罗盘 11 场直播 × 33 列；直播投放 7 天冲刺 v0.1 交付。</span></li>
+      <li><time>12-23 01:25</time><span><b>交付</b>：成长驾驶舱 v1.0；人货场工作 SOP + 12 项工作清单。</span></li>
+    </ul>
+  </details>
+
+  <footer class="foot">
+    <div>零外 LINGWAI · 全盘驾驶舱 v1.0 · 2026-12-24 14:00 盘点<br>口径：仅创始人账号 <b>零外DD</b>，不含官方号；平台归因数据，ROI 不是利润；&lt;10 单只读方向；缺成本 / 7 日结算不给“可放量合格”。</div>
+    <div class="fl"><a href="../README.md">工作区首页 →</a><a href="../零外品牌-素材全流程SOP_v0.1.html">全流程 SOP →</a><a href="../零外品牌-创始人IP成长驾驶舱_v1.0/index.html">成长驾驶舱（12-23 快照）→</a></div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var KEY='lingwai-master-cockpit-v1-tasks';
+  var saved={};
+  try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ saved={}; }
+  var inputs=[].slice.call(document.querySelectorAll('.task input[type=checkbox]'));
+  var doneEl=document.getElementById('doneCount');
+  var totalEl=document.getElementById('totalCount');
+  var barEl=document.getElementById('progressBar');
+  if(totalEl) totalEl.textContent=inputs.length;
+  function update(){
+    var checked=inputs.filter(function(i){return i.checked;});
+    if(doneEl) doneEl.textContent=checked.length;
+    if(barEl) barEl.style.width=(inputs.length? Math.round(checked.length/inputs.length*100):0)+'%';
+    var counts={};
+    inputs.forEach(function(i){
+      var g=i.closest('.todo-group');
+      var key=g?g.getAttribute('data-group'):'';
+      if(!counts[key]) counts[key]={done:0,total:0};
+      counts[key].total++;
+      if(i.checked) counts[key].done++;
+    });
+    Object.keys(counts).forEach(function(k){
+      var el=document.querySelector('[data-group-count="'+k+'"]');
+      if(!el) return;
+      el.textContent=counts[k].done+' / '+counts[k].total;
+      el.classList.toggle('alldone',counts[k].done===counts[k].total);
+    });
+  }
+  inputs.forEach(function(inp){
+    var task=inp.closest('.task');
+    if(saved[inp.dataset.task]) inp.checked=true;
+    if(task) task.classList.toggle('done',inp.checked);
+    inp.addEventListener('change',function(){
+      if(inp.checked) saved[inp.dataset.task]=true; else delete saved[inp.dataset.task];
+      if(task) task.classList.toggle('done',inp.checked);
+      try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){}
+      update();
+    });
+  });
+  var reset=document.getElementById('resetTasks');
+  if(reset) reset.addEventListener('click',function(){
+    if(!confirm('清空本机保存的勾选记录？')) return;
+    saved={};
+    inputs.forEach(function(i){ i.checked=false; var t=i.closest('.task'); if(t) t.classList.remove('done'); });
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零外 · 开播前红线一页图 v0.1</title>
+<style>
+  :root{
+    --ink:#1b1b1f; --sub:#5b5f6b; --line:#d9dce3; --bg:#fbfbfc;
+    --red:#b3261e; --redbg:#fdecea; --amber:#8a5a00; --amberbg:#fff5e0;
+    --green:#1e6b45; --greenbg:#e9f5ee; --blue:#1d4f91; --bluebg:#eaf1fa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 32px 40px;background:var(--bg);color:var(--ink);
+       font:14px/1.55 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:.5px}
+  .meta{color:var(--sub);font-size:12px;margin-bottom:20px}
+  h2{font-size:15px;margin:26px 0 10px;padding-left:9px;border-left:3px solid var(--ink)}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#f2f3f6;font-weight:600;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+  .card h3{margin:0 0 8px;font-size:13px;letter-spacing:.5px;text-transform:none}
+  .q{counter-reset:q;margin:0;padding:0;list-style:none}
+  .q li{counter-increment:q;position:relative;padding:6px 0 6px 26px;font-size:13px}
+  .q li::before{content:counter(q);position:absolute;left:0;top:6px;width:18px;height:18px;
+    border-radius:50%;background:var(--ink);color:#fff;font-size:11px;line-height:18px;text-align:center}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;margin-right:4px}
+  .t-red{background:var(--redbg);color:var(--red)}
+  .t-amber{background:var(--amberbg);color:var(--amber)}
+  .t-green{background:var(--greenbg);color:var(--green)}
+  .t-blue{background:var(--bluebg);color:var(--blue)}
+  .stop{background:var(--redbg);border:1px solid #f0c4bf;border-radius:6px;padding:12px 14px}
+  .stop ol{margin:6px 0 0;padding-left:20px}
+  .stop li{margin:4px 0}
+  .foot{margin-top:26px;padding-top:12px;border-top:1px dashed var(--line);color:var(--sub);font-size:11.5px}
+  .k{font-weight:600}
+  @media print{
+    body{background:#fff;padding:12mm 14mm;font-size:11.5px}
+    h2{page-break-after:avoid}
+    table{page-break-inside:auto}
+    tr{page-break-inside:avoid}
+    .grid{grid-template-columns:1fr 1fr}
+  }
+  @page{size:A3 landscape;margin:10mm}
+</style>
+</head>
+<body>
+
+<h1>零外 · 开播前红线一页图</h1>
+<div class="meta">v0.1 · 2026-12-24 · 抖音 + 视频号 · 贴中控台 · 完整依据见 <span class="k">01-平台规则与处置梯度.md</span> / <span class="k">03-避坑清单_52条.md</span></div>
+
+<div class="grid">
+  <div class="card">
+    <h3>一、开播前 60 秒 · 红线 5 问（中控问主播，有一问答不上就不挂车）</h3>
+    <ol class="q">
+      <li>今天谁在镜头前？<span class="k">身份信息报送了吗</span>（办法第 28 条，留档 3 年）</li>
+      <li>今天要讲的每个功效词，<span class="k">备案里有原文吗</span>（条例第 22 条）</li>
+      <li>今天报的价格是<span class="k">唯一已批准机制</span>吗？有没有「原价 / 最便宜 / 仅此一天」</li>
+      <li>接下来 10 分钟，有<span class="k">一次完整讲品 + 一次真人互动</span>吗</li>
+      <li>画面里有没有<span class="k">第三方标识 / 医疗场景 / 白大褂 / 绿幕抠图 / 大面积贴图</span></li>
+    </ol>
+  </div>
+
+  <div class="stop">
+    <h3 style="margin:0 0 6px;font-size:13px;color:var(--red)">二、三条一票否决 —— 当场停播</h3>
+    <ol>
+      <li>主播讲出<span class="k">备案外功效</span>或未核事实</li>
+      <li>观众指出<span class="k">货不对板 / 价格与链接不一致</span></li>
+      <li><span class="k">平台发出警示</span>（第二次触发通常直接升档）</li>
+    </ol>
+    <div style="margin-top:8px;font-size:12px;color:var(--sub)">直播是实时的，止损的唯一方式是关掉它。</div>
+  </div>
+</div>
+
+<h2>三、处置梯度（做错一件事，最坏会怎样）</h2>
+<table>
+  <thead>
+    <tr><th>触发</th><th>首次</th><th>二次 / 累计</th><th>恶劣 / 多次</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>违规营销内容<br><span class="tag t-blue">背景身份 / 炒作 / 医疗科普</span></td><td>警告 · 下架商品</td><td>商品分享权限关闭 1–7 天 · 直播中断</td><td>权限永久关闭 · 冻结佣金 30 天</td></tr>
+    <tr><td>低质量直播带货<br><span class="tag t-amber">无画面 / 无讲品 / 无互动</span></td><td>关闭营销工具 <span class="k">7 天</span></td><td>14 天内 2 场 → <span class="k">30 天</span></td><td>继续升档</td></tr>
+    <tr><td>录播 / 挂机 / 非真人</td><td>警告 → 中断</td><td>回收直播权限</td><td>封禁</td></tr>
+    <tr><td>超备案功效 · 虚假价格</td><td>平台下架断流 + <span class="k">监管立案</span></td><td>累犯加重</td><td>民事三倍赔偿</td></tr>
+    <tr><td>视频号 · AI 数字人未标注</td><td>提醒 / 限流</td><td>掐断直播</td><td>暂停或永久封禁相关功能</td></tr>
+    <tr><td>视频号 · 商家违规</td><td>限制营销功能</td><td><span class="k">冻结货款 / 扣保证金</span></td><td>封号 · 延长结算期</td></tr>
+  </tbody>
+</table>
+
+<h2>四、最容易犯的 10 条（52 条里挑出来的）</h2>
+<table>
+  <thead><tr><th style="width:44%">症状</th><th style="width:30%">后果</th><th>动作</th></tr></thead>
+  <tbody>
+    <tr><td>主播离镜超 1 分钟，画面只剩货和贴图</td><td>低质量直播 · 关营销工具 7 天</td><td>离镜必有人接镜，备 30 秒过渡讲品</td></tr>
+    <tr><td>循环喊「最后 3 单」而无实质内容</td><td>低质量直播 + 夸大营销双线</td><td>催单句全删，10 分钟一次完整讲品</td></tr>
+    <tr><td>从成分推功效（含 X → 所以能 X）</td><td>超备案 · 可立案</td><td>成分只说「在第几位」，不说所以然</td></tr>
+    <tr><td>引用检测报告数字做卖点</td><td>报告常注「不得商用」→ 虚假广告</td><td>先看报告的商用声明</td></tr>
+    <tr><td>说「原价 39.9，今天 29.9」</td><td>虚构原价 · 价格欺诈</td><td>只报当前机制，不做原价对照</td></tr>
+    <tr><td>标题 / 封面 / 置顶出现功效词</td><td>与口播同罚，截图即证据</td><td>三处走同一张禁用词表</td></tr>
+    <tr><td>「舒缓」被当功效讲</td><td>名实不符争议</td><td>明示「这是名称，不是功效承诺」</td></tr>
+    <tr><td>兼职主播 / 外部主播未核验报送</td><td>违反办法第 28 条</td><td>建主播档案，每次开播前报送</td></tr>
+    <tr><td>主播以个人账号带货未表明身份</td><td>判例：与商家共担三倍赔偿</td><td>口播「我们是品牌方直播间」+ 账号归属进协议</td></tr>
+    <tr><td>开播先报价</td><td>无信任的价格 = 比价</td><td>证据前置，价格后置</td></tr>
+  </tbody>
+</table>
+
+<h2>五、口径三句话（复盘前先对齐）</h2>
+<table>
+  <thead><tr><th style="width:26%">问题</th><th>唯一正确说法</th></tr></thead>
+  <tbody>
+    <tr><td>ROI 用哪个</td><td>做经营决策只用<span class="k">最保守的结算 ROI</span>（7 日结算）；支付 ROI 只能用于过程监控</td></tr>
+    <tr><td>退款率怎么报</td><td>必须写清 <span class="k">发货前退款 ÷ 支付金额</span> 与 <span class="k">发货后退款 ÷ 发货金额</span> 两个数，不许合成一个</td></tr>
+    <tr><td>这个数可信吗</td><td>每个数字必须带<span class="k">口径 + 窗口 + 来源 + 批次</span>；缺一项视为「未读数」</td></tr>
+  </tbody>
+</table>
+
+<h2>六、2026 合规时间轴（季度复核用）</h2>
+<table>
+  <thead><tr><th>生效日</th><th>事项</th><th>影响</th></tr></thead>
+  <tbody>
+    <tr><td>2026-02-01</td><td>《直播电商监督管理办法》施行</td><td>主体义务 · 身份核验报送 · 流量监管</td></tr>
+    <tr><td>2026-03-19</td><td>《微信小店商家违规管理规则》新版</td><td>视频号处罚手段 · 信用分</td></tr>
+    <tr><td>2026-07-01</td><td>抖音《低质量直播带货》实施细则</td><td>讲品与互动密度</td></tr>
+    <tr><td>2026-09-23</td><td>抖音《违规营销内容》处置细则</td><td>背景身份 · 炒作 · 医疗科普</td></tr>
+    <tr><td>2026-11-06</td><td>微信小店《AI 数字人直播》规范</td><td>三处显著标注 · 责任在账号主体</td></tr>
+    <tr><td>2026-12-08</td><td>微信小店「带货者内容等级」</td><td>内容质量进星级（四维：看得舒服 / 讲得清楚 / 讲出门道 / 有交流感）</td></tr>
+  </tbody>
+</table>
+
+<div class="foot">
+  本图只做「查」，不做「论证」。规则原文与出处见 01；52 条完整清单见 03；公式与陷阱见 04；仓库与技能评估见 05。
+  平台规则按月变，超过 90 天未复核的条目请回规则中心确认原文。
+</div>
+
+</body>
+</html>
